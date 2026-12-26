@@ -789,14 +789,17 @@
     ELASTIC_MAX: 4.5,
     SNAP_BACK: 1.05,
     DOUBLE_TAP_SCALE: 2.5,
-    DOUBLE_TAP_MS: 300,
-    DOUBLE_TAP_DIST: 24,
+    DOUBLE_TAP_MS: 350,
+    DOUBLE_TAP_DIST: 35,
+    TAP_MOVE_TOLERANCE: 22,
+    TOUCH_DBLCLICK_GUARD_MS: 500,
     SWIPE_MIN_PX: 45,
     scale: 1,
     x: 0,
     y: 0,
     guardsAttached: false,
     suppressBackdropCloseUntil: 0,
+    lastTouchTime: 0,
     isPinching: false,
     hadMultiTouch: false,
     isPanning: false,
@@ -811,6 +814,8 @@
     panStartY: 0,
     swipeStartX: 0,
     swipeStartY: 0,
+    tapStartX: 0,
+    tapStartY: 0,
     lastTapTime: 0,
     lastTapX: 0,
     lastTapY: 0,
@@ -872,6 +877,7 @@
     LB_ZOOM.isPanning = false;
     LB_ZOOM.isSwiping = false;
     LB_ZOOM.hadMultiTouch = false;
+    LB_ZOOM.lastTapTime = 0;
     LB_ZOOM.mouseDragging = false;
     LB_ZOOM.mouseMoved = false;
     applyLightboxTransform(Boolean(animate));
@@ -1102,6 +1108,7 @@
     // Touch gestures on the lightbox stage (pinch 1x-4x, double-tap 1x<->2.5x, clamped pan, 1x swipe)
     lightboxStage.addEventListener('touchstart', (e) => {
       if (lightboxDialog.hidden) return;
+      LB_ZOOM.lastTouchTime = Date.now();
       if (e.touches.length === 2) {
         LB_ZOOM.isPinching = true;
         LB_ZOOM.hadMultiTouch = true;
@@ -1122,23 +1129,8 @@
 
       if (e.touches.length === 1 && !LB_ZOOM.hadMultiTouch) {
         const t = e.touches[0];
-        const now = Date.now();
-        const isQuickDoubleTap =
-          now - LB_ZOOM.lastTapTime <= LB_ZOOM.DOUBLE_TAP_MS &&
-          Math.hypot(t.clientX - LB_ZOOM.lastTapX, t.clientY - LB_ZOOM.lastTapY) <= LB_ZOOM.DOUBLE_TAP_DIST;
-
-        if (isQuickDoubleTap) {
-          LB_ZOOM.lastTapTime = 0;
-          LB_ZOOM.isPanning = false;
-          LB_ZOOM.isSwiping = false;
-          LB_ZOOM.suppressBackdropCloseUntil = now + 350;
-          toggleLightboxZoomAt(t.clientX, t.clientY);
-          return;
-        }
-
-        LB_ZOOM.lastTapTime = now;
-        LB_ZOOM.lastTapX = t.clientX;
-        LB_ZOOM.lastTapY = t.clientY;
+        LB_ZOOM.tapStartX = t.clientX;
+        LB_ZOOM.tapStartY = t.clientY;
 
         if (LB_ZOOM.scale > LB_ZOOM.SNAP_BACK) {
           LB_ZOOM.isPanning = true;
@@ -1159,6 +1151,7 @@
 
     lightboxStage.addEventListener('touchmove', (e) => {
       if (lightboxDialog.hidden) return;
+      LB_ZOOM.lastTouchTime = Date.now();
       if (LB_ZOOM.isPinching && e.touches.length === 2) {
         e.preventDefault();
         const t1 = e.touches[0];
@@ -1188,19 +1181,20 @@
         const clamped = clampLightboxPan(rawX, rawY, LB_ZOOM.scale);
         LB_ZOOM.x = clamped.x;
         LB_ZOOM.y = clamped.y;
-        if (Math.hypot(t.clientX - LB_ZOOM.panStartClientX, t.clientY - LB_ZOOM.panStartClientY) > 6) {
+        if (Math.hypot(t.clientX - LB_ZOOM.panStartClientX, t.clientY - LB_ZOOM.panStartClientY) > LB_ZOOM.TAP_MOVE_TOLERANCE) {
           LB_ZOOM.lastTapTime = 0;
         }
         applyLightboxTransform(false);
       } else if (LB_ZOOM.isSwiping && e.touches.length === 1) {
         const t = e.touches[0];
-        if (Math.hypot(t.clientX - LB_ZOOM.swipeStartX, t.clientY - LB_ZOOM.swipeStartY) > 10) {
+        if (Math.hypot(t.clientX - LB_ZOOM.swipeStartX, t.clientY - LB_ZOOM.swipeStartY) > LB_ZOOM.TAP_MOVE_TOLERANCE) {
           LB_ZOOM.lastTapTime = 0;
         }
       }
     }, { passive: false });
 
     const finishLightboxTouch = (e) => {
+      LB_ZOOM.lastTouchTime = Date.now();
       if (LB_ZOOM.isPinching && e.touches.length < 2) {
         LB_ZOOM.isPinching = false;
         LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 350;
@@ -1220,6 +1214,43 @@
       }
 
       if (e.touches.length === 0) {
+        const wasSingleCleanTouch =
+          e.type === 'touchend' &&
+          !LB_ZOOM.hadMultiTouch &&
+          e.changedTouches.length === 1;
+
+        if (wasSingleCleanTouch) {
+          const t = e.changedTouches[0];
+          const moved = Math.hypot(t.clientX - LB_ZOOM.tapStartX, t.clientY - LB_ZOOM.tapStartY);
+          const now = Date.now();
+          if (moved <= LB_ZOOM.TAP_MOVE_TOLERANCE) {
+            const isQuickDoubleTap =
+              LB_ZOOM.lastTapTime > 0 &&
+              now - LB_ZOOM.lastTapTime <= LB_ZOOM.DOUBLE_TAP_MS &&
+              Math.hypot(t.clientX - LB_ZOOM.lastTapX, t.clientY - LB_ZOOM.lastTapY) <= LB_ZOOM.DOUBLE_TAP_DIST;
+
+            LB_ZOOM.isPanning = false;
+            LB_ZOOM.isSwiping = false;
+            LB_ZOOM.hadMultiTouch = false;
+
+            if (isQuickDoubleTap) {
+              LB_ZOOM.lastTapTime = 0;
+              LB_ZOOM.suppressBackdropCloseUntil = now + 500;
+              toggleLightboxZoomAt(t.clientX, t.clientY);
+              return;
+            }
+
+            LB_ZOOM.lastTapTime = now;
+            LB_ZOOM.lastTapX = t.clientX;
+            LB_ZOOM.lastTapY = t.clientY;
+            LB_ZOOM.suppressBackdropCloseUntil = now + 350;
+            return;
+          }
+          LB_ZOOM.lastTapTime = 0;
+        } else if (e.type === 'touchcancel') {
+          LB_ZOOM.lastTapTime = 0;
+        }
+
         if (LB_ZOOM.isPanning) {
           LB_ZOOM.isPanning = false;
           LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 350;
@@ -1248,9 +1279,14 @@
     lightboxStage.addEventListener('touchcancel', finishLightboxTouch, { passive: true });
 
     // Lightweight desktop double-click zoom (1x <-> 2.5x) & drag-to-pan when zoomed
+    // Guarded against synthetic dblclick fired after touch events on Android Chrome
     if (lightboxImg) {
       lightboxImg.addEventListener('dblclick', (e) => {
         if (lightboxDialog.hidden) return;
+        if (Date.now() - LB_ZOOM.lastTouchTime < LB_ZOOM.TOUCH_DBLCLICK_GUARD_MS) {
+          e.preventDefault();
+          return;
+        }
         e.preventDefault();
         toggleLightboxZoomAt(e.clientX, e.clientY);
       });
