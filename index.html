@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261226g" />
+  <link rel="stylesheet" href="styles.css?v=20261226h" />
 </head>
 <body>
   <!-- Burgundy Announcement Banner -->
@@ -84,7 +84,7 @@
           <div class="featured-carousel" id="featuredCarousel" aria-roledescription="carousel" aria-label="Featured nail sets">
             <div class="carousel-frame" id="carouselFrame">
               <button type="button" class="carousel-slide-btn" id="carouselSlideBtn" aria-label="Open featured set in lightbox">
-                <img id="carouselImg" src="./images/IMG_0924.jpeg" alt="Sheer Pink French nail set by Nails x Mae" />
+                <img id="carouselImg" src="./images/IMG_0944.jpeg" alt="Burgundy, starburst and glitter nail set by Nails x Mae" style="object-position: center 58%;" />
                 <span class="carousel-tier-pill is-t1" id="carouselTierPill">Tier 1 · +$5</span>
                 <span class="carousel-counter" id="carouselCounter">1 / 6</span>
               </button>
@@ -92,7 +92,7 @@
               <button type="button" class="carousel-arrow carousel-next" id="carouselNextBtn" aria-label="Next featured set">›</button>
             </div>
             <figcaption class="carousel-caption-bar">
-              <span class="carousel-caption-title" id="carouselCaptionTitle">Sheer Pink French</span>
+              <span class="carousel-caption-title" id="carouselCaptionTitle">Burgundy, Starburst &amp; Glitter</span>
               <span class="carousel-caption-hint">Tap to expand</span>
             </figcaption>
             <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Featured set slides"></div>
@@ -219,12 +219,6 @@
             <button type="button" class="portfolio-filter-btn active" data-filter="all" role="tab" aria-selected="true">
               All Sets
             </button>
-            <button type="button" class="portfolio-filter-btn" data-filter="studio" role="tab" aria-selected="false">
-              Studio Sets
-            </button>
-            <button type="button" class="portfolio-filter-btn" data-filter="press-on" role="tab" aria-selected="false">
-              Press-Ons
-            </button>
             <button type="button" class="portfolio-filter-btn" data-filter="tier-1" role="tab" aria-selected="false">
               Tier 1
             </button>
@@ -233,6 +227,12 @@
             </button>
             <button type="button" class="portfolio-filter-btn" data-filter="tier-3" role="tab" aria-selected="false">
               Tier 3
+            </button>
+            <button type="button" class="portfolio-filter-btn" data-filter="solid" role="tab" aria-selected="false">
+              Solid / Base
+            </button>
+            <button type="button" class="portfolio-filter-btn" data-filter="press-on" role="tab" aria-selected="false">
+              Press-Ons
             </button>
           </div>
           <span class="portfolio-count" id="portfolioCount"></span>
@@ -307,7 +307,9 @@
               <a href="https://instagram.com/nailsxm4e" class="inline-ig-link" target="_blank" rel="noopener noreferrer">@nailsxm4e</a>
               within 24 hours of booking so I can confirm your exact quote and time.
               Base prices are starting rates for one solid gel color:
-              Tier 1 Simple Art (+$5), Tier 2 Detailed Art / Chrome (+$10), or Tier 3 Intricate / 3D / Junk (+$20+).
+              Tier 1 Simple Art (+$5 — basic accents or French tips on 2 accent nails only),
+              Tier 2 Detailed Art / Chrome (+$10 — all full-set French tips, full chrome, blooming gel, aura, fades, or light charms),
+              or Tier 3 Intricate / 3D / Junk (+$20+).
             </p>
           </details>
           <details class="policy-row">
@@ -327,7 +329,7 @@
             <summary>Own Removals Only</summary>
             <p>
               I remove <strong>my own Gel-X work only</strong> — no acrylic removals from other salons.
-              Standalone Gel-X removal is $20 flat (Mon–Fri only, DM
+              Standalone Gel-X removal is $20 flat ($5 deposit, Mon–Fri only — DM
               <a href="https://instagram.com/nailsxm4e" class="inline-ig-link" target="_blank" rel="noopener noreferrer">@nailsxm4e</a>
               to book) or $15 as an add-on with a new set. Please arrive with bare nails otherwise.
             </p>
@@ -494,8 +496,10 @@
   >
     <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close photo preview">×</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous photo">‹</button>
-    <figure class="lightbox-figure">
-      <img id="lightboxImg" src="" alt="" />
+    <figure class="lightbox-figure" id="lightboxFigure">
+      <div class="lightbox-stage" id="lightboxStage">
+        <img id="lightboxImg" src="" alt="" draggable="false" />
+      </div>
       <figcaption class="lightbox-caption">
         <span id="lightboxCaptionText"></span>
         <span id="lightboxCounter" class="lightbox-counter"></span>
@@ -504,7 +508,7 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next photo">›</button>
   </div>
 
-  <script src="square-config.js?v=20261226g"></script>
-  <script src="app.js?v=20261226g"></script>
+  <script src="square-config.js?v=20261226h"></script>
+  <script src="app.js?v=20261226j"></script>
 </body>
 </html>

@@ -60,9 +60,10 @@
       name: 'Gel-X Removal',
       price: 20,
       priceType: 'flat',
-      allowDeposit: false,
+      depositOverride: 5,
+      lockDesignTier: true,
       duration: 45,
-      description: 'Damage-free acetone soak-off of my own work only (no salon acrylics). $20 flat standalone (Mon–Fri via DM) or $15 add-on with a new set.'
+      description: 'Damage-free acetone soak-off of my own work only (no salon acrylics). $20 flat standalone ($5 deposit, Mon–Fri via DM) or $15 add-on with a new set.'
     }
   ];
 
@@ -72,7 +73,7 @@
       label: 'Solid Color',
       priceText: 'Included',
       durationText: 'No extra time',
-      description: 'Single solid gel polish included with every base service.',
+      description: 'Solid color only (included in base service).',
       fixedPrice: 0,
       duration: 0,
       extraDeposit: 0,
@@ -83,7 +84,7 @@
       label: 'Tier 1 · Simple Art',
       priceText: '+$5.00',
       durationText: '~+15 min',
-      description: 'Minimalist line art, dots, or light gems on 2 accent nails.',
+      description: 'Basic line art, dots, light gems, small accents, or French tips on roughly 2 accent nails only.',
       fixedPrice: 5,
       duration: 15,
       extraDeposit: 0
@@ -93,7 +94,7 @@
       label: 'Tier 2 · Detailed Art / Chrome',
       priceText: '+$10.00',
       durationText: '~+30 min',
-      description: 'French tips, aura look, full-set chrome, or light charms (up to 4 nails).',
+      description: 'Any full-set French tips (all 10 nails — classic white, sheer pink, colored, or glitter outlines/fades), full chrome, blooming gel, aura, ombre/sparkle fades, light charms (up to ~4 nails), or complex patterns.',
       fixedPrice: 10,
       duration: 30,
       extraDeposit: 0
@@ -110,6 +111,25 @@
       variable: true
     }
   ];
+
+  // Explicit 3-thumbnail inline previews per tier (referenced from PORTFOLIO_PHOTOS)
+  const TIER_PREVIEW_SRCS = {
+    1: [
+      './images/IMG_0279.jpeg?v=2', // Neutral & Glitter Accent
+      './images/IMG_0552.jpeg?v=2', // Burgundy, Bow & Cross
+      './images/IMG_0944.jpeg'      // Burgundy, Starburst & Glitter
+    ],
+    2: [
+      './images/IMG_0964.jpeg',     // Classic White French (full set)
+      './images/IMG_0968.jpeg',     // Silver Chrome French (full set)
+      './images/IMG_0288.jpeg'      // Tortoise & Caramel Fall
+    ],
+    3: [
+      './images/IMG_0399.jpeg',     // Tortoise & Polka Dot Stiletto
+      './images/IMG_0416.jpeg',     // Red & Black Gothic Hearts
+      './images/IMG_0442.jpeg'      // Leopard & Polka Dot Almond
+    ]
+  };
 
   // ---------------------------------------------------------------------------
   // Portfolio Photos & Tier Example Previews
@@ -133,8 +153,8 @@
     { src: './images/IMG_0269.jpeg', category: 'studio', label: 'Burgundy Plaid', alt: 'Burgundy plaid nail set by Nails x Mae', tier: 1 },
     { src: './images/IMG_0442.jpeg', category: 'studio', label: 'Leopard & Polka Dot Almond', alt: 'Leopard and polka dot almond nail set by Nails x Mae', tier: 3 },
     { src: './images/PXL_20261101_195418602.JPG', category: 'studio', label: 'Halloween Cat & Polka Dots', alt: 'Halloween cat and polka dots nail set by Nails x Mae', tier: 1 },
-    { src: './images/IMG_0964.jpeg', category: 'studio', label: 'Classic White French', alt: 'Classic white French tip nail set by Nails x Mae', tier: 1 },
-    { src: './images/IMG_0924.jpeg', category: 'studio', label: 'Sheer Pink French', alt: 'Sheer pink French tip nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0964.jpeg', category: 'studio', label: 'Classic White French', alt: 'Classic white French tip nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0924.jpeg', category: 'studio', label: 'White French & Silver Sparkle', alt: 'White French and silver sparkle nail set by Nails x Mae', tier: 2 },
     { src: './images/PXL_20261029_191046538.JPG', category: 'studio', label: 'Fall Cheetah & Butterfly Charm', alt: 'Fall cheetah and butterfly charm nail set by Nails x Mae', tier: 2 },
     { src: './images/PXL_20261029_222735436.JPG', category: 'studio', label: 'Soft Nude', alt: 'Soft nude nail set by Nails x Mae', tier: null },
     { src: './images/PXL_20261027_160007676.JPG', category: 'studio', label: 'Soft Mauve', alt: 'Soft mauve solid gel nail set by Nails x Mae', tier: null },
@@ -142,7 +162,7 @@
     { src: './images/IMG_0453.jpeg?v=2', category: 'studio', label: 'Burnt Orange & Gold Chrome Splatter', alt: 'Burnt orange and gold chrome splatter nail set by Nails x Mae', tier: 1 },
     { src: './images/IMG_0461.jpeg?v=2', category: 'studio', label: 'Orange, Blue & Turkey Cat', alt: 'Orange, blue and turkey cat nail set by Nails x Mae', tier: 1 },
     { src: './images/IMG_0464.jpeg?v=2', category: 'studio', label: 'Sage Green Frog, Duck & Mushroom', alt: 'Sage green frog, duck and mushroom nail set by Nails x Mae', tier: 3 },
-    { src: './images/IMG_0563.jpeg', category: 'studio', label: 'Army Black French Tips', alt: 'Army black French tip nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0563.jpeg', category: 'studio', label: 'Army Black French Tips', alt: 'Army black French tip nail set by Nails x Mae', tier: 2 },
     { src: './images/IMG_0577.jpeg?v=2', category: 'studio', label: 'Brown Plaid & White Star', alt: 'Brown plaid and white star nail set by Nails x Mae', tier: 1 },
     { src: './images/PXL_20261101_182127325.JPG', category: 'studio', label: 'Yellow Apple & Mixed Art', alt: 'Yellow apple and mixed art nail set by Nails x Mae', tier: 3 },
     { src: './images/PXL_20261020_194126763.JPG', category: 'studio', label: 'Purple & Cat', alt: 'Purple and cat nail set by Nails x Mae', tier: 1 },
@@ -194,14 +214,16 @@
 
   function getTotals() {
     const service = SERVICES.find((s) => s.id === state.selectedServiceId) || SERVICES[0];
-    const addon = DESIGN_ADDONS.find((a) => a.id === state.selectedAddonId) || DESIGN_ADDONS[0];
+    const effectiveAddonId = service.lockDesignTier ? 'solid' : state.selectedAddonId;
+    const addon = DESIGN_ADDONS.find((a) => a.id === effectiveAddonId) || DESIGN_ADDONS[0];
     const hasVariable = service.priceType === 'starting' || Boolean(addon.variable);
     const serviceTotal = service.price + addon.fixedPrice;
     const totalDuration = service.duration + addon.duration;
     const isFlatExact = service.priceType === 'flat' && !addon.variable;
     const priceSuffix = isFlatExact ? ' flat' : '+';
-    const extraDeposit = addon.extraDeposit || 0;
-    const requiredDeposit = SQ.depositAmount + extraDeposit;
+    const hasDepositOverride = typeof service.depositOverride === 'number';
+    const extraDeposit = hasDepositOverride ? 0 : (addon.extraDeposit || 0);
+    const requiredDeposit = hasDepositOverride ? service.depositOverride : (SQ.depositAmount + extraDeposit);
     const canDeposit = service.allowDeposit !== false && serviceTotal > requiredDeposit;
     const chargeToday = canDeposit ? requiredDeposit : serviceTotal;
     const dueLater = Math.max(0, roundCents(serviceTotal - chargeToday));
@@ -218,7 +240,8 @@
       requiredDeposit,
       canDeposit,
       chargeToday,
-      dueLater
+      dueLater,
+      designLocked: Boolean(service.lockDesignTier)
     };
   }
 
@@ -249,7 +272,7 @@
     // Update Tier 3 dynamic description so no deposit figure is hardcoded
     const tier3 = DESIGN_ADDONS.find((a) => a.id === 'tier-3');
     if (tier3) {
-      tier3.description = `Heavy 3D art, layered designs, or heavy charms/bling. +${tier3Extra} deposit (${tier3Deposit} total) to hold extended time.`;
+      tier3.description = `Intricate 3D art, heavy layering, large charms, junk sets, heavy mixed media, or layered combos (e.g., isolated chrome + French or velvet cat-eye). +${tier3Extra} deposit (${tier3Deposit} total) to hold extended time.`;
     }
 
     renderWordmark(document.getElementById('brandWordmark'));
@@ -280,7 +303,7 @@
     setText('stepDepositCopy', `${baseDeposit} base / ${tier3Deposit} for Tier 3`);
     setText('designBlockNote', `Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit. Tier 3 sets add +${tier3Extra} to the base deposit (${tier3Deposit} total) to hold extended time.`);
 
-    setText('policyDepositText', `Introductory Pricing: A ${baseDeposit} non-refundable deposit (${tier3Deposit} for Tier 3 sets) secures every appointment via ${SQ.depositMethod} and is applied toward your total. Standalone Gel-X removals (${removalPrice} flat, own work only) are booked Mon–Fri via DM.`);
+    setText('policyDepositText', `Introductory Pricing: A ${baseDeposit} non-refundable deposit (${tier3Deposit} for Tier 3 sets) secures every appointment via ${SQ.depositMethod} and is applied toward your total. Standalone Gel-X removals (${removalPrice} flat, $5 deposit, own work only) are booked Mon–Fri via DM.`);
 
     setText('footerModeNote', CFG.acceptedPaymentsShort);
 
@@ -348,7 +371,12 @@
     list.querySelectorAll('.service-row').forEach((row) => {
       row.addEventListener('click', () => {
         state.selectedServiceId = row.dataset.serviceId;
+        const selected = SERVICES.find((s) => s.id === state.selectedServiceId);
+        if (selected && selected.lockDesignTier) {
+          state.selectedAddonId = 'solid';
+        }
         renderServices();
+        renderDesignAddons();
         updateSummaryUI();
       });
     });
@@ -361,25 +389,58 @@
     return null;
   }
 
+  function getTierPreviewPhotos(tierNum) {
+    const tierPhotos = PORTFOLIO_PHOTOS.filter((p) => p.tier === tierNum);
+    const preferredSrcs = TIER_PREVIEW_SRCS[tierNum];
+    if (preferredSrcs && preferredSrcs.length) {
+      const picked = preferredSrcs
+        .map((src) => tierPhotos.find((p) => p.src === src))
+        .filter(Boolean);
+      if (picked.length === 3) return picked;
+    }
+    return tierPhotos.slice(0, 3);
+  }
+
   function renderDesignAddons() {
     const container = document.getElementById('designTierList');
     if (!container) return;
+    const service = SERVICES.find((s) => s.id === state.selectedServiceId) || SERVICES[0];
+    const isLocked = Boolean(service.lockDesignTier);
+    const effectiveAddonId = isLocked ? 'solid' : state.selectedAddonId;
+
+    const noteEl = document.getElementById('designBlockNote');
+    if (noteEl) {
+      const tier3Deposit = shortMoney(getTier3Deposit());
+      const tier3Extra = shortMoney(getTier3Deposit() - SQ.depositAmount);
+      if (isLocked) {
+        const dep = typeof service.depositOverride === 'number' ? shortMoney(service.depositOverride) : '$5';
+        noteEl.textContent = `Design tier selection is locked for standalone ${service.name} (${dep} deposit via Square, remaining balance at studio). Switch to a base service to add nail art.`;
+      } else {
+        noteEl.textContent = `Tiers are mutually exclusive — assign the single highest applicable tier. Tier 1 French tips = 2 accent nails only; Tier 2 = all full-set French tips. Tier 3 adds +${tier3Extra} deposit (${tier3Deposit} total).`;
+      }
+    }
+
+    container.setAttribute('aria-disabled', String(isLocked));
     container.innerHTML = DESIGN_ADDONS.map((d) => {
-      const active = d.id === state.selectedAddonId;
+      const active = d.id === effectiveAddonId;
+      const lockedCard = isLocked;
       const tierNum = getTierNumber(d.id);
-      const examples = tierNum ? PORTFOLIO_PHOTOS.filter((p) => p.tier === tierNum).slice(0, 3) : [];
+      const tierPhotos = tierNum ? PORTFOLIO_PHOTOS.filter((p) => p.tier === tierNum) : [];
+      const examples = tierNum ? getTierPreviewPhotos(tierNum) : [];
       const previewsHtml = examples.length
         ? `<div class="tier-previews" aria-label="Tier ${tierNum} example sets">
-            ${examples.map((p, i) => `
-              <span class="tier-preview-thumb" role="button" tabindex="0" data-tier-num="${tierNum}" data-example-idx="${i}" title="View ${p.label}">
+            ${examples.map((p) => {
+              const tierIdx = tierPhotos.indexOf(p);
+              return `
+              <span class="tier-preview-thumb" role="button" tabindex="${lockedCard ? '-1' : '0'}" data-tier-num="${tierNum}" data-example-idx="${tierIdx >= 0 ? tierIdx : 0}" title="View ${p.label}">
                 <img src="${p.src}" alt="${p.alt}" loading="lazy" />
-              </span>
-            `).join('')}
+              </span>`;
+            }).join('')}
           </div>
-          <span class="tier-see-all" role="button" tabindex="0" data-see-tier="${tierNum}">See all Tier ${tierNum} →</span>`
+          <span class="tier-see-all" role="button" tabindex="${lockedCard ? '-1' : '0'}" data-see-tier="${tierNum}">See all Tier ${tierNum} (${tierPhotos.length}) →</span>`
         : '';
       return `
-        <div class="tier-btn ${active ? 'selected' : ''}" data-addon-id="${d.id}" role="radio" tabindex="0" aria-checked="${active}">
+        <div class="tier-btn ${active ? 'selected' : ''} ${lockedCard ? 'is-locked' : ''}" data-addon-id="${d.id}" role="radio" tabindex="${lockedCard ? '-1' : '0'}" aria-checked="${active}" aria-disabled="${lockedCard}">
           <div class="tier-top">
             <span class="tier-label">${d.label}</span>
             <span class="tier-price">${d.priceText}</span>
@@ -393,6 +454,7 @@
 
     container.querySelectorAll('.tier-btn').forEach((card) => {
       const selectCard = () => {
+        if (isLocked) return;
         state.selectedAddonId = card.dataset.addonId;
         renderDesignAddons();
         updateSummaryUI();
@@ -409,6 +471,7 @@
     container.querySelectorAll('.tier-preview-thumb').forEach((thumb) => {
       const openPreview = (e) => {
         e.stopPropagation();
+        if (isLocked) return;
         const tierNum = Number(thumb.dataset.tierNum);
         const idx = Number(thumb.dataset.exampleIdx);
         const tierPhotos = PORTFOLIO_PHOTOS.filter((p) => p.tier === tierNum);
@@ -428,6 +491,7 @@
     container.querySelectorAll('.tier-see-all').forEach((link) => {
       const goToTier = (e) => {
         e.stopPropagation();
+        if (isLocked) return;
         const filterKey = `tier-${link.dataset.seeTier}`;
         setPortfolioFilter(filterKey);
         const lookbook = document.getElementById('lookbook');
@@ -495,12 +559,34 @@
       t.dueLater > 0 ? `${money(t.dueLater)}${t.hasVariable ? '+' : ''}` : '$0.00';
   }
 
+  function getPhotosForFilter(filterKey) {
+    if (filterKey === 'all') return PORTFOLIO_PHOTOS;
+    if (filterKey === 'tier-1') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 1);
+    if (filterKey === 'tier-2') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 2);
+    if (filterKey === 'tier-3') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 3);
+    if (filterKey === 'solid') return PORTFOLIO_PHOTOS.filter((p) => p.tier === null);
+    return PORTFOLIO_PHOTOS.filter((p) => p.category === filterKey);
+  }
+
   function getFilteredPhotos() {
-    if (state.portfolioFilter === 'all') return PORTFOLIO_PHOTOS;
-    if (state.portfolioFilter === 'tier-1') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 1);
-    if (state.portfolioFilter === 'tier-2') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 2);
-    if (state.portfolioFilter === 'tier-3') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 3);
-    return PORTFOLIO_PHOTOS.filter((p) => p.category === state.portfolioFilter);
+    return getPhotosForFilter(state.portfolioFilter);
+  }
+
+  function updatePortfolioFilterLabels() {
+    const labels = {
+      all: 'All Sets',
+      'tier-1': 'Tier 1',
+      'tier-2': 'Tier 2',
+      'tier-3': 'Tier 3',
+      solid: 'Solid / Base',
+      'press-on': 'Press-Ons'
+    };
+    document.querySelectorAll('.portfolio-filter-btn').forEach((b) => {
+      const key = b.dataset.filter;
+      const base = labels[key] || b.textContent.trim();
+      const count = getPhotosForFilter(key).length;
+      b.textContent = `${base} (${count})`;
+    });
   }
 
   function setPortfolioFilter(filterKey) {
@@ -515,19 +601,24 @@
 
   // Exact 6 Featured Carousel Slides (1 -> 2 -> 3 -> 1 -> 2 -> 3 order, pulled from PORTFOLIO_PHOTOS so counts stay 39)
   const FEATURED_CAROUSEL_SPECS = [
-    { src: './images/IMG_0924.jpeg', pos: 'center 58%', priceLabel: '+$5' },  // Tier 1 #6 of 14
-    { src: './images/IMG_0968.jpeg', pos: 'center 50%', priceLabel: '+$10' }, // Tier 2 #2 of 6
-    { src: './images/IMG_0416.jpeg', pos: 'center 64%', priceLabel: '+$20' }, // Tier 3 #2 of 10
-    { src: './images/IMG_0964.jpeg', pos: 'center 58%', priceLabel: '+$5' },  // Tier 1 #5 of 14
-    { src: './images/IMG_0288.jpeg', pos: 'center 56%', priceLabel: '+$10' }, // Tier 2 #3 of 6
-    { src: './images/IMG_0883.jpeg', pos: 'center 50%', priceLabel: '+$20' }  // Tier 3 #9 of 10
+    { src: './images/IMG_0944.jpeg', pos: 'center 58%' },     // Tier 1 (Burgundy, Starburst & Glitter)
+    { src: './images/IMG_0968.jpeg', pos: 'center 50%' },     // Tier 2 (Silver Chrome French)
+    { src: './images/IMG_0416.jpeg', pos: 'center 64%' },     // Tier 3 (Red & Black Gothic Hearts)
+    { src: './images/IMG_0552.jpeg?v=2', pos: 'center 58%' }, // Tier 1 (Burgundy, Bow & Cross)
+    { src: './images/IMG_0288.jpeg', pos: 'center 56%' },     // Tier 2 (Tortoise & Caramel Fall)
+    { src: './images/IMG_0883.jpeg', pos: 'center 50%' }      // Tier 3 (Red & Green Holiday Chrome & Gems)
   ];
+
+  function getTierPriceLabel(tier) {
+    const addon = DESIGN_ADDONS.find((a) => a.id === `tier-${tier}`);
+    return addon ? `+${shortMoney(addon.fixedPrice)}` : '';
+  }
 
   function getFeaturedSlides() {
     return FEATURED_CAROUSEL_SPECS
       .map((spec) => {
         const photo = PORTFOLIO_PHOTOS.find((p) => p.src === spec.src);
-        return photo ? { ...photo, pos: spec.pos, priceLabel: spec.priceLabel } : null;
+        return photo ? { ...photo, pos: spec.pos, priceLabel: getTierPriceLabel(photo.tier) } : null;
       })
       .filter(Boolean);
   }
@@ -688,9 +779,181 @@
     });
   }
 
+  // ---------------------------------------------------------------------------
+  // Frozen-Frame, Instagram-Style Lightbox Zoom Viewer (Vanilla JS)
+  // ---------------------------------------------------------------------------
+  const LB_ZOOM = {
+    MIN: 1,
+    MAX: 4,
+    ELASTIC_MIN: 0.85,
+    ELASTIC_MAX: 4.5,
+    SNAP_BACK: 1.05,
+    DOUBLE_TAP_SCALE: 2.5,
+    DOUBLE_TAP_MS: 300,
+    DOUBLE_TAP_DIST: 24,
+    SWIPE_MIN_PX: 45,
+    scale: 1,
+    x: 0,
+    y: 0,
+    guardsAttached: false,
+    suppressBackdropCloseUntil: 0,
+    isPinching: false,
+    hadMultiTouch: false,
+    isPanning: false,
+    isSwiping: false,
+    pinchStartDist: 0,
+    pinchStartScale: 1,
+    pinchAnchorIx: 0,
+    pinchAnchorIy: 0,
+    panStartClientX: 0,
+    panStartClientY: 0,
+    panStartX: 0,
+    panStartY: 0,
+    swipeStartX: 0,
+    swipeStartY: 0,
+    lastTapTime: 0,
+    lastTapX: 0,
+    lastTapY: 0,
+    mouseDragging: false,
+    mouseMoved: false
+  };
+
+  function getTouchDistance(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  function getTouchMidpoint(t1, t2) {
+    return {
+      x: (t1.clientX + t2.clientX) / 2,
+      y: (t1.clientY + t2.clientY) / 2
+    };
+  }
+
+  function getStagePoint(clientX, clientY) {
+    const stage = document.getElementById('lightboxStage');
+    if (!stage) return { dx: 0, dy: 0 };
+    const rect = stage.getBoundingClientRect();
+    return {
+      dx: clientX - (rect.left + rect.width / 2),
+      dy: clientY - (rect.top + rect.height / 2)
+    };
+  }
+
+  function clampLightboxPan(x, y, scale) {
+    const img = document.getElementById('lightboxImg');
+    if (!img || scale <= 1) return { x: 0, y: 0 };
+    const baseW = img.offsetWidth || 0;
+    const baseH = img.offsetHeight || 0;
+    const maxX = Math.max(0, (baseW * (scale - 1)) / 2);
+    const maxY = Math.max(0, (baseH * (scale - 1)) / 2);
+    return {
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y))
+    };
+  }
+
+  function applyLightboxTransform(animate) {
+    const img = document.getElementById('lightboxImg');
+    const stage = document.getElementById('lightboxStage');
+    if (!img) return;
+    img.classList.toggle('is-animating', Boolean(animate));
+    img.style.transform = `translate3d(${LB_ZOOM.x}px, ${LB_ZOOM.y}px, 0) scale(${LB_ZOOM.scale})`;
+    if (stage) {
+      stage.classList.toggle('is-zoomed', LB_ZOOM.scale > LB_ZOOM.SNAP_BACK);
+      stage.classList.toggle('is-grabbing', LB_ZOOM.mouseDragging || LB_ZOOM.isPanning);
+    }
+  }
+
+  function resetLightboxTransform(animate) {
+    LB_ZOOM.scale = 1;
+    LB_ZOOM.x = 0;
+    LB_ZOOM.y = 0;
+    LB_ZOOM.isPinching = false;
+    LB_ZOOM.isPanning = false;
+    LB_ZOOM.isSwiping = false;
+    LB_ZOOM.hadMultiTouch = false;
+    LB_ZOOM.mouseDragging = false;
+    LB_ZOOM.mouseMoved = false;
+    applyLightboxTransform(Boolean(animate));
+  }
+
+  function toggleLightboxZoomAt(clientX, clientY) {
+    if (LB_ZOOM.scale > LB_ZOOM.SNAP_BACK) {
+      resetLightboxTransform(true);
+      return;
+    }
+    const targetScale = LB_ZOOM.DOUBLE_TAP_SCALE;
+    const pt = getStagePoint(clientX, clientY);
+    const ix = (pt.dx - LB_ZOOM.x) / LB_ZOOM.scale;
+    const iy = (pt.dy - LB_ZOOM.y) / LB_ZOOM.scale;
+    const rawX = pt.dx - ix * targetScale;
+    const rawY = pt.dy - iy * targetScale;
+    const clamped = clampLightboxPan(rawX, rawY, targetScale);
+    LB_ZOOM.scale = targetScale;
+    LB_ZOOM.x = clamped.x;
+    LB_ZOOM.y = clamped.y;
+    applyLightboxTransform(true);
+  }
+
+  function preventBrowserZoomGesture(e) {
+    e.preventDefault();
+  }
+
+  function guardOverlayTouchMove(e) {
+    const dialog = document.getElementById('lightboxDialog');
+    if (!dialog || dialog.hidden) return;
+    if (e.touches.length > 1) {
+      e.preventDefault();
+      return;
+    }
+    const stage = document.getElementById('lightboxStage');
+    if (stage && stage.contains(e.target)) {
+      e.preventDefault();
+    }
+  }
+
+  function guardOverlayWheel(e) {
+    if (e.ctrlKey) {
+      e.preventDefault();
+    }
+  }
+
+  function attachLightboxZoomGuards() {
+    if (LB_ZOOM.guardsAttached) return;
+    const dialog = document.getElementById('lightboxDialog');
+    const stage = document.getElementById('lightboxStage');
+    document.addEventListener('gesturestart', preventBrowserZoomGesture, { passive: false });
+    document.addEventListener('gesturechange', preventBrowserZoomGesture, { passive: false });
+    document.addEventListener('gestureend', preventBrowserZoomGesture, { passive: false });
+    if (dialog) {
+      dialog.addEventListener('touchmove', guardOverlayTouchMove, { passive: false });
+    }
+    if (stage) {
+      stage.addEventListener('wheel', guardOverlayWheel, { passive: false });
+    }
+    LB_ZOOM.guardsAttached = true;
+  }
+
+  function detachLightboxZoomGuards() {
+    if (!LB_ZOOM.guardsAttached) return;
+    const dialog = document.getElementById('lightboxDialog');
+    const stage = document.getElementById('lightboxStage');
+    document.removeEventListener('gesturestart', preventBrowserZoomGesture, { passive: false });
+    document.removeEventListener('gesturechange', preventBrowserZoomGesture, { passive: false });
+    document.removeEventListener('gestureend', preventBrowserZoomGesture, { passive: false });
+    if (dialog) {
+      dialog.removeEventListener('touchmove', guardOverlayTouchMove, { passive: false });
+    }
+    if (stage) {
+      stage.removeEventListener('wheel', guardOverlayWheel, { passive: false });
+    }
+    LB_ZOOM.guardsAttached = false;
+  }
+
   function updateLightboxContent() {
     const items = state.lightboxItems;
     if (!items || !items.length || state.lightboxIndex < 0) return;
+    resetLightboxTransform(false);
     const item = items[state.lightboxIndex];
     const img = document.getElementById('lightboxImg');
     if (img) {
@@ -706,12 +969,14 @@
     state.lightboxItems = items;
     state.lastFocusedEl = triggerEl || document.activeElement;
     state.lightboxIndex = index;
+    resetLightboxTransform(false);
     updateLightboxContent();
     const backdrop = document.getElementById('lightboxBackdrop');
     const dialog = document.getElementById('lightboxDialog');
     if (backdrop) backdrop.hidden = false;
     if (dialog) dialog.hidden = false;
     document.body.style.overflow = 'hidden';
+    attachLightboxZoomGuards();
     const closeBtn = document.getElementById('lightboxCloseBtn');
     if (closeBtn) closeBtn.focus();
   }
@@ -719,6 +984,8 @@
   function closeLightbox() {
     const dialog = document.getElementById('lightboxDialog');
     if (!dialog || dialog.hidden) return;
+    detachLightboxZoomGuards();
+    resetLightboxTransform(false);
     const backdrop = document.getElementById('lightboxBackdrop');
     if (backdrop) backdrop.hidden = true;
     dialog.hidden = true;
@@ -814,46 +1081,243 @@
       });
     });
 
-    // Lightbox events (buttons + touch swipe)
+    // Lightbox events (buttons + pinch/double-tap/pan/swipe)
     document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
-    document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxBackdrop').addEventListener('click', () => {
+      if (Date.now() < LB_ZOOM.suppressBackdropCloseUntil) return;
+      if (LB_ZOOM.scale <= LB_ZOOM.SNAP_BACK) closeLightbox();
+    });
     const lightboxDialog = document.getElementById('lightboxDialog');
+    const lightboxStage = document.getElementById('lightboxStage');
+    const lightboxImg = document.getElementById('lightboxImg');
+
     lightboxDialog.addEventListener('click', (e) => {
-      if (e.target.id === 'lightboxDialog') closeLightbox();
+      if (e.target.id !== 'lightboxDialog') return;
+      if (Date.now() < LB_ZOOM.suppressBackdropCloseUntil) return;
+      if (LB_ZOOM.scale <= LB_ZOOM.SNAP_BACK) closeLightbox();
     });
     document.getElementById('lightboxPrevBtn').addEventListener('click', () => stepLightbox(-1));
     document.getElementById('lightboxNextBtn').addEventListener('click', () => stepLightbox(1));
 
-    let swipeStartX = 0;
-    let swipeStartY = 0;
-    let swipeActive = false;
-
-    lightboxDialog.addEventListener('touchstart', (e) => {
-      if (lightboxDialog.hidden || e.touches.length !== 1) {
-        swipeActive = false;
+    // Touch gestures on the lightbox stage (pinch 1x-4x, double-tap 1x<->2.5x, clamped pan, 1x swipe)
+    lightboxStage.addEventListener('touchstart', (e) => {
+      if (lightboxDialog.hidden) return;
+      if (e.touches.length === 2) {
+        LB_ZOOM.isPinching = true;
+        LB_ZOOM.hadMultiTouch = true;
+        LB_ZOOM.isPanning = false;
+        LB_ZOOM.isSwiping = false;
+        LB_ZOOM.lastTapTime = 0;
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        const mid = getTouchMidpoint(t1, t2);
+        const pt = getStagePoint(mid.x, mid.y);
+        LB_ZOOM.pinchStartDist = Math.max(1, getTouchDistance(t1, t2));
+        LB_ZOOM.pinchStartScale = LB_ZOOM.scale;
+        LB_ZOOM.pinchAnchorIx = (pt.dx - LB_ZOOM.x) / LB_ZOOM.scale;
+        LB_ZOOM.pinchAnchorIy = (pt.dy - LB_ZOOM.y) / LB_ZOOM.scale;
+        applyLightboxTransform(false);
         return;
       }
-      swipeStartX = e.touches[0].clientX;
-      swipeStartY = e.touches[0].clientY;
-      swipeActive = true;
-    }, { passive: true });
 
-    lightboxDialog.addEventListener('touchend', (e) => {
-      if (!swipeActive || lightboxDialog.hidden || e.changedTouches.length !== 1) return;
-      swipeActive = false;
-      const dx = e.changedTouches[0].clientX - swipeStartX;
-      const dy = e.changedTouches[0].clientY - swipeStartY;
-      if (Math.abs(dy) > Math.abs(dx)) return;
-      if (Math.abs(dx) < 45) return;
-      if (dx < 0) {
-        stepLightbox(1);
-      } else {
-        stepLightbox(-1);
+      if (e.touches.length === 1 && !LB_ZOOM.hadMultiTouch) {
+        const t = e.touches[0];
+        const now = Date.now();
+        const isQuickDoubleTap =
+          now - LB_ZOOM.lastTapTime <= LB_ZOOM.DOUBLE_TAP_MS &&
+          Math.hypot(t.clientX - LB_ZOOM.lastTapX, t.clientY - LB_ZOOM.lastTapY) <= LB_ZOOM.DOUBLE_TAP_DIST;
+
+        if (isQuickDoubleTap) {
+          LB_ZOOM.lastTapTime = 0;
+          LB_ZOOM.isPanning = false;
+          LB_ZOOM.isSwiping = false;
+          LB_ZOOM.suppressBackdropCloseUntil = now + 350;
+          toggleLightboxZoomAt(t.clientX, t.clientY);
+          return;
+        }
+
+        LB_ZOOM.lastTapTime = now;
+        LB_ZOOM.lastTapX = t.clientX;
+        LB_ZOOM.lastTapY = t.clientY;
+
+        if (LB_ZOOM.scale > LB_ZOOM.SNAP_BACK) {
+          LB_ZOOM.isPanning = true;
+          LB_ZOOM.isSwiping = false;
+          LB_ZOOM.panStartClientX = t.clientX;
+          LB_ZOOM.panStartClientY = t.clientY;
+          LB_ZOOM.panStartX = LB_ZOOM.x;
+          LB_ZOOM.panStartY = LB_ZOOM.y;
+          applyLightboxTransform(false);
+        } else {
+          LB_ZOOM.isSwiping = true;
+          LB_ZOOM.isPanning = false;
+          LB_ZOOM.swipeStartX = t.clientX;
+          LB_ZOOM.swipeStartY = t.clientY;
+        }
       }
     }, { passive: true });
 
-    lightboxDialog.addEventListener('touchcancel', () => {
-      swipeActive = false;
+    lightboxStage.addEventListener('touchmove', (e) => {
+      if (lightboxDialog.hidden) return;
+      if (LB_ZOOM.isPinching && e.touches.length === 2) {
+        e.preventDefault();
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        const dist = getTouchDistance(t1, t2);
+        const ratio = dist / LB_ZOOM.pinchStartDist;
+        let nextScale = LB_ZOOM.pinchStartScale * ratio;
+        if (nextScale < LB_ZOOM.MIN) {
+          nextScale = Math.max(LB_ZOOM.ELASTIC_MIN, LB_ZOOM.MIN - (LB_ZOOM.MIN - nextScale) * 0.25);
+        } else if (nextScale > LB_ZOOM.MAX) {
+          nextScale = Math.min(LB_ZOOM.ELASTIC_MAX, LB_ZOOM.MAX + (nextScale - LB_ZOOM.MAX) * 0.25);
+        }
+        const mid = getTouchMidpoint(t1, t2);
+        const pt = getStagePoint(mid.x, mid.y);
+        LB_ZOOM.scale = nextScale;
+        LB_ZOOM.x = pt.dx - LB_ZOOM.pinchAnchorIx * nextScale;
+        LB_ZOOM.y = pt.dy - LB_ZOOM.pinchAnchorIy * nextScale;
+        applyLightboxTransform(false);
+        return;
+      }
+
+      if (LB_ZOOM.isPanning && e.touches.length === 1 && !LB_ZOOM.hadMultiTouch) {
+        e.preventDefault();
+        const t = e.touches[0];
+        const rawX = LB_ZOOM.panStartX + (t.clientX - LB_ZOOM.panStartClientX);
+        const rawY = LB_ZOOM.panStartY + (t.clientY - LB_ZOOM.panStartClientY);
+        const clamped = clampLightboxPan(rawX, rawY, LB_ZOOM.scale);
+        LB_ZOOM.x = clamped.x;
+        LB_ZOOM.y = clamped.y;
+        if (Math.hypot(t.clientX - LB_ZOOM.panStartClientX, t.clientY - LB_ZOOM.panStartClientY) > 6) {
+          LB_ZOOM.lastTapTime = 0;
+        }
+        applyLightboxTransform(false);
+      } else if (LB_ZOOM.isSwiping && e.touches.length === 1) {
+        const t = e.touches[0];
+        if (Math.hypot(t.clientX - LB_ZOOM.swipeStartX, t.clientY - LB_ZOOM.swipeStartY) > 10) {
+          LB_ZOOM.lastTapTime = 0;
+        }
+      }
+    }, { passive: false });
+
+    const finishLightboxTouch = (e) => {
+      if (LB_ZOOM.isPinching && e.touches.length < 2) {
+        LB_ZOOM.isPinching = false;
+        LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 350;
+        if (LB_ZOOM.scale < LB_ZOOM.SNAP_BACK) {
+          LB_ZOOM.scale = 1;
+          LB_ZOOM.x = 0;
+          LB_ZOOM.y = 0;
+          applyLightboxTransform(true);
+        } else {
+          const settledScale = Math.min(LB_ZOOM.MAX, LB_ZOOM.scale);
+          const clamped = clampLightboxPan(LB_ZOOM.x, LB_ZOOM.y, settledScale);
+          LB_ZOOM.scale = settledScale;
+          LB_ZOOM.x = clamped.x;
+          LB_ZOOM.y = clamped.y;
+          applyLightboxTransform(true);
+        }
+      }
+
+      if (e.touches.length === 0) {
+        if (LB_ZOOM.isPanning) {
+          LB_ZOOM.isPanning = false;
+          LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 350;
+          const clamped = clampLightboxPan(LB_ZOOM.x, LB_ZOOM.y, LB_ZOOM.scale);
+          LB_ZOOM.x = clamped.x;
+          LB_ZOOM.y = clamped.y;
+          applyLightboxTransform(true);
+        } else if (LB_ZOOM.isSwiping && !LB_ZOOM.hadMultiTouch && e.changedTouches.length === 1) {
+          LB_ZOOM.isSwiping = false;
+          if (LB_ZOOM.scale <= LB_ZOOM.SNAP_BACK) {
+            const dx = e.changedTouches[0].clientX - LB_ZOOM.swipeStartX;
+            const dy = e.changedTouches[0].clientY - LB_ZOOM.swipeStartY;
+            if (Math.abs(dy) <= Math.abs(dx) && Math.abs(dx) >= LB_ZOOM.SWIPE_MIN_PX) {
+              LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 350;
+              stepLightbox(dx < 0 ? 1 : -1);
+            }
+          }
+        }
+        LB_ZOOM.hadMultiTouch = false;
+        LB_ZOOM.isSwiping = false;
+        LB_ZOOM.isPanning = false;
+      }
+    };
+
+    lightboxStage.addEventListener('touchend', finishLightboxTouch, { passive: true });
+    lightboxStage.addEventListener('touchcancel', finishLightboxTouch, { passive: true });
+
+    // Lightweight desktop double-click zoom (1x <-> 2.5x) & drag-to-pan when zoomed
+    if (lightboxImg) {
+      lightboxImg.addEventListener('dblclick', (e) => {
+        if (lightboxDialog.hidden) return;
+        e.preventDefault();
+        toggleLightboxZoomAt(e.clientX, e.clientY);
+      });
+    }
+
+    lightboxStage.addEventListener('mousedown', (e) => {
+      if (lightboxDialog.hidden || e.button !== 0) return;
+      if (LB_ZOOM.scale <= LB_ZOOM.SNAP_BACK) return;
+      e.preventDefault();
+      LB_ZOOM.mouseDragging = true;
+      LB_ZOOM.mouseMoved = false;
+      LB_ZOOM.panStartClientX = e.clientX;
+      LB_ZOOM.panStartClientY = e.clientY;
+      LB_ZOOM.panStartX = LB_ZOOM.x;
+      LB_ZOOM.panStartY = LB_ZOOM.y;
+      applyLightboxTransform(false);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!LB_ZOOM.mouseDragging) return;
+      const rawX = LB_ZOOM.panStartX + (e.clientX - LB_ZOOM.panStartClientX);
+      const rawY = LB_ZOOM.panStartY + (e.clientY - LB_ZOOM.panStartClientY);
+      if (Math.hypot(e.clientX - LB_ZOOM.panStartClientX, e.clientY - LB_ZOOM.panStartClientY) > 4) {
+        LB_ZOOM.mouseMoved = true;
+      }
+      const clamped = clampLightboxPan(rawX, rawY, LB_ZOOM.scale);
+      LB_ZOOM.x = clamped.x;
+      LB_ZOOM.y = clamped.y;
+      applyLightboxTransform(false);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!LB_ZOOM.mouseDragging) return;
+      LB_ZOOM.mouseDragging = false;
+      if (LB_ZOOM.mouseMoved) {
+        LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 250;
+      }
+      applyLightboxTransform(true);
+    });
+
+    // Horizontal swipe on dialog chrome outside stage only at 1x
+    let outerSwipeX = 0;
+    let outerSwipeY = 0;
+    let outerSwipeActive = false;
+    lightboxDialog.addEventListener('touchstart', (e) => {
+      if (lightboxDialog.hidden || e.touches.length !== 1 || LB_ZOOM.scale > LB_ZOOM.SNAP_BACK) {
+        outerSwipeActive = false;
+        return;
+      }
+      if (lightboxStage.contains(e.target)) {
+        outerSwipeActive = false;
+        return;
+      }
+      outerSwipeX = e.touches[0].clientX;
+      outerSwipeY = e.touches[0].clientY;
+      outerSwipeActive = true;
+    }, { passive: true });
+    lightboxDialog.addEventListener('touchend', (e) => {
+      if (!outerSwipeActive || lightboxDialog.hidden || e.changedTouches.length !== 1) return;
+      outerSwipeActive = false;
+      if (LB_ZOOM.scale > LB_ZOOM.SNAP_BACK) return;
+      const dx = e.changedTouches[0].clientX - outerSwipeX;
+      const dy = e.changedTouches[0].clientY - outerSwipeY;
+      if (Math.abs(dy) <= Math.abs(dx) && Math.abs(dx) >= LB_ZOOM.SWIPE_MIN_PX) {
+        LB_ZOOM.suppressBackdropCloseUntil = Date.now() + 350;
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
@@ -874,6 +1338,7 @@
   initFeaturedCarousel();
   renderServices();
   renderDesignAddons();
+  updatePortfolioFilterLabels();
   renderPortfolio();
   updateSummaryUI();
   bindEvents();
