@@ -854,15 +854,19 @@ h3 {
   margin-bottom: 1.4rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--rule);
+  min-width: 0;
 }
 
 .portfolio-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .portfolio-filter-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
@@ -1010,6 +1014,7 @@ h3 {
   background: var(--bg);
   border: 2px solid var(--ink);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  touch-action: pan-y;
 }
 
 .lightbox-figure img {
@@ -1021,6 +1026,9 @@ h3 {
   object-fit: contain;
   image-orientation: from-image;
   background: #14110E;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .lightbox-caption {
@@ -1659,6 +1667,34 @@ h3 {
   .section > .portfolio-container {
     width: calc(100% - 1.5rem);
     padding: 1.4rem 1.1rem;
+  }
+
+  .portfolio-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .portfolio-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .portfolio-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-filter-btn {
+    padding: 0.44rem 0.78rem;
+    font-size: 0.68rem;
+  }
+
+  .portfolio-count {
+    font-size: 0.7rem;
   }
 
   .portfolio-grid {

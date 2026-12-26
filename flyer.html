@@ -42,6 +42,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      image-orientation: from-image;
     }
 
     /* Viewer Toolbar */
@@ -79,6 +80,16 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: rgba(249, 246, 241, 0.7);
+    }
+
+    .wordmark-x {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.76em;
+      opacity: 0.72;
+      vertical-align: 0.05em;
+      margin-inline: 0.06em;
     }
 
     .format-tabs {
@@ -133,10 +144,10 @@
       font-size: 0.8rem;
       color: #4A443D;
       text-align: center;
-      max-width: 68ch;
+      max-width: 72ch;
     }
 
-    /* Full-bleed raw cheetah artboards — matching the Highlight Cover formula */
+    /* Full-bleed raw cheetah artboards */
     .artboard {
       position: relative;
       overflow: hidden;
@@ -156,76 +167,16 @@
       justify-content: center;
     }
 
-    .photo-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #EFECE6;
-      border: 2px solid var(--ink);
-      padding: 24px;
-      text-align: center;
-    }
-
-    .placeholder-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      border: 2px dashed rgba(20, 17, 14, 0.35);
-      background: var(--paper);
-      padding: 28px 32px;
-      width: 100%;
-      height: 100%;
-      justify-content: center;
-    }
-
-    .placeholder-box span {
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--burgundy);
-    }
-
-    .placeholder-box strong {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .placeholder-box small {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .board-post .placeholder-box {
-      padding: 18px 20px;
-    }
-
-    .board-post .placeholder-box strong {
-      font-size: 24px;
-    }
-
-    .board-post .placeholder-box span {
-      font-size: 11.5px;
-    }
-
-    .board-post .placeholder-box small {
-      font-size: 12px;
-    }
-
     .board-story {
       width: 1080px;
       height: 1920px;
-      padding: 150px 92px 154px;
+      padding: 132px 84px 136px;
     }
 
     .board-post {
       width: 1080px;
       height: 1350px;
-      padding: 82px 82px;
+      padding: 66px 70px;
     }
 
     .board-highlight {
@@ -268,7 +219,7 @@
       margin: 0 !important;
     }
 
-    /* Framed warm-ivory card sitting cleanly over raw cheetah print */
+    /* Framed warm-ivory card over raw cheetah print */
     .flyer-sheet {
       width: 100%;
       height: 100%;
@@ -285,16 +236,16 @@
       text-align: center;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       border-bottom: 2.5px solid var(--ink);
-      padding: 18px 24px;
-      font-size: 17px;
+      padding: 17px 24px;
+      font-size: 16px;
       flex-shrink: 0;
     }
 
     .board-post .sheet-burgundy-bar {
-      padding: 14px 20px;
-      font-size: 14px;
+      padding: 13px 20px;
+      font-size: 13.5px;
     }
 
     .sheet-inner {
@@ -302,11 +253,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 38px 46px 36px;
+      padding: 32px 44px 30px;
     }
 
     .board-post .sheet-inner {
-      padding: 30px 36px 28px;
+      padding: 24px 34px 22px;
     }
 
     /* Header */
@@ -314,54 +265,55 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 3px solid var(--ink);
     }
 
     .flyer-wordmark {
       font-family: var(--font-serif);
-      font-size: 72px;
+      font-size: 62px;
       font-weight: 800;
-      letter-spacing: 0.16em;
-      line-height: 0.92;
+      letter-spacing: 0.12em;
+      line-height: 0.94;
       margin: 0;
+      white-space: nowrap;
     }
 
     .board-post .flyer-wordmark {
-      font-size: 56px;
+      font-size: 48px;
     }
 
     .flyer-desc {
-      margin: 10px 0 0;
-      font-size: 16px;
+      margin: 9px 0 0;
+      font-size: 14px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       color: var(--muted);
     }
 
     .board-post .flyer-desc {
-      font-size: 13.5px;
+      font-size: 12px;
       margin-top: 6px;
     }
 
     .flyer-tag {
       text-align: right;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       line-height: 1.5;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .board-post .flyer-tag {
-      font-size: 13px;
+      font-size: 12px;
     }
 
     /* Story Photo & Menu */
     .story-hero-photo {
-      margin-top: 22px;
+      margin-top: 18px;
       height: 315px;
       width: 100%;
       overflow: hidden;
@@ -369,11 +321,15 @@
       background: var(--stone);
     }
 
+    .story-hero-photo img {
+      object-position: center 62%;
+    }
+
     .story-caption {
       display: flex;
       justify-content: space-between;
-      margin-top: 10px;
-      font-size: 14px;
+      margin-top: 8px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -381,7 +337,7 @@
     }
 
     .story-heading {
-      margin: 26px 0 12px;
+      margin: 22px 0 10px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -389,14 +345,14 @@
 
     .story-heading h2 {
       font-family: var(--font-serif);
-      font-size: 48px;
+      font-size: 44px;
       font-weight: 700;
       margin: 0;
       line-height: 1;
     }
 
     .story-heading span {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -409,15 +365,15 @@
 
     .ledger-row {
       display: grid;
-      grid-template-columns: 44px 1fr 100px 140px;
+      grid-template-columns: 40px 1fr 96px 128px;
       align-items: baseline;
-      padding: 18px 0;
+      padding: 13px 0;
       border-bottom: 1.5px solid var(--rule-strong);
       gap: 10px;
     }
 
     .ledger-num {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--faint);
       font-variant-numeric: tabular-nums;
@@ -425,7 +381,7 @@
 
     .ledger-name {
       font-family: var(--font-serif);
-      font-size: 34px;
+      font-size: 31px;
       font-weight: 700;
       line-height: 1.08;
     }
@@ -433,143 +389,183 @@
     .ledger-sub {
       font-family: var(--font-sans);
       display: block;
-      font-size: 15.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 3px;
+      line-height: 1.3;
     }
 
     .ledger-time {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--muted);
       text-align: right;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .ledger-price {
-      font-size: 32px;
+      font-size: 29px;
       font-weight: 700;
       text-align: right;
       font-variant-numeric: tabular-nums;
       line-height: 1;
+      white-space: nowrap;
     }
 
     .ledger-price small {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--faint);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
+    /* Design Tiers Strip (4 columns) */
     .design-strip {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--stone);
       border: 2px solid var(--ink);
-      padding: 20px 24px 22px;
+      padding: 18px 22px 20px;
     }
 
     .design-strip-title {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
       border-bottom: 1.5px solid var(--rule-strong);
     }
 
     .design-strip-title strong {
       font-family: var(--font-serif);
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
     }
 
     .design-strip-title span {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--burgundy);
     }
 
-    .addon-grid-2 {
+    .tier-grid-4 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
     }
 
-    .addon-col strong {
-      display: block;
-      font-size: 16px;
+    .tier-col {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      padding: 12px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tier-col strong {
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      color: var(--ink);
+      line-height: 1.25;
     }
 
-    .addon-col span {
-      font-size: 28px;
+    .tier-col .tier-amt {
+      font-size: 22px;
       font-weight: 700;
-      display: block;
-      margin-bottom: 3px;
+      color: var(--burgundy);
       font-variant-numeric: tabular-nums;
+      margin-top: 2px;
     }
 
-    .addon-col small {
-      display: block;
-      font-size: 14.5px;
+    .tier-col small {
+      font-size: 12px;
       font-weight: 500;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.3;
+    }
+
+    .tier-col .tier-dur {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .design-vary-note {
-      margin: 12px 0 0;
-      font-size: 14.5px;
-      font-weight: 700;
+      margin: 11px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .deposit-note-box {
+      margin-top: 16px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-left: 8px solid var(--burgundy);
+      padding: 14px 18px;
+      font-size: 14px;
+      line-height: 1.45;
       color: var(--ink);
     }
 
     .flyer-footer {
       margin-top: auto;
-      padding-top: 22px;
+      padding-top: 18px;
       border-top: 3px solid var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 20px;
+      gap: 18px;
     }
 
     .footer-cta strong {
       display: block;
       font-family: var(--font-serif);
-      font-size: 36px;
+      font-size: 30px;
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.08;
     }
 
     .footer-cta span {
       display: block;
-      margin-top: 5px;
-      font-size: 16px;
+      margin-top: 4px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--muted);
     }
 
+    .footer-link {
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
     .footer-contact {
       text-align: right;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--ink);
     }
 
     .footer-contact .muted-line {
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -577,13 +573,13 @@
 
     /* POST 4:5 Details */
     .post-body-grid {
-      margin-top: 24px;
+      margin-top: 20px;
       display: grid;
-      grid-template-columns: 335px 1fr;
-      gap: 34px;
+      grid-template-columns: 315px 1fr;
+      gap: 28px;
       align-items: stretch;
       flex: 1;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .post-photo-col {
@@ -593,10 +589,14 @@
     }
 
     .post-photo-main {
-      height: 410px;
+      height: 390px;
       overflow: hidden;
       border: 2px solid var(--ink);
       background: var(--stone);
+    }
+
+    .post-photo-main img {
+      object-position: center 55%;
     }
 
     .post-photo-secondary {
@@ -604,13 +604,13 @@
       overflow: hidden;
       border: 2px solid var(--ink);
       background: var(--stone);
-      min-height: 190px;
+      min-height: 210px;
     }
 
     .post-photo-cap {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -624,20 +624,20 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 10px;
     }
 
     .post-menu-head h2 {
       font-family: var(--font-serif);
-      font-size: 35px;
+      font-size: 33px;
       font-weight: 700;
       margin: 0;
       white-space: nowrap;
     }
 
     .post-menu-head span {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -646,107 +646,122 @@
     }
 
     .board-post .ledger-row {
-      grid-template-columns: 28px 1fr 64px 98px;
-      padding: 16px 0;
+      grid-template-columns: 26px 1fr 70px 88px;
+      padding: 11px 0;
       gap: 8px;
     }
 
     .board-post .ledger-num {
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     .board-post .ledger-name {
-      font-size: 24px;
-      white-space: nowrap;
+      font-size: 22px;
+      line-height: 1.08;
     }
 
     .board-post .ledger-sub {
-      font-size: 13px;
-      margin-top: 3px;
+      font-size: 12px;
+      margin-top: 2px;
     }
 
     .board-post .ledger-time {
-      font-size: 13.5px;
+      font-size: 12.5px;
     }
 
     .board-post .ledger-price {
-      font-size: 25px;
+      font-size: 22px;
     }
 
     .board-post .ledger-price small {
-      font-size: 10.5px;
+      font-size: 10px;
       margin-bottom: 2px;
     }
 
     .board-post .design-strip {
-      margin-top: 20px;
-      padding: 16px 20px;
+      margin-top: 14px;
+      padding: 13px 14px 14px;
     }
 
     .board-post .design-strip-title {
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
     }
 
     .board-post .design-strip-title strong {
-      font-size: 24px;
+      font-size: 21px;
     }
 
     .board-post .design-strip-title span {
-      font-size: 11.5px;
+      font-size: 10.5px;
     }
 
-    .board-post .addon-col strong {
-      font-size: 13px;
+    .board-post .tier-grid-4 {
+      gap: 8px;
     }
 
-    .board-post .addon-col span {
-      font-size: 23px;
+    .board-post .tier-col {
+      padding: 9px 9px 10px;
     }
 
-    .board-post .addon-col small {
-      font-size: 12.5px;
+    .board-post .tier-col strong {
+      font-size: 10.5px;
+    }
+
+    .board-post .tier-col .tier-amt {
+      font-size: 17px;
+    }
+
+    .board-post .tier-col small {
+      font-size: 10px;
+    }
+
+    .board-post .tier-col .tier-dur {
+      font-size: 9.5px;
     }
 
     .board-post .design-vary-note {
-      font-size: 12.5px;
-      margin-top: 10px;
+      font-size: 11px;
+      margin-top: 8px;
     }
 
     .post-note-box {
-      margin-top: auto;
-      padding-top: 14px;
-      font-size: 13.5px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-left: 6px solid var(--burgundy);
+      font-size: 11.5px;
       font-weight: 500;
-      line-height: 1.48;
-      color: var(--muted);
+      line-height: 1.42;
+      color: var(--ink);
     }
 
     .board-post .flyer-footer {
-      padding-top: 16px;
+      padding-top: 14px;
       margin-top: 0;
     }
 
     .board-post .footer-cta strong {
-      font-size: 29px;
+      font-size: 25px;
     }
 
     .board-post .footer-cta span {
-      font-size: 14px;
-    }
-
-    .board-post .footer-contact {
-      font-size: 16px;
-    }
-
-    .board-post .footer-contact .muted-line {
       font-size: 12.5px;
     }
 
-    /* HIGHLIGHT COVER (the signature reference design) */
+    .board-post .footer-contact {
+      font-size: 15px;
+    }
+
+    .board-post .footer-contact .muted-line {
+      font-size: 11.5px;
+    }
+
+    /* HIGHLIGHT COVER */
     .highlight-ring {
-      width: 600px;
-      height: 600px;
+      width: 620px;
+      height: 620px;
       border-radius: 50%;
       border: 3.5px solid var(--ink);
       display: flex;
@@ -754,17 +769,19 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 64px;
+      padding: 58px;
       background: var(--paper);
     }
 
     .highlight-brand {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.34em;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--ink);
       margin-bottom: 24px;
+      white-space: nowrap;
     }
 
     .highlight-title {
@@ -784,9 +801,9 @@
     }
 
     .highlight-sub {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -826,7 +843,7 @@
 <body>
   <header class="toolbar">
     <div class="toolbar-left">
-      <span class="toolbar-title">NAILS × MAE</span>
+      <span class="toolbar-title">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</span>
       <span class="toolbar-sub">Promotional Flyer Studio</span>
     </div>
 
@@ -841,37 +858,33 @@
 
   <main class="stage">
     <p class="stage-note">
-      Ready-to-upload PNG exports are saved in <code>flyers/</code>. Edit studio details in
-      <code>square-config.js</code> to update automatically.
+      Ready-to-upload PNG exports are saved in <code>flyers/</code>. Details sync automatically from
+      <code>square-config.js</code> · Book at <code>squareup.com/appointments/book/LAMQZGQZ7EHS3</code>.
     </p>
 
     <!-- 1. INSTAGRAM / FACEBOOK STORY & HIGHLIGHT (1080 × 1920) -->
     <article class="artboard board-story active" id="board-story" aria-label="9:16 Story and Highlight Flyer">
       <div class="flyer-sheet">
-        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Deposit via Square · By Appointment Only</div>
+        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Base Deposit ($20 Tier 3) · New Braunfels, TX</div>
         <div class="sheet-inner">
           <div>
             <header class="flyer-top">
               <div>
-                <h1 class="flyer-wordmark js-wordmark">NAILS × MAE</h1>
+                <h1 class="flyer-wordmark js-wordmark">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</h1>
                 <p class="flyer-desc js-descriptor">Private Nail Studio · New Braunfels, TX</p>
               </div>
               <div class="flyer-tag">
-                <div class="js-city-short">New Braunfels, TX</div>
+                <div class="js-domain">nailsxmae.com</div>
                 <div>By Appointment</div>
               </div>
             </header>
 
-            <div class="story-hero-photo photo-placeholder">
-              <div class="placeholder-box">
-                <span>Photo Placeholder · 01</span>
-                <strong>Your Hero Nail Photo</strong>
-                <small>assets/hero-manicure.jpg · 4:3 Landscape</small>
-              </div>
+            <div class="story-hero-photo">
+              <img src="./images/IMG_0678.jpeg?v=2" alt="Leopard, black and gold chrome nail set by Nails x Mae" />
             </div>
             <div class="story-caption">
               <span>Clean Prep · Structured Gel · Soft Gel-X</span>
-              <span>Now Booking</span>
+              <span>Introductory Pricing</span>
             </div>
 
             <div class="story-heading">
@@ -882,65 +895,89 @@
             <div class="ledger">
               <div class="ledger-row">
                 <span class="ledger-num">01</span>
-                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Cuticle work, shaping &amp; LED gel polish</span></div>
-                <span class="ledger-time">50 min</span>
-                <span class="ledger-price"><small>Starting at</small>$35</span>
+                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Dry cuticle work, shaping &amp; LED gel color</span></div>
+                <span class="ledger-time">~60 min</span>
+                <span class="ledger-price"><small>Starting at</small>$30+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">02</span>
-                <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Warm soak, smoothing, cuticle care &amp; gel</span></div>
-                <span class="ledger-time">60 min</span>
-                <span class="ledger-price"><small>Starting at</small>$35</span>
+                <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Warm soak, callus smoothing, cuticle care &amp; gel</span></div>
+                <span class="ledger-time">~60 min</span>
+                <span class="ledger-price"><small>Starting at</small>$35+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">03</span>
-                <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions</span></div>
-                <span class="ledger-time">90 min</span>
-                <span class="ledger-price"><small>Starting at</small>$40</span>
+                <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured builder gel for natural nail strength</span></div>
+                <span class="ledger-time">~75 min</span>
+                <span class="ledger-price"><small>Starting at</small>$40+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">04</span>
-                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Gentle soak-off &amp; cuticle oil finish</span></div>
-                <span class="ledger-time">30 min</span>
-                <span class="ledger-price"><small>Flat Rate</small>$15</span>
+                <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions in your shape</span></div>
+                <span class="ledger-time">~120 min</span>
+                <span class="ledger-price"><small>Starting at</small>$40+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">05</span>
-                <div class="ledger-name">Builder Gel Overlay<span class="ledger-sub">Structured natural nail strength &amp; shape</span></div>
-                <span class="ledger-time">75 min</span>
-                <span class="ledger-price"><small>Starting at</small>$30</span>
+                <div class="ledger-name">Gel-X Pedicure<span class="ledger-sub">Full-cover soft gel toe extensions &amp; gel finish</span></div>
+                <span class="ledger-time">~120 min</span>
+                <span class="ledger-price"><small>Starting at</small>$40+</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-num">06</span>
+                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Own work only (no salon acrylics) · $15 add-on w/ new set</span></div>
+                <span class="ledger-time">~45 min</span>
+                <span class="ledger-price"><small>Flat Rate</small>$20</span>
               </div>
             </div>
 
             <div class="design-strip">
               <div class="design-strip-title">
-                <strong>Design Upcharges</strong>
-                <span>Optional Add-Ons</span>
+                <strong>Design Tiers</strong>
+                <span>Choose One</span>
               </div>
-              <div class="addon-grid-2">
-                <div class="addon-col">
-                  <strong>Chrome Finish</strong>
-                  <span>+$5</span>
-                  <small>Pearl glaze or metallic chrome over gel</small>
+              <div class="tier-grid-4">
+                <div class="tier-col">
+                  <strong>Solid Color</strong>
+                  <span class="tier-amt">+$0</span>
+                  <small>Single solid gel polish included</small>
+                  <span class="tier-dur">Included</span>
                 </div>
-                <div class="addon-col">
-                  <strong>Gems &amp; Stones</strong>
-                  <span>$1–$5 each</span>
-                  <small>Priced per piece depending on size</small>
+                <div class="tier-col">
+                  <strong>Tier 1 · Simple</strong>
+                  <span class="tier-amt">+$5</span>
+                  <small>Lines, dots, or light gems (2 nails)</small>
+                  <span class="tier-dur">+15 min</span>
+                </div>
+                <div class="tier-col">
+                  <strong>Tier 2 · Detailed</strong>
+                  <span class="tier-amt">+$10</span>
+                  <small>French, aura, chrome, light charms</small>
+                  <span class="tier-dur">+30 min</span>
+                </div>
+                <div class="tier-col">
+                  <strong>Tier 3 · 3D / Junk</strong>
+                  <span class="tier-amt">+$20+</span>
+                  <small>Intricate art, heavy 3D / bling</small>
+                  <span class="tier-dur">+45 min</span>
                 </div>
               </div>
-              <p class="design-vary-note">Final price varies depending on design.</p>
+              <p class="design-vary-note">DM your inspo pic to @nailsxm4e within 24 hours of booking for your exact quote.</p>
+            </div>
+
+            <div class="deposit-note-box">
+              <strong>Deposit &amp; Payments:</strong> $15 non-refundable base deposit ($20 for Tier 3) via <strong>Square</strong> applied to your total. No deposit on standalone removal (Mon–Fri via DM). Balance due at studio: <strong>Apple Cash, Square (card / Tap to Pay), or Cash</strong>. No Cash App or Zelle.
             </div>
           </div>
 
           <footer class="flyer-footer">
             <div class="footer-cta">
               <strong class="js-deposit-cta">$15 Deposit via Square</strong>
-              <span>Applied toward your total · DM or Book Online</span>
+              <span>Book: <a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
             </div>
             <div class="footer-contact">
               <div class="js-handle">@nailsxm4e</div>
-              <div class="muted-line js-hours">Tue–Sat · 10 AM – 6:30 PM</div>
+              <div class="muted-line js-domain">nailsxmae.com</div>
             </div>
           </footer>
         </div>
@@ -950,34 +987,26 @@
     <!-- 2. FACEBOOK POST / INSTAGRAM FEED POST (1080 × 1350) -->
     <article class="artboard board-post" id="board-post" aria-label="4:5 Facebook and Instagram Post Flyer">
       <div class="flyer-sheet">
-        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Deposit via Square · By Appointment Only</div>
+        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Base Deposit ($20 Tier 3) · New Braunfels, TX</div>
         <div class="sheet-inner">
           <header class="flyer-top">
             <div>
-              <h1 class="flyer-wordmark js-wordmark">NAILS × MAE</h1>
+              <h1 class="flyer-wordmark js-wordmark">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</h1>
               <p class="flyer-desc js-descriptor">Private Nail Studio · New Braunfels, TX</p>
             </div>
             <div class="flyer-tag">
-              <div class="js-city-short">New Braunfels, TX</div>
+              <div class="js-domain">nailsxmae.com</div>
               <div>By Appointment Only</div>
             </div>
           </header>
 
           <div class="post-body-grid">
             <div class="post-photo-col">
-              <div class="post-photo-main photo-placeholder">
-                <div class="placeholder-box">
-                  <span>Photo Placeholder · 02</span>
-                  <strong>Your Gel-X Photo</strong>
-                  <small>assets/gelx-detail.jpg · 3:4</small>
-                </div>
+              <div class="post-photo-main">
+                <img src="./images/IMG_0678.jpeg?v=2" alt="Leopard, black and gold chrome nail set by Nails x Mae" />
               </div>
-              <div class="post-photo-secondary photo-placeholder">
-                <div class="placeholder-box">
-                  <span>Photo Placeholder · 03</span>
-                  <strong>Studio Photo</strong>
-                  <small>assets/studio-table.jpg · 4:3</small>
-                </div>
+              <div class="post-photo-secondary">
+                <img src="./images/IMG_0968.jpeg" alt="Silver chrome French tip nail set by Nails x Mae" />
               </div>
               <div class="post-photo-cap">One-on-One · Structured Gel · Clean Prep</div>
             </div>
@@ -991,71 +1020,90 @@
               <div class="ledger">
                 <div class="ledger-row">
                   <span class="ledger-num">01</span>
-                  <div class="ledger-name">Gel Manicure<span class="ledger-sub">Natural nail prep &amp; LED gel</span></div>
-                  <span class="ledger-time">50 min</span>
-                  <span class="ledger-price"><small>Starting</small>$35</span>
+                  <div class="ledger-name">Gel Manicure<span class="ledger-sub">Cuticle work, shaping &amp; LED gel</span></div>
+                  <span class="ledger-time">~60 min</span>
+                  <span class="ledger-price"><small>Starting</small>$30+</span>
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">02</span>
                   <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Soak, callus smooth &amp; gel</span></div>
-                  <span class="ledger-time">60 min</span>
-                  <span class="ledger-price"><small>Starting</small>$35</span>
+                  <span class="ledger-time">~60 min</span>
+                  <span class="ledger-price"><small>Starting</small>$35+</span>
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">03</span>
-                  <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions</span></div>
-                  <span class="ledger-time">90 min</span>
-                  <span class="ledger-price"><small>Starting</small>$40</span>
+                  <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured natural nail strength</span></div>
+                  <span class="ledger-time">~75 min</span>
+                  <span class="ledger-price"><small>Starting</small>$40+</span>
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">04</span>
-                  <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Gentle soak-off &amp; oil finish</span></div>
-                  <span class="ledger-time">30 min</span>
-                  <span class="ledger-price"><small>Flat</small>$15</span>
+                  <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions</span></div>
+                  <span class="ledger-time">~120 min</span>
+                  <span class="ledger-price"><small>Starting</small>$40+</span>
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">05</span>
-                  <div class="ledger-name">Builder Gel Overlay<span class="ledger-sub">Strength over natural nails</span></div>
-                  <span class="ledger-time">75 min</span>
-                  <span class="ledger-price"><small>Starting</small>$30</span>
+                  <div class="ledger-name">Gel-X Pedicure<span class="ledger-sub">Full-cover soft gel toe extensions</span></div>
+                  <span class="ledger-time">~120 min</span>
+                  <span class="ledger-price"><small>Starting</small>$40+</span>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-num">06</span>
+                  <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Own work only · $15 add-on w/ set</span></div>
+                  <span class="ledger-time">~45 min</span>
+                  <span class="ledger-price"><small>Flat</small>$20</span>
                 </div>
               </div>
 
               <div class="design-strip">
                 <div class="design-strip-title">
-                  <strong>Design Upcharges</strong>
-                  <span>Add-Ons</span>
+                  <strong>Design Tiers</strong>
+                  <span>Choose One</span>
                 </div>
-                <div class="addon-grid-2">
-                  <div class="addon-col">
-                    <strong>Chrome</strong>
-                    <span>+$5</span>
-                    <small>Pearl glaze or metallic finish</small>
+                <div class="tier-grid-4">
+                  <div class="tier-col">
+                    <strong>Solid</strong>
+                    <span class="tier-amt">+$0</span>
+                    <small>Included</small>
+                    <span class="tier-dur">+0 min</span>
                   </div>
-                  <div class="addon-col">
-                    <strong>Gems</strong>
-                    <span>$1–$5 each</span>
-                    <small>Priced per piece</small>
+                  <div class="tier-col">
+                    <strong>Tier 1</strong>
+                    <span class="tier-amt">+$5</span>
+                    <small>Simple art</small>
+                    <span class="tier-dur">+15 min</span>
+                  </div>
+                  <div class="tier-col">
+                    <strong>Tier 2</strong>
+                    <span class="tier-amt">+$10</span>
+                    <small>Detailed / chrome</small>
+                    <span class="tier-dur">+30 min</span>
+                  </div>
+                  <div class="tier-col">
+                    <strong>Tier 3</strong>
+                    <span class="tier-amt">+$20+</span>
+                    <small>3D / junk</small>
+                    <span class="tier-dur">+45 min</span>
                   </div>
                 </div>
-                <p class="design-vary-note">Price varies depending on design.</p>
+                <p class="design-vary-note">DM inspo pic within 24 hrs of booking. No salon acrylic removals.</p>
               </div>
 
-              <p class="post-note-box">
-                Please arrive with bare nails unless Gel-X Removal is booked.
-                24-hour notice required for complimentary rescheduling.
-              </p>
+              <div class="post-note-box">
+                <strong>$15 base deposit ($20 Tier 3) via Square</strong> — no deposit on standalone removal (Mon–Fri via DM). Balance: <strong>Apple Cash, Square, or Cash</strong> (no Cash App or Zelle).
+              </div>
             </div>
           </div>
 
           <footer class="flyer-footer">
             <div class="footer-cta">
               <strong class="js-deposit-cta">$15 Deposit via Square</strong>
-              <span>Link in bio or DM to book · Applied to your total</span>
+              <span><a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
             </div>
             <div class="footer-contact">
               <div class="js-handle">@nailsxm4e</div>
-              <div class="muted-line js-hours">Tue–Sat · 10 AM – 6:30 PM</div>
+              <div class="muted-line js-domain">nailsxmae.com</div>
             </div>
           </footer>
         </div>
@@ -1065,7 +1113,7 @@
     <!-- 3. INSTAGRAM HIGHLIGHT COVER (1080 × 1920) -->
     <article class="artboard board-highlight" id="board-highlight" aria-label="Instagram Highlight Cover">
       <div class="highlight-ring">
-        <span class="highlight-brand js-wordmark">NAILS × MAE</span>
+        <span class="highlight-brand js-wordmark">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</span>
         <h1 class="highlight-title">Price<br />List</h1>
         <div class="highlight-rule"></div>
         <span class="highlight-sub">Menu &amp; Info</span>
@@ -1073,25 +1121,47 @@
     </article>
   </main>
 
-  <script src="square-config.js"></script>
+  <script src="square-config.js?v=20261226d"></script>
   <script>
     (function () {
       const cfg = window.STUDIO_CONFIG;
       if (cfg) {
-        document.querySelectorAll('.js-wordmark').forEach((el) => (el.textContent = cfg.brandWordmark));
+        const renderWordmark = (el) => {
+          const parts = (cfg.brandWordmark || 'NAILS × MAE').split('×');
+          el.textContent = '';
+          if (parts.length === 2) {
+            el.appendChild(document.createTextNode(parts[0].trim() + ' '));
+            const sep = document.createElement('span');
+            sep.className = 'wordmark-x';
+            sep.setAttribute('aria-hidden', 'true');
+            sep.textContent = '×';
+            el.appendChild(sep);
+            el.appendChild(document.createTextNode(' ' + parts[1].trim()));
+          } else {
+            el.textContent = cfg.brandWordmark;
+          }
+        };
+
+        document.querySelectorAll('.js-wordmark').forEach(renderWordmark);
         document.querySelectorAll('.js-descriptor').forEach((el) => (el.textContent = cfg.brandDescriptor));
-        document.querySelectorAll('.js-city-short').forEach((el) => {
-          el.textContent = cfg.cityLine.split('·')[0].trim();
-        });
         document.querySelectorAll('.js-handle').forEach((el) => (el.textContent = cfg.instagramHandle));
-        document.querySelectorAll('.js-hours').forEach((el) => (el.textContent = cfg.hoursDetail));
+        document.querySelectorAll('.js-domain').forEach((el) => (el.textContent = cfg.domain || 'nailsxmae.com'));
+        const baseDep = cfg.square.depositAmount;
+        const t3Dep = baseDep + 5;
         const method = cfg.square.depositMethod || 'Square';
         document.querySelectorAll('.js-deposit-cta').forEach((el) => {
-          el.textContent = `$${cfg.square.depositAmount} Deposit via ${method}`;
+          el.textContent = `$${baseDep} Deposit via ${method} ($${t3Dep} Tier 3)`;
         });
         document.querySelectorAll('.js-banner-text').forEach((el) => {
-          el.textContent = `Now Booking · $${cfg.square.depositAmount} Deposit via ${method} · By Appointment Only`;
+          el.textContent = `Now Booking · $${baseDep} Base Deposit ($${t3Dep} Tier 3) · New Braunfels, TX`;
         });
+        if (cfg.square.bookingUrl) {
+          const shortUrl = cfg.square.bookingUrl.replace(/^https?:\/\//, '');
+          document.querySelectorAll('.js-booking-url').forEach((el) => {
+            el.href = cfg.square.bookingUrl;
+            el.textContent = shortUrl;
+          });
+        }
       }
 
       const params = new URLSearchParams(window.location.search);

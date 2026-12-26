@@ -670,14 +670,47 @@
       });
     });
 
-    // Lightbox events
+    // Lightbox events (buttons + touch swipe)
     document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
     document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
-    document.getElementById('lightboxDialog').addEventListener('click', (e) => {
+    const lightboxDialog = document.getElementById('lightboxDialog');
+    lightboxDialog.addEventListener('click', (e) => {
       if (e.target.id === 'lightboxDialog') closeLightbox();
     });
     document.getElementById('lightboxPrevBtn').addEventListener('click', () => stepLightbox(-1));
     document.getElementById('lightboxNextBtn').addEventListener('click', () => stepLightbox(1));
+
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipeActive = false;
+
+    lightboxDialog.addEventListener('touchstart', (e) => {
+      if (lightboxDialog.hidden || e.touches.length !== 1) {
+        swipeActive = false;
+        return;
+      }
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+      swipeActive = true;
+    }, { passive: true });
+
+    lightboxDialog.addEventListener('touchend', (e) => {
+      if (!swipeActive || lightboxDialog.hidden || e.changedTouches.length !== 1) return;
+      swipeActive = false;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dy) > Math.abs(dx)) return;
+      if (Math.abs(dx) < 45) return;
+      if (dx < 0) {
+        stepLightbox(1);
+      } else {
+        stepLightbox(-1);
+      }
+    }, { passive: true });
+
+    lightboxDialog.addEventListener('touchcancel', () => {
+      swipeActive = false;
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
