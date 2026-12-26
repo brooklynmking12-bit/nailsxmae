@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261226f" />
+  <link rel="stylesheet" href="styles.css?v=20261226g" />
 </head>
 <body>
   <!-- Burgundy Announcement Banner -->
@@ -81,10 +81,22 @@
         </div>
 
         <figure class="hero-media">
-          <div class="featured-grid" id="featuredGrid" aria-label="Featured nail sets">
-            <!-- Populated from app.js -->
+          <div class="featured-carousel" id="featuredCarousel" aria-roledescription="carousel" aria-label="Featured nail sets">
+            <div class="carousel-frame" id="carouselFrame">
+              <button type="button" class="carousel-slide-btn" id="carouselSlideBtn" aria-label="Open featured set in lightbox">
+                <img id="carouselImg" src="./images/IMG_0924.jpeg" alt="Sheer Pink French nail set by Nails x Mae" />
+                <span class="carousel-tier-pill is-t1" id="carouselTierPill">Tier 1 · +$5</span>
+                <span class="carousel-counter" id="carouselCounter">1 / 6</span>
+              </button>
+              <button type="button" class="carousel-arrow carousel-prev" id="carouselPrevBtn" aria-label="Previous featured set">‹</button>
+              <button type="button" class="carousel-arrow carousel-next" id="carouselNextBtn" aria-label="Next featured set">›</button>
+            </div>
+            <figcaption class="carousel-caption-bar">
+              <span class="carousel-caption-title" id="carouselCaptionTitle">Sheer Pink French</span>
+              <span class="carousel-caption-hint">Tap to expand</span>
+            </figcaption>
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Featured set slides"></div>
           </div>
-          <figcaption>Featured Sets — Tier 1 &amp; Tier 3 · Tap to Expand</figcaption>
         </figure>
       </div>
     </section>
@@ -492,7 +504,7 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next photo">›</button>
   </div>
 
-  <script src="square-config.js?v=20261226f"></script>
-  <script src="app.js?v=20261226f"></script>
+  <script src="square-config.js?v=20261226g"></script>
+  <script src="app.js?v=20261226g"></script>
 </body>
 </html>

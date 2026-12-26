@@ -168,6 +168,7 @@
     selectedServiceId: 'gel-manicure',
     selectedAddonId: 'solid',
     portfolioFilter: 'all',
+    carouselIndex: 0,
     lightboxItems: PORTFOLIO_PHOTOS,
     lightboxIndex: -1,
     lastFocusedEl: null,
@@ -512,39 +513,147 @@
     renderPortfolio();
   }
 
-  // Exact 4 Featured Sets displayed in the hero showcase (looked up from PORTFOLIO_PHOTOS so counts stay 39)
-  const FEATURED_SET_SPECS = [
-    { src: './images/IMG_0924.jpeg', pos: 'center 58%' },
-    { src: './images/IMG_0416.jpeg', pos: 'center 64%' },
-    { src: './images/IMG_0883.jpeg', pos: 'center 50%' },
-    { src: './images/IMG_0964.jpeg', pos: 'center 58%' }
+  // Exact 6 Featured Carousel Slides (1 -> 2 -> 3 -> 1 -> 2 -> 3 order, pulled from PORTFOLIO_PHOTOS so counts stay 39)
+  const FEATURED_CAROUSEL_SPECS = [
+    { src: './images/IMG_0924.jpeg', pos: 'center 58%', priceLabel: '+$5' },  // Tier 1 #6 of 14
+    { src: './images/IMG_0968.jpeg', pos: 'center 50%', priceLabel: '+$10' }, // Tier 2 #2 of 6
+    { src: './images/IMG_0416.jpeg', pos: 'center 64%', priceLabel: '+$20' }, // Tier 3 #2 of 10
+    { src: './images/IMG_0964.jpeg', pos: 'center 58%', priceLabel: '+$5' },  // Tier 1 #5 of 14
+    { src: './images/IMG_0288.jpeg', pos: 'center 56%', priceLabel: '+$10' }, // Tier 2 #3 of 6
+    { src: './images/IMG_0883.jpeg', pos: 'center 50%', priceLabel: '+$20' }  // Tier 3 #9 of 10
   ];
 
-  function renderFeaturedSets() {
-    const grid = document.getElementById('featuredGrid');
-    if (!grid) return;
-    const featured = FEATURED_SET_SPECS
+  function getFeaturedSlides() {
+    return FEATURED_CAROUSEL_SPECS
       .map((spec) => {
         const photo = PORTFOLIO_PHOTOS.find((p) => p.src === spec.src);
-        return photo ? { ...photo, pos: spec.pos } : null;
+        return photo ? { ...photo, pos: spec.pos, priceLabel: spec.priceLabel } : null;
       })
       .filter(Boolean);
+  }
 
-    grid.innerHTML = featured.map((photo, idx) => `
-      <button type="button" class="featured-card" data-featured-index="${idx}" aria-label="Expand featured set: ${photo.label} (Tier ${photo.tier})">
-        <span class="featured-thumb">
-          <img src="${photo.src}" alt="${photo.alt}" style="object-position: ${photo.pos};" />
-          <span class="featured-tier-pill">Tier ${photo.tier}</span>
-        </span>
-        <span class="featured-label">${photo.label}</span>
-      </button>
+  function updateCarouselSlide() {
+    const slides = getFeaturedSlides();
+    if (!slides.length) return;
+    const idx = ((state.carouselIndex % slides.length) + slides.length) % slides.length;
+    state.carouselIndex = idx;
+    const slide = slides[idx];
+
+    const img = document.getElementById('carouselImg');
+    if (img) {
+      img.src = slide.src;
+      img.alt = slide.alt;
+      img.style.objectPosition = slide.pos || 'center';
+    }
+
+    const pill = document.getElementById('carouselTierPill');
+    if (pill) {
+      pill.textContent = `Tier ${slide.tier} · ${slide.priceLabel}`;
+      pill.className = `carousel-tier-pill is-t${slide.tier}`;
+    }
+
+    const btn = document.getElementById('carouselSlideBtn');
+    if (btn) {
+      btn.setAttribute('aria-label', `Expand featured set: ${slide.label} (Tier ${slide.tier})`);
+    }
+
+    setText('carouselCounter', `${idx + 1} / ${slides.length}`);
+    setText('carouselCaptionTitle', slide.label);
+
+    document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+      const active = i === idx;
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function stepCarousel(delta) {
+    const slides = getFeaturedSlides();
+    if (!slides.length) return;
+    state.carouselIndex = (state.carouselIndex + delta + slides.length) % slides.length;
+    updateCarouselSlide();
+  }
+
+  function initFeaturedCarousel() {
+    const carousel = document.getElementById('featuredCarousel');
+    const dotsWrap = document.getElementById('carouselDots');
+    const frame = document.getElementById('carouselFrame');
+    const slideBtn = document.getElementById('carouselSlideBtn');
+    const prevBtn = document.getElementById('carouselPrevBtn');
+    const nextBtn = document.getElementById('carouselNextBtn');
+    if (!carousel || !dotsWrap || !frame || !slideBtn) return;
+
+    const slides = getFeaturedSlides();
+    if (!slides.length) return;
+
+    // Preload other slides cleanly without adding extra DOM <img> nodes
+    slides.forEach((s, i) => {
+      if (i > 0) {
+        const pre = new Image();
+        pre.src = s.src;
+      }
+    });
+
+    dotsWrap.innerHTML = slides.map((s, i) => `
+      <button
+        type="button"
+        class="carousel-dot ${i === 0 ? 'active' : ''}"
+        data-slide-index="${i}"
+        role="tab"
+        aria-selected="${i === 0}"
+        aria-label="Show slide ${i + 1}: ${s.label}"
+      ></button>
     `).join('');
 
-    grid.querySelectorAll('.featured-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        openLightboxFromList(featured, Number(card.dataset.featuredIndex), card);
+    dotsWrap.querySelectorAll('.carousel-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        state.carouselIndex = Number(dot.dataset.slideIndex);
+        updateCarouselSlide();
       });
     });
+
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepCarousel(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepCarousel(1); });
+
+    // Touch swipe left/right with click-vs-swipe guard (no auto-play)
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    let suppressClickUntil = 0;
+
+    frame.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    frame.addEventListener('touchend', (e) => {
+      if (!tracking || e.changedTouches.length !== 1) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dy) > Math.abs(dx)) return;
+      if (Math.abs(dx) < 42) return;
+      suppressClickUntil = Date.now() + 450;
+      if (dx < 0) {
+        stepCarousel(1);
+      } else {
+        stepCarousel(-1);
+      }
+    }, { passive: true });
+
+    frame.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+
+    slideBtn.addEventListener('click', (e) => {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        return;
+      }
+      openLightboxFromList(slides, state.carouselIndex, slideBtn);
+    });
+
+    updateCarouselSlide();
   }
 
   function renderPortfolio() {
@@ -762,7 +871,7 @@
   }
 
   hydrateBrand();
-  renderFeaturedSets();
+  initFeaturedCarousel();
   renderServices();
   renderDesignAddons();
   renderPortfolio();
