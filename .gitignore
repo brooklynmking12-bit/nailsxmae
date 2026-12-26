@@ -1,0 +1,6 @@
+# Ignore local backend secrets and Node dependencies if using server-example.js
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
