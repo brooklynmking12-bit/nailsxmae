@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAREN — Social &amp; Print Flyer</title>
+  <title>Nails x Mae — Social &amp; Print Flyer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -826,7 +826,7 @@
 <body>
   <header class="toolbar">
     <div class="toolbar-left">
-      <span class="toolbar-title">MAREN</span>
+      <span class="toolbar-title">NAILS × MAE</span>
       <span class="toolbar-sub">Promotional Flyer Studio</span>
     </div>
 
@@ -848,16 +848,16 @@
     <!-- 1. INSTAGRAM / FACEBOOK STORY & HIGHLIGHT (1080 × 1920) -->
     <article class="artboard board-story active" id="board-story" aria-label="9:16 Story and Highlight Flyer">
       <div class="flyer-sheet">
-        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $20 Apple Pay Deposit · By Appointment Only</div>
+        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Deposit via Square · By Appointment Only</div>
         <div class="sheet-inner">
           <div>
             <header class="flyer-top">
               <div>
-                <h1 class="flyer-wordmark js-wordmark">MAREN</h1>
-                <p class="flyer-desc js-descriptor">Private Nail Studio</p>
+                <h1 class="flyer-wordmark js-wordmark">NAILS × MAE</h1>
+                <p class="flyer-desc js-descriptor">Private Nail Studio · New Braunfels, TX</p>
               </div>
               <div class="flyer-tag">
-                <div class="js-city-short">Austin, TX</div>
+                <div class="js-city-short">New Braunfels, TX</div>
                 <div>By Appointment</div>
               </div>
             </header>
@@ -935,12 +935,12 @@
 
           <footer class="flyer-footer">
             <div class="footer-cta">
-              <strong class="js-deposit-cta">$20 Deposit · Apple Pay</strong>
+              <strong class="js-deposit-cta">$15 Deposit via Square</strong>
               <span>Applied toward your total · DM or Book Online</span>
             </div>
             <div class="footer-contact">
-              <div class="js-handle">@maren.nailstudio</div>
-              <div class="muted-line js-hours">Tue – Sat · 10:00 AM – 6:30 PM</div>
+              <div class="js-handle">@nailsxm4e</div>
+              <div class="muted-line js-hours">Tue–Sat · 10 AM – 6:30 PM</div>
             </div>
           </footer>
         </div>
@@ -950,15 +950,15 @@
     <!-- 2. FACEBOOK POST / INSTAGRAM FEED POST (1080 × 1350) -->
     <article class="artboard board-post" id="board-post" aria-label="4:5 Facebook and Instagram Post Flyer">
       <div class="flyer-sheet">
-        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $20 Apple Pay Deposit · By Appointment Only</div>
+        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Deposit via Square · By Appointment Only</div>
         <div class="sheet-inner">
           <header class="flyer-top">
             <div>
-              <h1 class="flyer-wordmark js-wordmark">MAREN</h1>
-              <p class="flyer-desc js-descriptor">Private Nail Studio</p>
+              <h1 class="flyer-wordmark js-wordmark">NAILS × MAE</h1>
+              <p class="flyer-desc js-descriptor">Private Nail Studio · New Braunfels, TX</p>
             </div>
             <div class="flyer-tag">
-              <div class="js-city-short">Austin, TX</div>
+              <div class="js-city-short">New Braunfels, TX</div>
               <div>By Appointment Only</div>
             </div>
           </header>
@@ -1050,12 +1050,12 @@
 
           <footer class="flyer-footer">
             <div class="footer-cta">
-              <strong class="js-deposit-cta">$20 Deposit · Apple Pay</strong>
+              <strong class="js-deposit-cta">$15 Deposit via Square</strong>
               <span>Link in bio or DM to book · Applied to your total</span>
             </div>
             <div class="footer-contact">
-              <div class="js-handle">@maren.nailstudio</div>
-              <div class="muted-line js-hours">Tue – Sat · 10:00 AM – 6:30 PM</div>
+              <div class="js-handle">@nailsxm4e</div>
+              <div class="muted-line js-hours">Tue–Sat · 10 AM – 6:30 PM</div>
             </div>
           </footer>
         </div>
@@ -1065,7 +1065,7 @@
     <!-- 3. INSTAGRAM HIGHLIGHT COVER (1080 × 1920) -->
     <article class="artboard board-highlight" id="board-highlight" aria-label="Instagram Highlight Cover">
       <div class="highlight-ring">
-        <span class="highlight-brand js-wordmark">MAREN</span>
+        <span class="highlight-brand js-wordmark">NAILS × MAE</span>
         <h1 class="highlight-title">Price<br />List</h1>
         <div class="highlight-rule"></div>
         <span class="highlight-sub">Menu &amp; Info</span>
@@ -1085,12 +1085,12 @@
         });
         document.querySelectorAll('.js-handle').forEach((el) => (el.textContent = cfg.instagramHandle));
         document.querySelectorAll('.js-hours').forEach((el) => (el.textContent = cfg.hoursDetail));
-        const method = cfg.square.depositMethod || 'Apple Pay';
+        const method = cfg.square.depositMethod || 'Square';
         document.querySelectorAll('.js-deposit-cta').forEach((el) => {
-          el.textContent = `$${cfg.square.depositAmount} Deposit · ${method}`;
+          el.textContent = `$${cfg.square.depositAmount} Deposit via ${method}`;
         });
         document.querySelectorAll('.js-banner-text').forEach((el) => {
-          el.textContent = `Now Booking · $${cfg.square.depositAmount} ${method} Deposit · By Appointment Only`;
+          el.textContent = `Now Booking · $${cfg.square.depositAmount} Deposit via ${method} · By Appointment Only`;
         });
       }
 
