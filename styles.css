@@ -166,8 +166,9 @@ code {
 
 .wordmark-group {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.7rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
   text-decoration: none;
   color: var(--ink);
   justify-self: start;
@@ -193,10 +194,12 @@ code {
 }
 
 .wordmark-sub {
-  font-size: 0.72rem;
+  font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink-muted);
+  white-space: nowrap;
+  line-height: 1.1;
 }
 
 .site-nav {
@@ -747,6 +750,44 @@ h3 {
   margin-top: auto;
   font-size: 0.74rem;
   color: var(--ink-faint);
+}
+
+.tier-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.25rem 0 0.15rem;
+}
+
+.tier-preview-thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-stone);
+  cursor: zoom-in;
+}
+
+.tier-btn.selected .tier-preview-thumb {
+  border-color: rgba(250, 245, 238, 0.55);
+}
+
+.tier-preview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-orientation: from-image;
+  transition: transform 0.2s ease;
+}
+
+.tier-preview-thumb:hover img {
+  transform: scale(1.06);
+}
+
+.portfolio-tag.is-tier {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #FAF5EE;
 }
 
 /* Inline Menu CTA Strip */

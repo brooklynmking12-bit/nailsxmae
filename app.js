@@ -37,8 +37,17 @@
       description: 'Structured builder gel applied over natural nails for durable strength and clean shape retention. Price varies depending on design.'
     },
     {
-      id: 'gel-x-full-set',
+      id: 'builder-gel-pedicure',
       num: '04',
+      name: 'Builder Gel Pedicure',
+      price: 40,
+      priceType: 'starting',
+      duration: 75,
+      description: 'Warm soak, cuticle work, and structured builder gel overlay on toenails for added strength and long-lasting wear. Price varies by design.'
+    },
+    {
+      id: 'gel-x-full-set',
+      num: '05',
       name: 'Gel-X Full Set',
       price: 40,
       priceType: 'starting',
@@ -46,8 +55,17 @@
       description: 'Full-cover soft gel extensions fitted in your preferred length and shape with solid gel color. Price varies depending on design.'
     },
     {
+      id: 'gel-x-pedicure',
+      num: '06',
+      name: 'Gel-X Pedicure',
+      price: 40,
+      priceType: 'starting',
+      duration: 120,
+      description: 'Soft gel full-cover toe extensions shaped to fit with solid gel color for a sleek, uniform finish. Price varies by design.'
+    },
+    {
       id: 'gel-x-removal',
-      num: '05',
+      num: '07',
       name: 'Gel-X Removal',
       price: 20,
       priceType: 'flat',
@@ -102,58 +120,72 @@
     }
   ];
 
+  // ---------------------------------------------------------------------------
+  // Portfolio Photos & Tier Example Previews
+  // Set `tier` to:
+  //   1    -> Tier 1 · Simple Art (shows as preview inside Tier 1 card)
+  //   2    -> Tier 2 · Detailed Art / Chrome (shows inside Tier 2 card)
+  //   3    -> Tier 3 · Intricate / 3D / Junk (shows inside Tier 3 card)
+  //   null -> Portfolio gallery only (not pinned as a tier example yet)
+  // ---------------------------------------------------------------------------
   const PORTFOLIO_PHOTOS = [
     // Studio / client sets — signature palette sets first
-    { src: './images/IMG_0678.jpeg', category: 'studio', label: 'Leopard, Black & Gold Chrome', alt: 'Black, gold chrome, and leopard print coffin nail set with gold heart accents by Nails x Mae' },
-    { src: './images/IMG_0944.jpeg', category: 'studio', label: 'Burgundy Starburst & Glitter', alt: 'Deep burgundy square nail set with gold starburst art and silver glitter accent nails by Nails x Mae' },
-    { src: './images/IMG_0968.jpeg', category: 'studio', label: 'Silver Chrome French', alt: 'Silver chrome French tip square nail set with textured bands by Nails x Mae' },
-    { src: './images/IMG_0552.jpeg', category: 'studio', label: 'Burgundy Bow & Cross', alt: 'Glossy deep burgundy square nail set with silver bow and cross charms by Nails x Mae' },
-    { src: './images/IMG_0288.jpeg', category: 'studio', label: 'Tortoise & Caramel Fall', alt: 'Tortoise shell, leopard, and warm caramel almond nail set by Nails x Mae' },
-    { src: './images/IMG_0399.jpeg', category: 'studio', label: 'Tortoise & Polka Dot Stiletto', alt: 'Tortoise shell, leopard, and white polka dot stiletto nail set by Nails x Mae' },
-    { src: './images/IMG_0416.jpeg', category: 'studio', label: 'Red & Black Gothic Hearts', alt: 'Deep red, black, and gold gothic heart stiletto nail set by Nails x Mae' },
-    { src: './images/IMG_0976.jpeg', category: 'studio', label: 'Black, Silver & Leopard', alt: 'Black, silver, and leopard print detailed stiletto nail set by Nails x Mae' },
-    { src: './images/IMG_0549.jpeg', category: 'studio', label: 'Burgundy & Cream Stars', alt: 'Deep burgundy and cream stiletto nail set with star accents by Nails x Mae' },
-    { src: './images/IMG_0269.jpeg', category: 'studio', label: 'Burgundy Plaid & Stars', alt: 'Burgundy and cream plaid and star accent nail set by Nails x Mae' },
-    { src: './images/IMG_0442.jpeg', category: 'studio', label: 'Leopard & Polka Dot Almond', alt: 'Tortoise shell, leopard print, and white polka dot almond nail set by Nails x Mae' },
-    { src: './images/PXL_20261101_195418602.JPG', category: 'studio', label: 'Orange, Black & Cheetah', alt: 'Black, bright orange, and cheetah print accent nail set by Nails x Mae' },
-    { src: './images/IMG_0964.jpeg', category: 'studio', label: 'Classic White French', alt: 'Clean classic white French tip square nail set by Nails x Mae' },
-    { src: './images/IMG_0924.jpeg', category: 'studio', label: 'Sheer Pink French Almond', alt: 'Sheer pink and white French tip almond nail set by Nails x Mae' },
-    { src: './images/PXL_20261029_191046538.JPG', category: 'studio', label: 'Bronze Chrome French', alt: 'Sheer nude nails with bronze chrome French tips by Nails x Mae' },
-    { src: './images/PXL_20261029_222735436.JPG', category: 'studio', label: 'Sheer Pink & Gold Line', alt: 'Soft sheer pink natural nail set with fine gold accent line by Nails x Mae' },
-    { src: './images/PXL_20261027_160007676.JPG', category: 'studio', label: 'Soft Mauve Solid Gel', alt: 'Soft mauve pink solid gel manicure by Nails x Mae' },
-    { src: './images/IMG_0279.jpeg', category: 'studio', label: 'Neutral & Glitter Accent', alt: 'Warm neutral and gold glitter fall nail set by Nails x Mae' },
-    { src: './images/IMG_0453.jpeg', category: 'studio', label: 'Sheer Red & Gold Accent', alt: 'Sheer red, burgundy, and gold accent short nail set by Nails x Mae' },
-    { src: './images/IMG_0461.jpeg', category: 'studio', label: 'Autumn Mixed Print', alt: 'Burnt orange, cobalt blue, and black patterned fall nail set by Nails x Mae' },
-    { src: './images/IMG_0464.jpeg', category: 'studio', label: 'Sage Green Floral', alt: 'Sage green and floral patterned short nail set by Nails x Mae' },
-    { src: './images/IMG_0563.jpeg', category: 'studio', label: 'Black & Orange Plaid', alt: 'Black, orange, and plaid Halloween nail set by Nails x Mae' },
-    { src: './images/IMG_0577.jpeg', category: 'studio', label: 'Mustard & Daisy Fall', alt: 'Warm mustard, cream, and daisy accent fall nail set by Nails x Mae' },
-    { src: './images/PXL_20261101_182127325.JPG', category: 'studio', label: 'Autumn Plaid & Leaf', alt: 'Autumn plaid, mustard, and leaf art almond nail set by Nails x Mae' },
-    { src: './images/PXL_20261020_194126763.JPG', category: 'studio', label: 'Purple Ghost & Cat', alt: 'Glossy purple gel nail set with ghost and black cat Halloween art by Nails x Mae' },
-    { src: './images/IMG_0978.jpeg', category: 'studio', label: 'Cobalt Stripe & Cross', alt: 'Deep cobalt blue, white stripe, and silver cross almond nail set by Nails x Mae' },
-    { src: './images/IMG_1009.jpeg', category: 'studio', label: 'Black, Glitter & Cross', alt: 'Black, silver glitter, and cross accent short square nail set by Nails x Mae' },
-    { src: './images/IMG_0727.JPG', category: 'studio', label: 'French & Gold Glitter', alt: 'Sheer pink French tip nail set with gold glitter and white dot accents by Nails x Mae' },
-    { src: './images/IMG_0590.jpeg', category: 'studio', label: 'Candy Cane Holiday', alt: 'Candy cane red and white striped holiday nail set by Nails x Mae' },
-    { src: './images/IMG_0668.jpeg', category: 'studio', label: 'French & Wreath Holiday', alt: 'White French tips with gold glitter and holiday wreath accent nail set by Nails x Mae' },
-    { src: './images/IMG_0671.jpeg', category: 'studio', label: 'Red Heart French', alt: 'White French tips with red heart and dot accents by Nails x Mae' },
-    { src: './images/IMG_0883.jpeg', category: 'studio', label: 'Polka Dot & Tree', alt: 'Red polka dot and green Christmas tree accent nail set by Nails x Mae' },
-    { src: './images/IMG_0888.jpeg', category: 'studio', label: 'Navy & Silver Holiday', alt: 'Navy blue, silver, and white striped holiday nail set by Nails x Mae' },
-    { src: './images/IMG_0926.jpeg', category: 'studio', label: 'Festive Trio French', alt: 'Green, red, and white French tip holiday nail set by Nails x Mae' },
+    { src: './images/IMG_0678.jpeg', category: 'studio', label: 'Leopard, Black & Gold Chrome', alt: 'Black, gold chrome, and leopard print coffin nail set with gold heart accents by Nails x Mae', tier: null },
+    { src: './images/IMG_0944.jpeg', category: 'studio', label: 'Burgundy Starburst & Glitter', alt: 'Deep burgundy square nail set with gold starburst art and silver glitter accent nails by Nails x Mae', tier: null },
+    { src: './images/IMG_0968.jpeg', category: 'studio', label: 'Silver Chrome French', alt: 'Silver chrome French tip square nail set with textured bands by Nails x Mae', tier: null },
+    { src: './images/IMG_0552.jpeg', category: 'studio', label: 'Burgundy Bow & Cross', alt: 'Glossy deep burgundy square nail set with silver bow and cross charms by Nails x Mae', tier: null },
+    { src: './images/IMG_0288.jpeg', category: 'studio', label: 'Tortoise & Caramel Fall', alt: 'Tortoise shell, leopard, and warm caramel almond nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0399.jpeg', category: 'studio', label: 'Tortoise & Polka Dot Stiletto', alt: 'Tortoise shell, leopard, and white polka dot stiletto nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0416.jpeg', category: 'studio', label: 'Red & Black Gothic Hearts', alt: 'Deep red, black, and gold gothic heart stiletto nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0976.jpeg', category: 'studio', label: 'Black, Silver & Leopard', alt: 'Black, silver, and leopard print detailed stiletto nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0549.jpeg', category: 'studio', label: 'Burgundy & Cream Stars', alt: 'Deep burgundy and cream stiletto nail set with star accents by Nails x Mae', tier: null },
+    { src: './images/IMG_0269.jpeg', category: 'studio', label: 'Burgundy Plaid & Stars', alt: 'Burgundy and cream plaid and star accent nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0442.jpeg', category: 'studio', label: 'Leopard & Polka Dot Almond', alt: 'Tortoise shell, leopard print, and white polka dot almond nail set by Nails x Mae', tier: null },
+    { src: './images/PXL_20261101_195418602.JPG', category: 'studio', label: 'Orange, Black & Cheetah', alt: 'Black, bright orange, and cheetah print accent nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0964.jpeg', category: 'studio', label: 'Classic White French', alt: 'Clean classic white French tip square nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0924.jpeg', category: 'studio', label: 'Sheer Pink French Almond', alt: 'Sheer pink and white French tip almond nail set by Nails x Mae', tier: null },
+    { src: './images/PXL_20261029_191046538.JPG', category: 'studio', label: 'Bronze Chrome French', alt: 'Sheer nude nails with bronze chrome French tips by Nails x Mae', tier: null },
+    { src: './images/PXL_20261029_222735436.JPG', category: 'studio', label: 'Sheer Pink & Gold Line', alt: 'Soft sheer pink natural nail set with fine gold accent line by Nails x Mae', tier: null },
+    { src: './images/PXL_20261027_160007676.JPG', category: 'studio', label: 'Soft Mauve Solid Gel', alt: 'Soft mauve pink solid gel manicure by Nails x Mae', tier: null },
+    { src: './images/IMG_0279.jpeg', category: 'studio', label: 'Neutral & Glitter Accent', alt: 'Warm neutral and gold glitter fall nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0453.jpeg', category: 'studio', label: 'Sheer Red & Gold Accent', alt: 'Sheer red, burgundy, and gold accent short nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0461.jpeg', category: 'studio', label: 'Autumn Mixed Print', alt: 'Burnt orange, cobalt blue, and black patterned fall nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0464.jpeg', category: 'studio', label: 'Sage Green Floral', alt: 'Sage green and floral patterned short nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0563.jpeg', category: 'studio', label: 'Black & Orange Plaid', alt: 'Black, orange, and plaid Halloween nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0577.jpeg', category: 'studio', label: 'Mustard & Daisy Fall', alt: 'Warm mustard, cream, and daisy accent fall nail set by Nails x Mae', tier: null },
+    { src: './images/PXL_20261101_182127325.JPG', category: 'studio', label: 'Autumn Plaid & Leaf', alt: 'Autumn plaid, mustard, and leaf art almond nail set by Nails x Mae', tier: null },
+    { src: './images/PXL_20261020_194126763.JPG', category: 'studio', label: 'Purple Ghost & Cat', alt: 'Glossy purple gel nail set with ghost and black cat Halloween art by Nails x Mae', tier: null },
+    { src: './images/IMG_0978.jpeg', category: 'studio', label: 'Cobalt Stripe & Cross', alt: 'Deep cobalt blue, white stripe, and silver cross almond nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_1009.jpeg', category: 'studio', label: 'Black, Glitter & Cross', alt: 'Black, silver glitter, and cross accent short square nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0727.JPG', category: 'studio', label: 'French & Gold Glitter', alt: 'Sheer pink French tip nail set with gold glitter and white dot accents by Nails x Mae', tier: null },
+    { src: './images/IMG_0590.jpeg', category: 'studio', label: 'Candy Cane Holiday', alt: 'Candy cane red and white striped holiday nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0668.jpeg', category: 'studio', label: 'French & Wreath Holiday', alt: 'White French tips with gold glitter and holiday wreath accent nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0671.jpeg', category: 'studio', label: 'Red Heart French', alt: 'White French tips with red heart and dot accents by Nails x Mae', tier: null },
+    { src: './images/IMG_0883.jpeg', category: 'studio', label: 'Polka Dot & Tree', alt: 'Red polka dot and green Christmas tree accent nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0888.jpeg', category: 'studio', label: 'Navy & Silver Holiday', alt: 'Navy blue, silver, and white striped holiday nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0926.jpeg', category: 'studio', label: 'Festive Trio French', alt: 'Green, red, and white French tip holiday nail set by Nails x Mae', tier: null },
 
     // Custom press-on sets
-    { src: './images/Screenshot_20261021-155956.PNG', category: 'press-on', label: 'Leopard & Tortoise Press-Ons', alt: 'Custom leopard, tortoise, and pink French press-on nail set by Nails x Mae' },
-    { src: './images/Screenshot_20261021-161001.PNG', category: 'press-on', label: 'Blue Aura & Leopard Press-Ons', alt: 'Custom blue aura, leopard, and gold cross press-on nail set by Nails x Mae' },
-    { src: './images/Screenshot_20261021-160954.PNG', category: 'press-on', label: 'Pink Star & Dot Press-Ons', alt: 'Custom pink, black polka dot, and star charm press-on nail set by Nails x Mae' },
-    { src: './images/Screenshot_20261021-161006.PNG', category: 'press-on', label: 'Teal Chrome & Aura Press-Ons', alt: 'Custom teal chrome, blue aura, and French press-on nail set by Nails x Mae' },
-    { src: './images/Screenshot_20261021-160002.PNG', category: 'press-on', label: 'Holiday Press-On Set', alt: 'Custom festive red, green, and striped holiday press-on nail set by Nails x Mae' }
+    { src: './images/Screenshot_20261021-155956.PNG', category: 'press-on', label: 'Leopard & Tortoise Press-Ons', alt: 'Custom leopard, tortoise, and pink French press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-161001.PNG', category: 'press-on', label: 'Blue Aura & Leopard Press-Ons', alt: 'Custom blue aura, leopard, and gold cross press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-160954.PNG', category: 'press-on', label: 'Pink Star & Dot Press-Ons', alt: 'Custom pink, black polka dot, and star charm press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-161006.PNG', category: 'press-on', label: 'Teal Chrome & Aura Press-Ons', alt: 'Custom teal chrome, blue aura, and French press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-160002.PNG', category: 'press-on', label: 'Holiday Press-On Set', alt: 'Custom festive red, green, and striped holiday press-on nail set by Nails x Mae', tier: null }
   ];
 
   const state = {
     selectedServiceId: 'gel-manicure',
     selectedAddonId: 'solid',
     portfolioFilter: 'all',
+    lightboxItems: PORTFOLIO_PHOTOS,
     lightboxIndex: -1,
     lastFocusedEl: null,
     embedMounted: false
+  };
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
   };
 
   const money = (n) => `$${Number(n).toFixed(2)}`;
@@ -231,39 +263,34 @@
     renderWordmark(document.getElementById('brandWordmark'));
     renderWordmark(document.getElementById('footerWordmark'));
 
-    document.getElementById('brandDescriptor').textContent = CFG.brandDescriptor;
-    document.getElementById('heroCityLine').textContent = CFG.cityLine;
-    document.getElementById('heroIntro').textContent = CFG.studioIntro;
-    document.getElementById('heroHours').textContent = CFG.hoursDetail;
-    document.getElementById('studioLocation').textContent = CFG.locationDetail;
-    document.getElementById('studioLocationHelper').textContent = CFG.locationHelper;
-    document.getElementById('studioHours').textContent = CFG.hoursDetail;
+    setText('brandDescriptor', CFG.brandDescriptor);
+    setText('heroCityLine', CFG.cityLine);
+    setText('heroIntro', CFG.studioIntro);
+    setText('heroHours', CFG.hoursDetail);
+    setText('studioLocation', CFG.locationDetail);
+    setText('studioLocationHelper', CFG.locationHelper);
+    setText('studioHours', CFG.hoursDetail);
 
     const igLink = document.getElementById('studioInstagramLink');
-    igLink.textContent = CFG.instagramHandle;
-    igLink.href = CFG.instagramUrl;
+    if (igLink) {
+      igLink.textContent = CFG.instagramHandle;
+      igLink.href = CFG.instagramUrl;
+    }
 
-    document.getElementById('footerDescriptor').textContent = CFG.brandDescriptor;
-    document.getElementById('footerCopyName').textContent = CFG.brandName;
-    document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+    setText('footerDescriptor', CFG.brandDescriptor);
+    setText('footerCopyName', CFG.brandName);
+    setText('yearSpan', String(new Date().getFullYear()));
 
-    document.getElementById('topBannerText').textContent =
-      `Now Booking · ${baseDeposit} Base Deposit (${tier3Deposit} Tier 3) · ${CFG.cityLine}`;
-    document.getElementById('heroDeposit').textContent =
-      `${baseDeposit} ${SQ.depositMethod} · Applied`;
-    document.getElementById('introPricingNote').textContent =
-      `Introductory Pricing · Non-refundable ${baseDeposit} deposit (${tier3Deposit} for Tier 3) applied toward total.`;
-    document.getElementById('servicesDepositCopy').textContent =
-      `${baseDeposit} non-refundable base deposit (${tier3Deposit} for Tier 3 sets)`;
-    document.getElementById('stepDepositCopy').textContent =
-      `${baseDeposit} base / ${tier3Deposit} for Tier 3`;
-    document.getElementById('designBlockNote').textContent =
-      `Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit. Tier 3 sets add +${tier3Extra} to the base deposit (${tier3Deposit} total) to hold extended time.`;
+    setText('topBannerText', `Now Booking · ${baseDeposit} Base Deposit (${tier3Deposit} Tier 3) · ${CFG.cityLine}`);
+    setText('heroDeposit', `${baseDeposit} ${SQ.depositMethod} · Applied`);
+    setText('introPricingNote', `Introductory Pricing · Non-refundable ${baseDeposit} deposit (${tier3Deposit} for Tier 3) applied toward total.`);
+    setText('servicesDepositCopy', `${baseDeposit} non-refundable base deposit (${tier3Deposit} for Tier 3 sets)`);
+    setText('stepDepositCopy', `${baseDeposit} base / ${tier3Deposit} for Tier 3`);
+    setText('designBlockNote', `Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit. Tier 3 sets add +${tier3Extra} to the base deposit (${tier3Deposit} total) to hold extended time.`);
 
-    document.getElementById('policyDepositText').textContent =
-      `Introductory Pricing: A ${baseDeposit} non-refundable deposit (${tier3Deposit} for Tier 3 sets) secures every appointment via ${SQ.depositMethod} and is applied toward your total. Standalone Gel-X removals (${removalPrice} flat, own work only) are booked Mon–Fri via DM.`;
+    setText('policyDepositText', `Introductory Pricing: A ${baseDeposit} non-refundable deposit (${tier3Deposit} for Tier 3 sets) secures every appointment via ${SQ.depositMethod} and is applied toward your total. Standalone Gel-X removals (${removalPrice} flat, own work only) are booked Mon–Fri via DM.`);
 
-    document.getElementById('footerModeNote').textContent = CFG.acceptedPaymentsShort;
+    setText('footerModeNote', CFG.acceptedPaymentsShort);
 
     const statusTag = document.getElementById('sqStatusTag');
     const drawer = document.getElementById('checkoutDrawer');
@@ -273,31 +300,35 @@
     const fallbackLink = document.getElementById('sqEmbedFallbackLink');
     const missingUrlNote = document.getElementById('sqMissingUrlNote');
 
-    drawer.classList.toggle('is-embed', SQ.mode === 'appointments_embed');
-    statusTag.textContent = 'Square Live';
+    if (drawer) drawer.classList.toggle('is-embed', SQ.mode === 'appointments_embed');
+    if (statusTag) statusTag.textContent = 'Square Live';
 
     if (SQ.mode === 'appointments_embed') {
-      embedView.hidden = false;
-      redirectView.hidden = true;
-      if (SQ.bookingUrl) {
-        fallbackLink.href = SQ.bookingUrl;
-        fallbackLink.hidden = false;
-      } else {
-        fallbackLink.hidden = true;
+      if (embedView) embedView.hidden = false;
+      if (redirectView) redirectView.hidden = true;
+      if (fallbackLink) {
+        if (SQ.bookingUrl) {
+          fallbackLink.href = SQ.bookingUrl;
+          fallbackLink.hidden = false;
+        } else {
+          fallbackLink.hidden = true;
+        }
       }
     } else {
-      embedView.hidden = true;
-      redirectView.hidden = false;
-      if (SQ.bookingUrl) {
-        redirectLink.href = SQ.bookingUrl;
-        redirectLink.removeAttribute('aria-disabled');
-        redirectLink.classList.remove('is-disabled');
-        missingUrlNote.hidden = true;
-      } else {
-        redirectLink.href = '#';
-        redirectLink.setAttribute('aria-disabled', 'true');
-        redirectLink.classList.add('is-disabled');
-        missingUrlNote.hidden = false;
+      if (embedView) embedView.hidden = true;
+      if (redirectView) redirectView.hidden = false;
+      if (redirectLink) {
+        if (SQ.bookingUrl) {
+          redirectLink.href = SQ.bookingUrl;
+          redirectLink.removeAttribute('aria-disabled');
+          redirectLink.classList.remove('is-disabled');
+          if (missingUrlNote) missingUrlNote.hidden = true;
+        } else {
+          redirectLink.href = '#';
+          redirectLink.setAttribute('aria-disabled', 'true');
+          redirectLink.classList.add('is-disabled');
+          if (missingUrlNote) missingUrlNote.hidden = false;
+        }
       }
     }
   }
@@ -331,10 +362,29 @@
     });
   }
 
+  function getTierNumber(addonId) {
+    if (addonId === 'tier-1') return 1;
+    if (addonId === 'tier-2') return 2;
+    if (addonId === 'tier-3') return 3;
+    return null;
+  }
+
   function renderDesignAddons() {
     const container = document.getElementById('designTierList');
+    if (!container) return;
     container.innerHTML = DESIGN_ADDONS.map((d) => {
       const active = d.id === state.selectedAddonId;
+      const tierNum = getTierNumber(d.id);
+      const examples = tierNum ? PORTFOLIO_PHOTOS.filter((p) => p.tier === tierNum).slice(0, 3) : [];
+      const previewsHtml = examples.length
+        ? `<div class="tier-previews" aria-label="Tier ${tierNum} example sets">
+            ${examples.map((p, i) => `
+              <span class="tier-preview-thumb" role="button" tabindex="0" data-tier-num="${tierNum}" data-example-idx="${i}" title="View ${p.label}">
+                <img src="${p.src}" alt="${p.alt}" loading="lazy" />
+              </span>
+            `).join('')}
+          </div>`
+        : '';
       return `
         <button type="button" class="tier-btn ${active ? 'selected' : ''}" data-addon-id="${d.id}" role="radio" aria-checked="${active}">
           <div class="tier-top">
@@ -342,6 +392,7 @@
             <span class="tier-price">${d.priceText}</span>
           </div>
           <span class="tier-desc">${d.description}</span>
+          ${previewsHtml}
           <span class="tier-time">${d.durationText}</span>
         </button>
       `;
@@ -352,6 +403,25 @@
         state.selectedAddonId = btn.dataset.addonId;
         renderDesignAddons();
         updateSummaryUI();
+      });
+    });
+
+    container.querySelectorAll('.tier-preview-thumb').forEach((thumb) => {
+      const openPreview = (e) => {
+        e.stopPropagation();
+        const tierNum = Number(thumb.dataset.tierNum);
+        const idx = Number(thumb.dataset.exampleIdx);
+        const tierPhotos = PORTFOLIO_PHOTOS.filter((p) => p.tier === tierNum);
+        if (tierPhotos.length) {
+          openLightboxFromList(tierPhotos, idx, thumb);
+        }
+      };
+      thumb.addEventListener('click', openPreview);
+      thumb.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPreview(e);
+        }
       });
     });
   }
@@ -413,59 +483,73 @@
 
   function renderPortfolio() {
     const grid = document.getElementById('portfolioGrid');
+    if (!grid) return;
     const countEl = document.getElementById('portfolioCount');
     const items = getFilteredPhotos();
-    countEl.textContent = `${items.length} ${items.length === 1 ? 'set' : 'sets'}`;
+    if (countEl) countEl.textContent = `${items.length} ${items.length === 1 ? 'set' : 'sets'}`;
 
-    grid.innerHTML = items.map((photo, idx) => `
-      <figure class="portfolio-card">
-        <button type="button" class="portfolio-btn" data-photo-index="${idx}" aria-label="Expand photo: ${photo.label}">
-          <div class="portfolio-thumb">
-            <img src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async" />
-          </div>
-          <span class="portfolio-meta">
-            <span class="portfolio-label">${photo.label}</span>
-            <span class="portfolio-tag">${photo.category === 'press-on' ? 'Press-On' : 'Studio'}</span>
-          </span>
-        </button>
-      </figure>
-    `).join('');
+    grid.innerHTML = items.map((photo, idx) => {
+      const badgeLabel = photo.tier ? `Tier ${photo.tier}` : (photo.category === 'press-on' ? 'Press-On' : 'Studio');
+      const badgeClass = photo.tier ? 'portfolio-tag is-tier' : 'portfolio-tag';
+      return `
+        <figure class="portfolio-card">
+          <button type="button" class="portfolio-btn" data-photo-index="${idx}" aria-label="Expand photo: ${photo.label}">
+            <div class="portfolio-thumb">
+              <img src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async" />
+            </div>
+            <span class="portfolio-meta">
+              <span class="portfolio-label">${photo.label}</span>
+              <span class="${badgeClass}">${badgeLabel}</span>
+            </span>
+          </button>
+        </figure>
+      `;
+    }).join('');
 
     grid.querySelectorAll('.portfolio-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openLightbox(Number(btn.dataset.photoIndex), btn);
+        openLightboxFromList(items, Number(btn.dataset.photoIndex), btn);
       });
     });
   }
 
   function updateLightboxContent() {
-    const items = getFilteredPhotos();
-    if (!items.length || state.lightboxIndex < 0) return;
+    const items = state.lightboxItems;
+    if (!items || !items.length || state.lightboxIndex < 0) return;
     const item = items[state.lightboxIndex];
     const img = document.getElementById('lightboxImg');
-    img.src = item.src;
-    img.alt = item.alt;
-    document.getElementById('lightboxCaptionText').textContent = item.label;
-    document.getElementById('lightboxCounter').textContent = `${state.lightboxIndex + 1} / ${items.length}`;
+    if (img) {
+      img.src = item.src;
+      img.alt = item.alt;
+    }
+    const tierSuffix = item.tier ? ` · Tier ${item.tier}` : '';
+    setText('lightboxCaptionText', `${item.label}${tierSuffix}`);
+    setText('lightboxCounter', `${state.lightboxIndex + 1} / ${items.length}`);
   }
 
-  function openLightbox(index, triggerEl) {
+  function openLightboxFromList(items, index, triggerEl) {
+    state.lightboxItems = items;
     state.lastFocusedEl = triggerEl || document.activeElement;
     state.lightboxIndex = index;
     updateLightboxContent();
-    document.getElementById('lightboxBackdrop').hidden = false;
-    document.getElementById('lightboxDialog').hidden = false;
+    const backdrop = document.getElementById('lightboxBackdrop');
+    const dialog = document.getElementById('lightboxDialog');
+    if (backdrop) backdrop.hidden = false;
+    if (dialog) dialog.hidden = false;
     document.body.style.overflow = 'hidden';
-    document.getElementById('lightboxCloseBtn').focus();
+    const closeBtn = document.getElementById('lightboxCloseBtn');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeLightbox() {
     const dialog = document.getElementById('lightboxDialog');
-    if (dialog.hidden) return;
-    document.getElementById('lightboxBackdrop').hidden = true;
+    if (!dialog || dialog.hidden) return;
+    const backdrop = document.getElementById('lightboxBackdrop');
+    if (backdrop) backdrop.hidden = true;
     dialog.hidden = true;
     state.lightboxIndex = -1;
-    if (document.getElementById('checkoutDrawer').hidden) {
+    const drawer = document.getElementById('checkoutDrawer');
+    if (!drawer || drawer.hidden) {
       document.body.style.overflow = '';
     }
     if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
@@ -475,8 +559,8 @@
   }
 
   function stepLightbox(delta) {
-    const items = getFilteredPhotos();
-    if (!items.length) return;
+    const items = state.lightboxItems;
+    if (!items || !items.length) return;
     state.lightboxIndex = (state.lightboxIndex + delta + items.length) % items.length;
     updateLightboxContent();
   }
