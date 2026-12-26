@@ -5,8 +5,7 @@ Clean editorial nail studio website for **Nails x Mae** (`nailsxmae.com`) in **N
 ## Service Menu
 - **Gel Manicure** — Starting at $30 · ~60 min
 - **Gel Pedicure** — Starting at $35 · ~60 min
-- **Builder Gel Overlay** — Starting at $40 · ~75 min
-- **Builder Gel Pedicure** — Starting at $40 · ~75 min
+- **Builder Gel Manicure** — Starting at $40 · ~75 min
 - **Gel-X Full Set** — Starting at $40 · ~120 min
 - **Gel-X Pedicure** — Starting at $40 · ~120 min
 - **Gel-X Removal** — $20 flat standalone (own work only, no salon acrylics; Mon–Fri via DM) · $15 add-on with a new set · ~45 min

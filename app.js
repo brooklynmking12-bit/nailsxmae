@@ -28,26 +28,17 @@
       description: 'Warm mineral soak, callus smoothing, precise cuticle work and shaping, high-gloss gel color, and lotion finish. Price varies by design.'
     },
     {
-      id: 'builder-gel-overlay',
+      id: 'builder-gel-manicure',
       num: '03',
-      name: 'Builder Gel Overlay',
+      name: 'Builder Gel Manicure',
       price: 40,
       priceType: 'starting',
       duration: 75,
       description: 'Structured builder gel applied over natural nails for durable strength and clean shape retention. Price varies depending on design.'
     },
     {
-      id: 'builder-gel-pedicure',
-      num: '04',
-      name: 'Builder Gel Pedicure',
-      price: 40,
-      priceType: 'starting',
-      duration: 75,
-      description: 'Warm soak, cuticle work, and structured builder gel overlay on toenails for added strength and long-lasting wear. Price varies by design.'
-    },
-    {
       id: 'gel-x-full-set',
-      num: '05',
+      num: '04',
       name: 'Gel-X Full Set',
       price: 40,
       priceType: 'starting',
@@ -56,7 +47,7 @@
     },
     {
       id: 'gel-x-pedicure',
-      num: '06',
+      num: '05',
       name: 'Gel-X Pedicure',
       price: 40,
       priceType: 'starting',
@@ -65,7 +56,7 @@
     },
     {
       id: 'gel-x-removal',
-      num: '07',
+      num: '06',
       name: 'Gel-X Removal',
       price: 20,
       priceType: 'flat',
@@ -129,48 +120,48 @@
   //   null -> Portfolio gallery only (not pinned as a tier example yet)
   // ---------------------------------------------------------------------------
   const PORTFOLIO_PHOTOS = [
-    // Studio / client sets — signature palette sets first
-    { src: './images/IMG_0678.jpeg', category: 'studio', label: 'Leopard, Black & Gold Chrome', alt: 'Black, gold chrome, and leopard print coffin nail set with gold heart accents by Nails x Mae', tier: null },
-    { src: './images/IMG_0944.jpeg', category: 'studio', label: 'Burgundy Starburst & Glitter', alt: 'Deep burgundy square nail set with gold starburst art and silver glitter accent nails by Nails x Mae', tier: null },
-    { src: './images/IMG_0968.jpeg', category: 'studio', label: 'Silver Chrome French', alt: 'Silver chrome French tip square nail set with textured bands by Nails x Mae', tier: null },
-    { src: './images/IMG_0552.jpeg', category: 'studio', label: 'Burgundy Bow & Cross', alt: 'Glossy deep burgundy square nail set with silver bow and cross charms by Nails x Mae', tier: null },
-    { src: './images/IMG_0288.jpeg', category: 'studio', label: 'Tortoise & Caramel Fall', alt: 'Tortoise shell, leopard, and warm caramel almond nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0399.jpeg', category: 'studio', label: 'Tortoise & Polka Dot Stiletto', alt: 'Tortoise shell, leopard, and white polka dot stiletto nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0416.jpeg', category: 'studio', label: 'Red & Black Gothic Hearts', alt: 'Deep red, black, and gold gothic heart stiletto nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0976.jpeg', category: 'studio', label: 'Black, Silver & Leopard', alt: 'Black, silver, and leopard print detailed stiletto nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0549.jpeg', category: 'studio', label: 'Burgundy & Cream Stars', alt: 'Deep burgundy and cream stiletto nail set with star accents by Nails x Mae', tier: null },
-    { src: './images/IMG_0269.jpeg', category: 'studio', label: 'Burgundy Plaid & Stars', alt: 'Burgundy and cream plaid and star accent nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0442.jpeg', category: 'studio', label: 'Leopard & Polka Dot Almond', alt: 'Tortoise shell, leopard print, and white polka dot almond nail set by Nails x Mae', tier: null },
-    { src: './images/PXL_20261101_195418602.JPG', category: 'studio', label: 'Orange, Black & Cheetah', alt: 'Black, bright orange, and cheetah print accent nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0964.jpeg', category: 'studio', label: 'Classic White French', alt: 'Clean classic white French tip square nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0924.jpeg', category: 'studio', label: 'Sheer Pink French Almond', alt: 'Sheer pink and white French tip almond nail set by Nails x Mae', tier: null },
-    { src: './images/PXL_20261029_191046538.JPG', category: 'studio', label: 'Bronze Chrome French', alt: 'Sheer nude nails with bronze chrome French tips by Nails x Mae', tier: null },
-    { src: './images/PXL_20261029_222735436.JPG', category: 'studio', label: 'Sheer Pink & Gold Line', alt: 'Soft sheer pink natural nail set with fine gold accent line by Nails x Mae', tier: null },
-    { src: './images/PXL_20261027_160007676.JPG', category: 'studio', label: 'Soft Mauve Solid Gel', alt: 'Soft mauve pink solid gel manicure by Nails x Mae', tier: null },
-    { src: './images/IMG_0279.jpeg', category: 'studio', label: 'Neutral & Glitter Accent', alt: 'Warm neutral and gold glitter fall nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0453.jpeg', category: 'studio', label: 'Sheer Red & Gold Accent', alt: 'Sheer red, burgundy, and gold accent short nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0461.jpeg', category: 'studio', label: 'Autumn Mixed Print', alt: 'Burnt orange, cobalt blue, and black patterned fall nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0464.jpeg', category: 'studio', label: 'Sage Green Floral', alt: 'Sage green and floral patterned short nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0563.jpeg', category: 'studio', label: 'Black & Orange Plaid', alt: 'Black, orange, and plaid Halloween nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0577.jpeg', category: 'studio', label: 'Mustard & Daisy Fall', alt: 'Warm mustard, cream, and daisy accent fall nail set by Nails x Mae', tier: null },
-    { src: './images/PXL_20261101_182127325.JPG', category: 'studio', label: 'Autumn Plaid & Leaf', alt: 'Autumn plaid, mustard, and leaf art almond nail set by Nails x Mae', tier: null },
-    { src: './images/PXL_20261020_194126763.JPG', category: 'studio', label: 'Purple Ghost & Cat', alt: 'Glossy purple gel nail set with ghost and black cat Halloween art by Nails x Mae', tier: null },
-    { src: './images/IMG_0978.jpeg', category: 'studio', label: 'Cobalt Stripe & Cross', alt: 'Deep cobalt blue, white stripe, and silver cross almond nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_1009.jpeg', category: 'studio', label: 'Black, Glitter & Cross', alt: 'Black, silver glitter, and cross accent short square nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0727.JPG', category: 'studio', label: 'French & Gold Glitter', alt: 'Sheer pink French tip nail set with gold glitter and white dot accents by Nails x Mae', tier: null },
-    { src: './images/IMG_0590.jpeg', category: 'studio', label: 'Candy Cane Holiday', alt: 'Candy cane red and white striped holiday nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0668.jpeg', category: 'studio', label: 'French & Wreath Holiday', alt: 'White French tips with gold glitter and holiday wreath accent nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0671.jpeg', category: 'studio', label: 'Red Heart French', alt: 'White French tips with red heart and dot accents by Nails x Mae', tier: null },
-    { src: './images/IMG_0883.jpeg', category: 'studio', label: 'Polka Dot & Tree', alt: 'Red polka dot and green Christmas tree accent nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0888.jpeg', category: 'studio', label: 'Navy & Silver Holiday', alt: 'Navy blue, silver, and white striped holiday nail set by Nails x Mae', tier: null },
-    { src: './images/IMG_0926.jpeg', category: 'studio', label: 'Festive Trio French', alt: 'Green, red, and white French tip holiday nail set by Nails x Mae', tier: null },
+    // Studio / client sets (34)
+    { src: './images/IMG_0678.jpeg?v=2', category: 'studio', label: 'Leopard, Black & Gold Chrome', alt: 'Leopard, black and gold chrome nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0944.jpeg', category: 'studio', label: 'Burgundy, Starburst & Glitter', alt: 'Burgundy, starburst and glitter nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0968.jpeg', category: 'studio', label: 'Silver Chrome French', alt: 'Silver chrome French tip nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0552.jpeg?v=2', category: 'studio', label: 'Burgundy, Bow & Cross', alt: 'Burgundy, bow and cross nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0288.jpeg', category: 'studio', label: 'Tortoise & Caramel Fall', alt: 'Tortoise and caramel fall nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0399.jpeg', category: 'studio', label: 'Tortoise & Polka Dot Stiletto', alt: 'Tortoise and polka dot stiletto nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_0416.jpeg', category: 'studio', label: 'Red & Black Gothic Hearts', alt: 'Red and black gothic hearts nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_0976.jpeg', category: 'studio', label: 'Green Christmas Plaid & Gold Bows', alt: 'Green Christmas plaid and gold bows nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0549.jpeg', category: 'studio', label: 'Burgundy, Nude & Glitter', alt: 'Burgundy, nude and glitter nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0269.jpeg', category: 'studio', label: 'Burgundy Plaid', alt: 'Burgundy plaid nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0442.jpeg', category: 'studio', label: 'Leopard & Polka Dot Almond', alt: 'Leopard and polka dot almond nail set by Nails x Mae', tier: 3 },
+    { src: './images/PXL_20261101_195418602.JPG', category: 'studio', label: 'Halloween Cat & Polka Dots', alt: 'Halloween cat and polka dots nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0964.jpeg', category: 'studio', label: 'Classic White French', alt: 'Classic white French tip nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0924.jpeg', category: 'studio', label: 'Sheer Pink French', alt: 'Sheer pink French tip nail set by Nails x Mae', tier: 1 },
+    { src: './images/PXL_20261029_191046538.JPG', category: 'studio', label: 'Fall Cheetah & Butterfly Charm', alt: 'Fall cheetah and butterfly charm nail set by Nails x Mae', tier: 2 },
+    { src: './images/PXL_20261029_222735436.JPG', category: 'studio', label: 'Soft Nude', alt: 'Soft nude nail set by Nails x Mae', tier: null },
+    { src: './images/PXL_20261027_160007676.JPG', category: 'studio', label: 'Soft Mauve', alt: 'Soft mauve solid gel nail set by Nails x Mae', tier: null },
+    { src: './images/IMG_0279.jpeg?v=2', category: 'studio', label: 'Neutral & Glitter Accent', alt: 'Neutral and glitter accent nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0453.jpeg?v=2', category: 'studio', label: 'Burnt Orange & Gold Chrome Splatter', alt: 'Burnt orange and gold chrome splatter nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0461.jpeg?v=2', category: 'studio', label: 'Orange, Blue & Turkey Cat', alt: 'Orange, blue and turkey cat nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0464.jpeg?v=2', category: 'studio', label: 'Sage Green Frog, Duck & Mushroom', alt: 'Sage green frog, duck and mushroom nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_0563.jpeg', category: 'studio', label: 'Army Black French Tips', alt: 'Army black French tip nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0577.jpeg?v=2', category: 'studio', label: 'Brown Plaid & White Star', alt: 'Brown plaid and white star nail set by Nails x Mae', tier: 1 },
+    { src: './images/PXL_20261101_182127325.JPG', category: 'studio', label: 'Yellow Apple & Mixed Art', alt: 'Yellow apple and mixed art nail set by Nails x Mae', tier: 3 },
+    { src: './images/PXL_20261020_194126763.JPG', category: 'studio', label: 'Purple & Cat', alt: 'Purple and cat nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0978.jpeg', category: 'studio', label: 'Purple Holiday & Chrome Cross', alt: 'Purple holiday and chrome cross nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_1009.jpeg', category: 'studio', label: 'Black Glitter & Cross', alt: 'Black glitter and cross nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0727.JPG', category: 'studio', label: 'Polka Dot & Mistletoe White French', alt: 'Polka dot and mistletoe white French tip nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0590.jpeg?v=2', category: 'studio', label: 'Candy Cane Holiday', alt: 'Candy cane holiday nail set by Nails x Mae', tier: 1 },
+    { src: './images/IMG_0668.jpeg?v=2', category: 'studio', label: 'French & Mistletoe Holiday', alt: 'French and mistletoe holiday nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_0671.jpeg?v=2', category: 'studio', label: 'Red Gem French', alt: 'Red gem French tip nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_0883.jpeg', category: 'studio', label: 'Red & Green Holiday Chrome & Gems', alt: 'Red and green holiday chrome and gems nail set by Nails x Mae', tier: 3 },
+    { src: './images/IMG_0926.jpeg', category: 'studio', label: 'Festive Trio French', alt: 'Festive trio French tip nail set by Nails x Mae', tier: 3 },
+    { src: './images/solid-black-stiletto.png', category: 'studio', label: 'Solid Black Stiletto', alt: 'Solid black stiletto nail set by Nails x Mae', tier: null },
 
-    // Custom press-on sets
-    { src: './images/Screenshot_20261021-155956.PNG', category: 'press-on', label: 'Leopard & Tortoise Press-Ons', alt: 'Custom leopard, tortoise, and pink French press-on nail set by Nails x Mae', tier: null },
-    { src: './images/Screenshot_20261021-161001.PNG', category: 'press-on', label: 'Blue Aura & Leopard Press-Ons', alt: 'Custom blue aura, leopard, and gold cross press-on nail set by Nails x Mae', tier: null },
-    { src: './images/Screenshot_20261021-160954.PNG', category: 'press-on', label: 'Pink Star & Dot Press-Ons', alt: 'Custom pink, black polka dot, and star charm press-on nail set by Nails x Mae', tier: null },
-    { src: './images/Screenshot_20261021-161006.PNG', category: 'press-on', label: 'Teal Chrome & Aura Press-Ons', alt: 'Custom teal chrome, blue aura, and French press-on nail set by Nails x Mae', tier: null },
-    { src: './images/Screenshot_20261021-160002.PNG', category: 'press-on', label: 'Holiday Press-On Set', alt: 'Custom festive red, green, and striped holiday press-on nail set by Nails x Mae', tier: null }
+    // Custom press-on sets (5)
+    { src: './images/Screenshot_20261021-155956.PNG', category: 'press-on', label: 'Leopard & Tortoise Press-Ons', alt: 'Leopard and tortoise custom press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-161001.PNG', category: 'press-on', label: 'Blue Aura & Leopard Press-Ons', alt: 'Blue aura and leopard custom press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-160954.PNG', category: 'press-on', label: 'Pink Star & Dot Press-Ons', alt: 'Pink star and dot custom press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-161006.PNG', category: 'press-on', label: 'Teal Chrome & Aura Press-Ons', alt: 'Teal chrome and aura custom press-on nail set by Nails x Mae', tier: null },
+    { src: './images/Screenshot_20261021-160002.PNG', category: 'press-on', label: 'Holiday Press-Ons', alt: 'Holiday custom press-on nail set by Nails x Mae', tier: null }
   ];
 
   const state = {
@@ -383,10 +374,11 @@
                 <img src="${p.src}" alt="${p.alt}" loading="lazy" />
               </span>
             `).join('')}
-          </div>`
+          </div>
+          <span class="tier-see-all" role="button" tabindex="0" data-see-tier="${tierNum}">See all Tier ${tierNum} →</span>`
         : '';
       return `
-        <button type="button" class="tier-btn ${active ? 'selected' : ''}" data-addon-id="${d.id}" role="radio" aria-checked="${active}">
+        <div class="tier-btn ${active ? 'selected' : ''}" data-addon-id="${d.id}" role="radio" tabindex="0" aria-checked="${active}">
           <div class="tier-top">
             <span class="tier-label">${d.label}</span>
             <span class="tier-price">${d.priceText}</span>
@@ -394,15 +386,22 @@
           <span class="tier-desc">${d.description}</span>
           ${previewsHtml}
           <span class="tier-time">${d.durationText}</span>
-        </button>
+        </div>
       `;
     }).join('');
 
-    container.querySelectorAll('.tier-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedAddonId = btn.dataset.addonId;
+    container.querySelectorAll('.tier-btn').forEach((card) => {
+      const selectCard = () => {
+        state.selectedAddonId = card.dataset.addonId;
         renderDesignAddons();
         updateSummaryUI();
+      };
+      card.addEventListener('click', selectCard);
+      card.addEventListener('keydown', (e) => {
+        if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          selectCard();
+        }
       });
     });
 
@@ -421,6 +420,25 @@
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           openPreview(e);
+        }
+      });
+    });
+
+    container.querySelectorAll('.tier-see-all').forEach((link) => {
+      const goToTier = (e) => {
+        e.stopPropagation();
+        const filterKey = `tier-${link.dataset.seeTier}`;
+        setPortfolioFilter(filterKey);
+        const lookbook = document.getElementById('lookbook');
+        if (lookbook) {
+          lookbook.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+      link.addEventListener('click', goToTier);
+      link.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          goToTier(e);
         }
       });
     });
@@ -478,7 +496,20 @@
 
   function getFilteredPhotos() {
     if (state.portfolioFilter === 'all') return PORTFOLIO_PHOTOS;
+    if (state.portfolioFilter === 'tier-1') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 1);
+    if (state.portfolioFilter === 'tier-2') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 2);
+    if (state.portfolioFilter === 'tier-3') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 3);
     return PORTFOLIO_PHOTOS.filter((p) => p.category === state.portfolioFilter);
+  }
+
+  function setPortfolioFilter(filterKey) {
+    state.portfolioFilter = filterKey;
+    document.querySelectorAll('.portfolio-filter-btn').forEach((b) => {
+      const active = b.dataset.filter === filterKey;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    renderPortfolio();
   }
 
   function renderPortfolio() {
@@ -635,13 +666,7 @@
     // Portfolio filter buttons
     document.querySelectorAll('.portfolio-filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.portfolioFilter = btn.dataset.filter;
-        document.querySelectorAll('.portfolio-filter-btn').forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        renderPortfolio();
+        setPortfolioFilter(btn.dataset.filter);
       });
     });
 
