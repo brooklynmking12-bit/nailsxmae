@@ -128,7 +128,7 @@
     { src: './images/IMG_0288.jpeg', category: 'studio', label: 'Tortoise & Caramel Fall', alt: 'Tortoise and caramel fall nail set by Nails x Mae', tier: 2 },
     { src: './images/IMG_0399.jpeg', category: 'studio', label: 'Tortoise & Polka Dot Stiletto', alt: 'Tortoise and polka dot stiletto nail set by Nails x Mae', tier: 3 },
     { src: './images/IMG_0416.jpeg', category: 'studio', label: 'Red & Black Gothic Hearts', alt: 'Red and black gothic hearts nail set by Nails x Mae', tier: 3 },
-    { src: './images/IMG_0976.jpeg', category: 'studio', label: 'Green Christmas Plaid & Gold Bows', alt: 'Green Christmas plaid and gold bows nail set by Nails x Mae', tier: 2 },
+    { src: './images/IMG_0976.jpeg', category: 'studio', label: 'Green Christmas Plaid, Bows & Gold Liner', alt: 'Green Christmas Plaid, green bows, and gold liner nail set by Nails x Mae', tier: 2 },
     { src: './images/IMG_0549.jpeg', category: 'studio', label: 'Burgundy, Nude & Glitter', alt: 'Burgundy, nude and glitter nail set by Nails x Mae', tier: null },
     { src: './images/IMG_0269.jpeg', category: 'studio', label: 'Burgundy Plaid', alt: 'Burgundy plaid nail set by Nails x Mae', tier: 1 },
     { src: './images/IMG_0442.jpeg', category: 'studio', label: 'Leopard & Polka Dot Almond', alt: 'Leopard and polka dot almond nail set by Nails x Mae', tier: 3 },
