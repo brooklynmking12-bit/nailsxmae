@@ -512,6 +512,41 @@
     renderPortfolio();
   }
 
+  // Exact 4 Featured Sets displayed in the hero showcase (looked up from PORTFOLIO_PHOTOS so counts stay 39)
+  const FEATURED_SET_SPECS = [
+    { src: './images/IMG_0924.jpeg', pos: 'center 58%' },
+    { src: './images/IMG_0416.jpeg', pos: 'center 64%' },
+    { src: './images/IMG_0883.jpeg', pos: 'center 50%' },
+    { src: './images/IMG_0964.jpeg', pos: 'center 58%' }
+  ];
+
+  function renderFeaturedSets() {
+    const grid = document.getElementById('featuredGrid');
+    if (!grid) return;
+    const featured = FEATURED_SET_SPECS
+      .map((spec) => {
+        const photo = PORTFOLIO_PHOTOS.find((p) => p.src === spec.src);
+        return photo ? { ...photo, pos: spec.pos } : null;
+      })
+      .filter(Boolean);
+
+    grid.innerHTML = featured.map((photo, idx) => `
+      <button type="button" class="featured-card" data-featured-index="${idx}" aria-label="Expand featured set: ${photo.label} (Tier ${photo.tier})">
+        <span class="featured-thumb">
+          <img src="${photo.src}" alt="${photo.alt}" style="object-position: ${photo.pos};" />
+          <span class="featured-tier-pill">Tier ${photo.tier}</span>
+        </span>
+        <span class="featured-label">${photo.label}</span>
+      </button>
+    `).join('');
+
+    grid.querySelectorAll('.featured-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        openLightboxFromList(featured, Number(card.dataset.featuredIndex), card);
+      });
+    });
+  }
+
   function renderPortfolio() {
     const grid = document.getElementById('portfolioGrid');
     if (!grid) return;
@@ -727,6 +762,7 @@
   }
 
   hydrateBrand();
+  renderFeaturedSets();
   renderServices();
   renderDesignAddons();
   renderPortfolio();

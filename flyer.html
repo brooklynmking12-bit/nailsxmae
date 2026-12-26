@@ -167,16 +167,18 @@
       justify-content: center;
     }
 
+    /* IG Story safe-zone padding: ~244px top, ~310px bottom, ~60px sides */
     .board-story {
       width: 1080px;
       height: 1920px;
-      padding: 132px 84px 136px;
+      padding: 244px 60px 310px;
     }
 
+    /* 4:5 Feed Post comfortable outer padding */
     .board-post {
       width: 1080px;
       height: 1350px;
-      padding: 66px 70px;
+      padding: 58px 60px;
     }
 
     .board-highlight {
@@ -219,7 +221,7 @@
       margin: 0 !important;
     }
 
-    /* Framed warm-ivory card over raw cheetah print */
+    /* Framed warm-ivory card over cheetah print */
     .flyer-sheet {
       width: 100%;
       height: 100%;
@@ -236,16 +238,11 @@
       text-align: center;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       border-bottom: 2.5px solid var(--ink);
-      padding: 17px 24px;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .board-post .sheet-burgundy-bar {
       padding: 13px 20px;
-      font-size: 13.5px;
+      font-size: 14px;
+      flex-shrink: 0;
     }
 
     .sheet-inner {
@@ -253,11 +250,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 32px 44px 30px;
-    }
-
-    .board-post .sheet-inner {
-      padding: 24px 34px 22px;
+      padding: 24px 36px 22px;
+      min-height: 0;
     }
 
     /* Header */
@@ -265,13 +259,13 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 18px;
-      border-bottom: 3px solid var(--ink);
+      padding-bottom: 13px;
+      border-bottom: 2.5px solid var(--ink);
     }
 
     .flyer-wordmark {
       font-family: var(--font-serif);
-      font-size: 62px;
+      font-size: 52px;
       font-weight: 800;
       letter-spacing: 0.12em;
       line-height: 0.94;
@@ -284,60 +278,67 @@
     }
 
     .flyer-desc {
-      margin: 9px 0 0;
-      font-size: 14px;
+      margin: 6px 0 0;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       color: var(--muted);
-    }
-
-    .board-post .flyer-desc {
-      font-size: 12px;
-      margin-top: 6px;
     }
 
     .flyer-tag {
       text-align: right;
-      font-size: 14.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      line-height: 1.5;
-      letter-spacing: 0.1em;
+      line-height: 1.45;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    .board-post .flyer-tag {
-      font-size: 12px;
+    /* Story 2-column side-by-side featured photos */
+    .story-photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
     }
 
-    /* Story Photo & Menu */
-    .story-hero-photo {
-      margin-top: 18px;
-      height: 315px;
-      width: 100%;
+    .photo-tile {
+      position: relative;
       overflow: hidden;
       border: 2px solid var(--ink);
+      border-radius: 10px;
       background: var(--stone);
     }
 
-    .story-hero-photo img {
-      object-position: center 62%;
+    .story-photo-pair .photo-tile {
+      height: 295px;
     }
 
-    .story-caption {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 8px;
+    .tier-badge-pill {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: var(--burgundy);
+      color: #FAF5EE;
+      border: 1.5px solid #FAF5EE;
+      border-radius: 999px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(20, 17, 14, 0.35);
+    }
+
+    .tier-badge-pill.is-t1 {
+      background: var(--ink);
     }
 
     .story-heading {
-      margin: 22px 0 10px;
+      margin: 18px 0 8px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -345,14 +346,14 @@
 
     .story-heading h2 {
       font-family: var(--font-serif);
-      font-size: 44px;
+      font-size: 36px;
       font-weight: 700;
       margin: 0;
       line-height: 1;
     }
 
     .story-heading span {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -360,20 +361,20 @@
     }
 
     .ledger {
-      border-top: 2.5px solid var(--ink);
+      border-top: 2px solid var(--ink);
     }
 
     .ledger-row {
       display: grid;
-      grid-template-columns: 40px 1fr 96px 128px;
+      grid-template-columns: 34px 1fr 82px 104px;
       align-items: baseline;
-      padding: 13px 0;
+      padding: 9px 0;
       border-bottom: 1.5px solid var(--rule-strong);
-      gap: 10px;
+      gap: 8px;
     }
 
     .ledger-num {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--faint);
       font-variant-numeric: tabular-nums;
@@ -381,7 +382,7 @@
 
     .ledger-name {
       font-family: var(--font-serif);
-      font-size: 31px;
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.08;
     }
@@ -389,15 +390,15 @@
     .ledger-sub {
       font-family: var(--font-sans);
       display: block;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.3;
+      margin-top: 2px;
+      line-height: 1.25;
     }
 
     .ledger-time {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       text-align: right;
@@ -406,7 +407,7 @@
     }
 
     .ledger-price {
-      font-size: 29px;
+      font-size: 24px;
       font-weight: 700;
       text-align: right;
       font-variant-numeric: tabular-nums;
@@ -416,39 +417,39 @@
 
     .ledger-price small {
       display: block;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--faint);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     /* Design Tiers Strip (4 columns) */
     .design-strip {
-      margin-top: 20px;
+      margin-top: 14px;
       background: var(--stone);
       border: 2px solid var(--ink);
-      padding: 18px 22px 20px;
+      padding: 13px 16px 14px;
     }
 
     .design-strip-title {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 12px;
-      padding-bottom: 9px;
+      margin-bottom: 9px;
+      padding-bottom: 6px;
       border-bottom: 1.5px solid var(--rule-strong);
     }
 
     .design-strip-title strong {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 700;
     }
 
     .design-strip-title span {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -458,93 +459,93 @@
     .tier-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 9px;
     }
 
     .tier-col {
       background: #FFFFFF;
       border: 1.5px solid var(--ink);
-      padding: 12px 12px 13px;
+      padding: 9px 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .tier-col strong {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink);
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .tier-col .tier-amt {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--burgundy);
       font-variant-numeric: tabular-nums;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .tier-col small {
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 500;
       color: var(--muted);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .tier-col .tier-dur {
       margin-top: auto;
-      padding-top: 4px;
-      font-size: 11px;
+      padding-top: 3px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--faint);
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
 
-    .design-vary-note {
-      margin: 11px 0 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
     .deposit-note-box {
-      margin-top: 16px;
+      margin-top: 12px;
       background: #FFFFFF;
-      border: 2px solid var(--ink);
-      border-left: 8px solid var(--burgundy);
-      padding: 14px 18px;
-      font-size: 14px;
-      line-height: 1.45;
+      border: 1.5px solid var(--ink);
+      border-left: 7px solid var(--burgundy);
+      padding: 10px 14px;
+      font-size: 12.2px;
+      line-height: 1.38;
       color: var(--ink);
     }
 
+    /* Footer with scannable QR code */
     .flyer-footer {
-      margin-top: auto;
-      padding-top: 18px;
-      border-top: 3px solid var(--ink);
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 2.5px solid var(--ink);
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 18px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-left-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
     }
 
     .footer-cta strong {
       display: block;
       font-family: var(--font-serif);
-      font-size: 30px;
+      font-size: 25px;
       font-weight: 800;
       line-height: 1.08;
     }
 
     .footer-cta span {
       display: block;
-      margin-top: 4px;
-      font-size: 14px;
+      margin-top: 3px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -555,69 +556,76 @@
       font-weight: 700;
     }
 
-    .footer-contact {
-      text-align: right;
-      font-size: 18px;
+    .footer-handles {
+      margin-top: 4px;
+      font-size: 14px;
       font-weight: 700;
-      line-height: 1.4;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .qr-block {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      padding: 7px 7px 6px;
+    }
+
+    .qr-block img {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .qr-block span {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
       color: var(--ink);
     }
 
-    .footer-contact .muted-line {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* POST 4:5 Details */
+    /* POST 4:5 Details — 2 photos stacked vertically on left */
     .post-body-grid {
-      margin-top: 20px;
+      margin-top: 18px;
       display: grid;
-      grid-template-columns: 315px 1fr;
+      grid-template-columns: 325px 1fr;
       gap: 28px;
       align-items: stretch;
       flex: 1;
-      margin-bottom: 16px;
+      min-height: 0;
     }
 
-    .post-photo-col {
+    .post-photo-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      min-height: 0;
     }
 
-    .post-photo-main {
-      height: 390px;
-      overflow: hidden;
-      border: 2px solid var(--ink);
-      background: var(--stone);
-    }
-
-    .post-photo-main img {
-      object-position: center 55%;
-    }
-
-    .post-photo-secondary {
+    .post-photo-stack .photo-tile {
       flex: 1;
-      overflow: hidden;
-      border: 2px solid var(--ink);
-      background: var(--stone);
-      min-height: 210px;
+      min-height: 0;
     }
 
     .post-photo-cap {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
+      text-align: center;
     }
 
     .post-menu-col {
       display: flex;
       flex-direction: column;
+      min-height: 0;
     }
 
     .post-menu-head {
@@ -646,8 +654,8 @@
     }
 
     .board-post .ledger-row {
-      grid-template-columns: 26px 1fr 70px 88px;
-      padding: 11px 0;
+      grid-template-columns: 28px 1fr 70px 88px;
+      padding: 12px 0;
       gap: 8px;
     }
 
@@ -679,21 +687,8 @@
     }
 
     .board-post .design-strip {
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 13px 14px 14px;
-    }
-
-    .board-post .design-strip-title {
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-    }
-
-    .board-post .design-strip-title strong {
-      font-size: 21px;
-    }
-
-    .board-post .design-strip-title span {
-      font-size: 10.5px;
     }
 
     .board-post .tier-grid-4 {
@@ -720,42 +715,15 @@
       font-size: 9.5px;
     }
 
-    .board-post .design-vary-note {
-      font-size: 11px;
-      margin-top: 8px;
+    .board-post .deposit-note-box {
+      margin-top: 14px;
+      font-size: 11.8px;
+      padding: 11px 13px;
     }
 
-    .post-note-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--ink);
-      border-left: 6px solid var(--burgundy);
-      font-size: 11.5px;
-      font-weight: 500;
-      line-height: 1.42;
-      color: var(--ink);
-    }
-
-    .board-post .flyer-footer {
-      padding-top: 14px;
-      margin-top: 0;
-    }
-
-    .board-post .footer-cta strong {
-      font-size: 25px;
-    }
-
-    .board-post .footer-cta span {
-      font-size: 12.5px;
-    }
-
-    .board-post .footer-contact {
-      font-size: 15px;
-    }
-
-    .board-post .footer-contact .muted-line {
-      font-size: 11.5px;
+    .board-post .qr-block img {
+      width: 108px;
+      height: 108px;
     }
 
     /* HIGHLIGHT COVER */
@@ -849,7 +817,7 @@
 
     <div class="format-tabs" role="tablist" aria-label="Flyer format">
       <button type="button" class="fmt-btn active" data-format="story">Story / Highlight (9:16)</button>
-      <button type="button" class="fmt-btn" data-format="post">Facebook / Feed Post (4:5)</button>
+      <button type="button" class="fmt-btn" data-format="post">Instagram Post (4:5)</button>
       <button type="button" class="fmt-btn" data-format="highlight">Highlight Cover</button>
     </div>
 
@@ -862,8 +830,8 @@
       <code>square-config.js</code> · Book at <code>squareup.com/appointments/book/LAMQZGQZ7EHS3</code>.
     </p>
 
-    <!-- 1. INSTAGRAM / FACEBOOK STORY & HIGHLIGHT (1080 × 1920) -->
-    <article class="artboard board-story active" id="board-story" aria-label="9:16 Story and Highlight Flyer">
+    <!-- 1. INSTAGRAM / FACEBOOK STORY (1080 × 1920, IG safe zones) -->
+    <article class="artboard board-story active" id="board-story" aria-label="9:16 Story Flyer">
       <div class="flyer-sheet">
         <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Base Deposit ($20 Tier 3) · New Braunfels, TX</div>
         <div class="sheet-inner">
@@ -875,59 +843,63 @@
               </div>
               <div class="flyer-tag">
                 <div class="js-domain">nailsxmae.com</div>
-                <div>By Appointment</div>
+                <div class="js-handle">@nailsxm4e</div>
               </div>
             </header>
 
-            <div class="story-hero-photo">
-              <img src="./images/IMG_0678.jpeg?v=2" alt="Leopard, black and gold chrome nail set by Nails x Mae" />
-            </div>
-            <div class="story-caption">
-              <span>Clean Prep · Structured Gel · Soft Gel-X</span>
-              <span>Introductory Pricing</span>
+            <!-- 2 Featured Photos Side by Side: Tier 1 #6 (IMG_0924) & Tier 3 #2 (IMG_0416) -->
+            <div class="story-photo-pair">
+              <div class="photo-tile">
+                <img src="./images/IMG_0924.jpeg" alt="Sheer Pink French nail set by Nails x Mae" style="object-position: center 58%;" />
+                <span class="tier-badge-pill is-t1">Tier 1 · +$5</span>
+              </div>
+              <div class="photo-tile">
+                <img src="./images/IMG_0416.jpeg" alt="Red &amp; Black Gothic Hearts nail set by Nails x Mae" style="object-position: center 64%;" />
+                <span class="tier-badge-pill">Tier 3 · +$20</span>
+              </div>
             </div>
 
             <div class="story-heading">
               <h2>Services &amp; Pricing</h2>
-              <span>Varies by Design</span>
+              <span>Introductory Pricing</span>
             </div>
 
             <div class="ledger">
               <div class="ledger-row">
                 <span class="ledger-num">01</span>
-                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Dry cuticle work, shaping &amp; LED gel color</span></div>
+                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Dry cuticle work, shaping &amp; LED gel</span></div>
                 <span class="ledger-time">~60 min</span>
-                <span class="ledger-price"><small>Starting at</small>$30+</span>
+                <span class="ledger-price"><small>Starting</small>$30+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">02</span>
-                <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Warm soak, callus smoothing, cuticle care &amp; gel</span></div>
+                <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Warm soak, smoothing, cuticle care &amp; gel</span></div>
                 <span class="ledger-time">~60 min</span>
-                <span class="ledger-price"><small>Starting at</small>$35+</span>
+                <span class="ledger-price"><small>Starting</small>$35+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">03</span>
-                <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured builder gel for natural nail strength</span></div>
+                <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured builder gel for strength</span></div>
                 <span class="ledger-time">~75 min</span>
-                <span class="ledger-price"><small>Starting at</small>$40+</span>
+                <span class="ledger-price"><small>Starting</small>$40+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">04</span>
-                <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions in your shape</span></div>
+                <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions</span></div>
                 <span class="ledger-time">~120 min</span>
-                <span class="ledger-price"><small>Starting at</small>$40+</span>
+                <span class="ledger-price"><small>Starting</small>$40+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">05</span>
-                <div class="ledger-name">Gel-X Pedicure<span class="ledger-sub">Full-cover soft gel toe extensions &amp; gel finish</span></div>
+                <div class="ledger-name">Gel-X Pedicure<span class="ledger-sub">Full-cover soft gel toe extensions</span></div>
                 <span class="ledger-time">~120 min</span>
-                <span class="ledger-price"><small>Starting at</small>$40+</span>
+                <span class="ledger-price"><small>Starting</small>$40+</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">06</span>
-                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Own work only (no salon acrylics) · $15 add-on w/ new set</span></div>
+                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Own work only · $15 add-on w/ new set</span></div>
                 <span class="ledger-time">~45 min</span>
-                <span class="ledger-price"><small>Flat Rate</small>$20</span>
+                <span class="ledger-price"><small>Flat</small>$20</span>
               </div>
             </div>
 
@@ -938,54 +910,58 @@
               </div>
               <div class="tier-grid-4">
                 <div class="tier-col">
-                  <strong>Solid Color</strong>
+                  <strong>Solid</strong>
                   <span class="tier-amt">+$0</span>
-                  <small>Single solid gel polish included</small>
-                  <span class="tier-dur">Included</span>
+                  <small>Included</small>
+                  <span class="tier-dur">+0 min</span>
                 </div>
                 <div class="tier-col">
-                  <strong>Tier 1 · Simple</strong>
+                  <strong>Tier 1</strong>
                   <span class="tier-amt">+$5</span>
-                  <small>Lines, dots, or light gems (2 nails)</small>
+                  <small>Simple art</small>
                   <span class="tier-dur">+15 min</span>
                 </div>
                 <div class="tier-col">
-                  <strong>Tier 2 · Detailed</strong>
+                  <strong>Tier 2</strong>
                   <span class="tier-amt">+$10</span>
-                  <small>French, aura, chrome, light charms</small>
+                  <small>Detailed / chrome</small>
                   <span class="tier-dur">+30 min</span>
                 </div>
                 <div class="tier-col">
-                  <strong>Tier 3 · 3D / Junk</strong>
-                  <span class="tier-amt">+$20+</span>
-                  <small>Intricate art, heavy 3D / bling</small>
+                  <strong>Tier 3</strong>
+                  <span class="tier-amt">+$20</span>
+                  <small>Intricate / 3D / junk</small>
                   <span class="tier-dur">+45 min</span>
                 </div>
               </div>
-              <p class="design-vary-note">DM your inspo pic to @nailsxm4e within 24 hours of booking for your exact quote.</p>
             </div>
 
             <div class="deposit-note-box">
-              <strong>Deposit &amp; Payments:</strong> $15 non-refundable base deposit ($20 for Tier 3) via <strong>Square</strong> applied to your total. No deposit on standalone removal (Mon–Fri via DM). Balance due at studio: <strong>Apple Cash, Square (card / Tap to Pay), or Cash</strong>. No Cash App or Zelle.
+              <strong>Deposit:</strong> $15 base / $20 Tier 3 via <strong>Square</strong> (applied to total; no deposit on standalone removal, Mon–Fri via DM). DM inspo pic within 24 hrs. Balance: <strong>Apple Cash, Square, or Cash</strong> (no Cash App / Zelle).
             </div>
           </div>
 
           <footer class="flyer-footer">
-            <div class="footer-cta">
-              <strong class="js-deposit-cta">$15 Deposit via Square</strong>
-              <span>Book: <a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
+            <div class="footer-left-group">
+              <div class="footer-cta">
+                <strong class="js-deposit-cta">$15 Deposit via Square ($20 Tier 3)</strong>
+                <span>Book online: <a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
+              </div>
+              <div class="footer-handles">
+                <span class="js-handle">@nailsxm4e</span> · <span class="js-domain">nailsxmae.com</span>
+              </div>
             </div>
-            <div class="footer-contact">
-              <div class="js-handle">@nailsxm4e</div>
-              <div class="muted-line js-domain">nailsxmae.com</div>
+            <div class="qr-block">
+              <img src="./assets/square-booking-qr.png" alt="Scan to book Nails x Mae on Square" />
+              <span>Scan to Book</span>
             </div>
           </footer>
         </div>
       </div>
     </article>
 
-    <!-- 2. FACEBOOK POST / INSTAGRAM FEED POST (1080 × 1350) -->
-    <article class="artboard board-post" id="board-post" aria-label="4:5 Facebook and Instagram Post Flyer">
+    <!-- 2. INSTAGRAM FEED POST (1080 × 1350) -->
+    <article class="artboard board-post" id="board-post" aria-label="4:5 Instagram Post Flyer">
       <div class="flyer-sheet">
         <div class="sheet-burgundy-bar js-banner-text">Now Booking · $15 Base Deposit ($20 Tier 3) · New Braunfels, TX</div>
         <div class="sheet-inner">
@@ -1001,12 +977,15 @@
           </header>
 
           <div class="post-body-grid">
-            <div class="post-photo-col">
-              <div class="post-photo-main">
-                <img src="./images/IMG_0678.jpeg?v=2" alt="Leopard, black and gold chrome nail set by Nails x Mae" />
+            <!-- 2 Featured Photos Stacked Vertically: Top Tier 3 #9 (IMG_0883) & Bottom Tier 1 #5 (IMG_0964) -->
+            <div class="post-photo-stack">
+              <div class="photo-tile">
+                <img src="./images/IMG_0883.jpeg" alt="Red &amp; Green Holiday Chrome &amp; Gems nail set by Nails x Mae" style="object-position: center 50%;" />
+                <span class="tier-badge-pill">Tier 3</span>
               </div>
-              <div class="post-photo-secondary">
-                <img src="./images/IMG_0968.jpeg" alt="Silver chrome French tip nail set by Nails x Mae" />
+              <div class="photo-tile">
+                <img src="./images/IMG_0964.jpeg" alt="Classic White French nail set by Nails x Mae" style="object-position: center 58%;" />
+                <span class="tier-badge-pill is-t1">Tier 1</span>
               </div>
               <div class="post-photo-cap">One-on-One · Structured Gel · Clean Prep</div>
             </div>
@@ -1082,28 +1061,32 @@
                   </div>
                   <div class="tier-col">
                     <strong>Tier 3</strong>
-                    <span class="tier-amt">+$20+</span>
+                    <span class="tier-amt">+$20</span>
                     <small>3D / junk</small>
                     <span class="tier-dur">+45 min</span>
                   </div>
                 </div>
-                <p class="design-vary-note">DM inspo pic within 24 hrs of booking. No salon acrylic removals.</p>
               </div>
 
-              <div class="post-note-box">
-                <strong>$15 base deposit ($20 Tier 3) via Square</strong> — no deposit on standalone removal (Mon–Fri via DM). Balance: <strong>Apple Cash, Square, or Cash</strong> (no Cash App or Zelle).
+              <div class="deposit-note-box">
+                <strong>$15 base deposit ($20 Tier 3) via Square</strong> — no deposit on standalone removal (Mon–Fri via DM). DM inspo pic within 24 hrs. Balance: <strong>Apple Cash, Square, or Cash</strong> (no Cash App or Zelle).
               </div>
             </div>
           </div>
 
           <footer class="flyer-footer">
-            <div class="footer-cta">
-              <strong class="js-deposit-cta">$15 Deposit via Square</strong>
-              <span><a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
+            <div class="footer-left-group">
+              <div class="footer-cta">
+                <strong class="js-deposit-cta">$15 Deposit via Square ($20 Tier 3)</strong>
+                <span>Book: <a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
+              </div>
+              <div class="footer-handles">
+                <span class="js-handle">@nailsxm4e</span> · <span class="js-domain">nailsxmae.com</span>
+              </div>
             </div>
-            <div class="footer-contact">
-              <div class="js-handle">@nailsxm4e</div>
-              <div class="muted-line js-domain">nailsxmae.com</div>
+            <div class="qr-block">
+              <img src="./assets/square-booking-qr.png" alt="Scan to book Nails x Mae on Square" />
+              <span>Scan to Book</span>
             </div>
           </footer>
         </div>
@@ -1121,7 +1104,7 @@
     </article>
   </main>
 
-  <script src="square-config.js?v=20261226d"></script>
+  <script src="square-config.js?v=20261226f"></script>
   <script>
     (function () {
       const cfg = window.STUDIO_CONFIG;
