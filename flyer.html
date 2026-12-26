@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAREN — Social &amp; Print Flyer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #F9F6F1;
+      --stone: #EFECE6;
+      --ink: #14110E;
+      --muted: #4A423B;
+      --faint: #6D635A;
+      --burgundy: #6E1423;
+      --rule: rgba(20, 17, 14, 0.25);
+      --rule-strong: rgba(20, 17, 14, 0.52);
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #DFDAD2;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Viewer Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .toolbar-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .toolbar-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(249, 246, 241, 0.7);
+    }
+
+    .format-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fmt-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem;
+      background: transparent;
+      color: rgba(249, 246, 241, 0.85);
+      border: 1px solid rgba(249, 246, 241, 0.35);
+      cursor: pointer;
+    }
+
+    .fmt-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .print-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.52rem 1rem;
+      background: var(--paper);
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+    }
+
+    .stage {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1rem 3rem;
+      gap: 1rem;
+    }
+
+    .stage-note {
+      font-size: 0.8rem;
+      color: #4A443D;
+      text-align: center;
+      max-width: 68ch;
+    }
+
+    /* Full-bleed raw cheetah artboards — matching the Highlight Cover formula */
+    .artboard {
+      position: relative;
+      overflow: hidden;
+      background-color: #E8DEC9;
+      background-image: url('assets/cheetah-print.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 24px 60px rgba(20, 17, 14, 0.25);
+      display: none;
+    }
+
+    .artboard.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #EFECE6;
+      border: 2px solid var(--ink);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .placeholder-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 2px dashed rgba(20, 17, 14, 0.35);
+      background: var(--paper);
+      padding: 28px 32px;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .placeholder-box span {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--burgundy);
+    }
+
+    .placeholder-box strong {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .placeholder-box small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .board-post .placeholder-box {
+      padding: 18px 20px;
+    }
+
+    .board-post .placeholder-box strong {
+      font-size: 24px;
+    }
+
+    .board-post .placeholder-box span {
+      font-size: 11.5px;
+    }
+
+    .board-post .placeholder-box small {
+      font-size: 12px;
+    }
+
+    .board-story {
+      width: 1080px;
+      height: 1920px;
+      padding: 150px 92px 154px;
+    }
+
+    .board-post {
+      width: 1080px;
+      height: 1350px;
+      padding: 82px 82px;
+    }
+
+    .board-highlight {
+      width: 1080px;
+      height: 1920px;
+    }
+
+    body:not(.export-mode) .board-story,
+    body:not(.export-mode) .board-highlight {
+      transform: scale(0.42);
+      transform-origin: top center;
+      margin-bottom: -1113px;
+    }
+
+    body:not(.export-mode) .board-post {
+      transform: scale(0.5);
+      transform-origin: top center;
+      margin-bottom: -675px;
+    }
+
+    body.export-mode {
+      overflow: hidden;
+      background: #E8DEC9;
+    }
+
+    body.export-mode .toolbar,
+    body.export-mode .stage-note {
+      display: none !important;
+    }
+
+    body.export-mode .stage {
+      padding: 0;
+      min-height: 0;
+      display: block;
+    }
+
+    body.export-mode .artboard {
+      box-shadow: none;
+      transform: none !important;
+      margin: 0 !important;
+    }
+
+    /* Framed warm-ivory card sitting cleanly over raw cheetah print */
+    .flyer-sheet {
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-burgundy-bar {
+      background: var(--burgundy);
+      color: #FAF4EC;
+      text-align: center;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-bottom: 2.5px solid var(--ink);
+      padding: 18px 24px;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .board-post .sheet-burgundy-bar {
+      padding: 14px 20px;
+      font-size: 14px;
+    }
+
+    .sheet-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 38px 46px 36px;
+    }
+
+    .board-post .sheet-inner {
+      padding: 30px 36px 28px;
+    }
+
+    /* Header */
+    .flyer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .flyer-wordmark {
+      font-family: var(--font-serif);
+      font-size: 72px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 0.92;
+      margin: 0;
+    }
+
+    .board-post .flyer-wordmark {
+      font-size: 56px;
+    }
+
+    .flyer-desc {
+      margin: 10px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .board-post .flyer-desc {
+      font-size: 13.5px;
+      margin-top: 6px;
+    }
+
+    .flyer-tag {
+      text-align: right;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .board-post .flyer-tag {
+      font-size: 13px;
+    }
+
+    /* Story Photo & Menu */
+    .story-hero-photo {
+      margin-top: 22px;
+      height: 315px;
+      width: 100%;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--stone);
+    }
+
+    .story-caption {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .story-heading {
+      margin: 26px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .story-heading h2 {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .story-heading span {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--faint);
+    }
+
+    .ledger {
+      border-top: 2.5px solid var(--ink);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 100px 140px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1.5px solid var(--rule-strong);
+      gap: 10px;
+    }
+
+    .ledger-num {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-name {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .ledger-sub {
+      font-family: var(--font-sans);
+      display: block;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .ledger-time {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-price {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .ledger-price small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 4px;
+    }
+
+    .design-strip {
+      margin-top: 22px;
+      background: var(--stone);
+      border: 2px solid var(--ink);
+      padding: 20px 24px 22px;
+    }
+
+    .design-strip-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .design-strip-title strong {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .design-strip-title span {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .addon-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .addon-col strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .addon-col span {
+      font-size: 28px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .addon-col small {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .design-vary-note {
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .flyer-footer {
+      margin-top: auto;
+      padding-top: 22px;
+      border-top: 3px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .footer-cta strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .footer-cta span {
+      display: block;
+      margin-top: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .footer-contact {
+      text-align: right;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .footer-contact .muted-line {
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* POST 4:5 Details */
+    .post-body-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 335px 1fr;
+      gap: 34px;
+      align-items: stretch;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .post-photo-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .post-photo-main {
+      height: 410px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--stone);
+    }
+
+    .post-photo-secondary {
+      flex: 1;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--stone);
+      min-height: 190px;
+    }
+
+    .post-photo-cap {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .post-menu-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .post-menu-head h2 {
+      font-family: var(--font-serif);
+      font-size: 35px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .post-menu-head span {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .board-post .ledger-row {
+      grid-template-columns: 28px 1fr 64px 98px;
+      padding: 16px 0;
+      gap: 8px;
+    }
+
+    .board-post .ledger-num {
+      font-size: 13px;
+    }
+
+    .board-post .ledger-name {
+      font-size: 24px;
+      white-space: nowrap;
+    }
+
+    .board-post .ledger-sub {
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .board-post .ledger-time {
+      font-size: 13.5px;
+    }
+
+    .board-post .ledger-price {
+      font-size: 25px;
+    }
+
+    .board-post .ledger-price small {
+      font-size: 10.5px;
+      margin-bottom: 2px;
+    }
+
+    .board-post .design-strip {
+      margin-top: 20px;
+      padding: 16px 20px;
+    }
+
+    .board-post .design-strip-title {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+    }
+
+    .board-post .design-strip-title strong {
+      font-size: 24px;
+    }
+
+    .board-post .design-strip-title span {
+      font-size: 11.5px;
+    }
+
+    .board-post .addon-col strong {
+      font-size: 13px;
+    }
+
+    .board-post .addon-col span {
+      font-size: 23px;
+    }
+
+    .board-post .addon-col small {
+      font-size: 12.5px;
+    }
+
+    .board-post .design-vary-note {
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    .post-note-box {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .board-post .flyer-footer {
+      padding-top: 16px;
+      margin-top: 0;
+    }
+
+    .board-post .footer-cta strong {
+      font-size: 29px;
+    }
+
+    .board-post .footer-cta span {
+      font-size: 14px;
+    }
+
+    .board-post .footer-contact {
+      font-size: 16px;
+    }
+
+    .board-post .footer-contact .muted-line {
+      font-size: 12.5px;
+    }
+
+    /* HIGHLIGHT COVER (the signature reference design) */
+    .highlight-ring {
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 3.5px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px;
+      background: var(--paper);
+    }
+
+    .highlight-brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .highlight-title {
+      font-family: var(--font-serif);
+      font-size: 98px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 0.96;
+      margin: 0;
+    }
+
+    .highlight-rule {
+      width: 96px;
+      height: 4px;
+      background: var(--burgundy);
+      margin: 32px 0 26px;
+    }
+
+    .highlight-sub {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.3in;
+      }
+
+      html, body {
+        background: #FFFFFF;
+      }
+
+      .toolbar,
+      .stage-note {
+        display: none !important;
+      }
+
+      .stage {
+        padding: 0;
+        min-height: 0;
+        display: block;
+      }
+
+      .artboard.active {
+        box-shadow: none;
+        transform: none !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 20px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-title">MAREN</span>
+      <span class="toolbar-sub">Promotional Flyer Studio</span>
+    </div>
+
+    <div class="format-tabs" role="tablist" aria-label="Flyer format">
+      <button type="button" class="fmt-btn active" data-format="story">Story / Highlight (9:16)</button>
+      <button type="button" class="fmt-btn" data-format="post">Facebook / Feed Post (4:5)</button>
+      <button type="button" class="fmt-btn" data-format="highlight">Highlight Cover</button>
+    </div>
+
+    <button type="button" class="print-btn" id="printFlyerBtn">Print / Save PDF</button>
+  </header>
+
+  <main class="stage">
+    <p class="stage-note">
+      Ready-to-upload PNG exports are saved in <code>flyers/</code>. Edit studio details in
+      <code>square-config.js</code> to update automatically.
+    </p>
+
+    <!-- 1. INSTAGRAM / FACEBOOK STORY & HIGHLIGHT (1080 × 1920) -->
+    <article class="artboard board-story active" id="board-story" aria-label="9:16 Story and Highlight Flyer">
+      <div class="flyer-sheet">
+        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $20 Apple Pay Deposit · By Appointment Only</div>
+        <div class="sheet-inner">
+          <div>
+            <header class="flyer-top">
+              <div>
+                <h1 class="flyer-wordmark js-wordmark">MAREN</h1>
+                <p class="flyer-desc js-descriptor">Private Nail Studio</p>
+              </div>
+              <div class="flyer-tag">
+                <div class="js-city-short">Austin, TX</div>
+                <div>By Appointment</div>
+              </div>
+            </header>
+
+            <div class="story-hero-photo photo-placeholder">
+              <div class="placeholder-box">
+                <span>Photo Placeholder · 01</span>
+                <strong>Your Hero Nail Photo</strong>
+                <small>assets/hero-manicure.jpg · 4:3 Landscape</small>
+              </div>
+            </div>
+            <div class="story-caption">
+              <span>Clean Prep · Structured Gel · Soft Gel-X</span>
+              <span>Now Booking</span>
+            </div>
+
+            <div class="story-heading">
+              <h2>Services &amp; Pricing</h2>
+              <span>Varies by Design</span>
+            </div>
+
+            <div class="ledger">
+              <div class="ledger-row">
+                <span class="ledger-num">01</span>
+                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Cuticle work, shaping &amp; LED gel polish</span></div>
+                <span class="ledger-time">50 min</span>
+                <span class="ledger-price"><small>Starting at</small>$35</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-num">02</span>
+                <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Warm soak, smoothing, cuticle care &amp; gel</span></div>
+                <span class="ledger-time">60 min</span>
+                <span class="ledger-price"><small>Starting at</small>$35</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-num">03</span>
+                <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions</span></div>
+                <span class="ledger-time">90 min</span>
+                <span class="ledger-price"><small>Starting at</small>$40</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-num">04</span>
+                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Gentle soak-off &amp; cuticle oil finish</span></div>
+                <span class="ledger-time">30 min</span>
+                <span class="ledger-price"><small>Flat Rate</small>$15</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-num">05</span>
+                <div class="ledger-name">Builder Gel Overlay<span class="ledger-sub">Structured natural nail strength &amp; shape</span></div>
+                <span class="ledger-time">75 min</span>
+                <span class="ledger-price"><small>Starting at</small>$30</span>
+              </div>
+            </div>
+
+            <div class="design-strip">
+              <div class="design-strip-title">
+                <strong>Design Upcharges</strong>
+                <span>Optional Add-Ons</span>
+              </div>
+              <div class="addon-grid-2">
+                <div class="addon-col">
+                  <strong>Chrome Finish</strong>
+                  <span>+$5</span>
+                  <small>Pearl glaze or metallic chrome over gel</small>
+                </div>
+                <div class="addon-col">
+                  <strong>Gems &amp; Stones</strong>
+                  <span>$1–$5 each</span>
+                  <small>Priced per piece depending on size</small>
+                </div>
+              </div>
+              <p class="design-vary-note">Final price varies depending on design.</p>
+            </div>
+          </div>
+
+          <footer class="flyer-footer">
+            <div class="footer-cta">
+              <strong class="js-deposit-cta">$20 Deposit · Apple Pay</strong>
+              <span>Applied toward your total · DM or Book Online</span>
+            </div>
+            <div class="footer-contact">
+              <div class="js-handle">@maren.nailstudio</div>
+              <div class="muted-line js-hours">Tue – Sat · 10:00 AM – 6:30 PM</div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. FACEBOOK POST / INSTAGRAM FEED POST (1080 × 1350) -->
+    <article class="artboard board-post" id="board-post" aria-label="4:5 Facebook and Instagram Post Flyer">
+      <div class="flyer-sheet">
+        <div class="sheet-burgundy-bar js-banner-text">Now Booking · $20 Apple Pay Deposit · By Appointment Only</div>
+        <div class="sheet-inner">
+          <header class="flyer-top">
+            <div>
+              <h1 class="flyer-wordmark js-wordmark">MAREN</h1>
+              <p class="flyer-desc js-descriptor">Private Nail Studio</p>
+            </div>
+            <div class="flyer-tag">
+              <div class="js-city-short">Austin, TX</div>
+              <div>By Appointment Only</div>
+            </div>
+          </header>
+
+          <div class="post-body-grid">
+            <div class="post-photo-col">
+              <div class="post-photo-main photo-placeholder">
+                <div class="placeholder-box">
+                  <span>Photo Placeholder · 02</span>
+                  <strong>Your Gel-X Photo</strong>
+                  <small>assets/gelx-detail.jpg · 3:4</small>
+                </div>
+              </div>
+              <div class="post-photo-secondary photo-placeholder">
+                <div class="placeholder-box">
+                  <span>Photo Placeholder · 03</span>
+                  <strong>Studio Photo</strong>
+                  <small>assets/studio-table.jpg · 4:3</small>
+                </div>
+              </div>
+              <div class="post-photo-cap">One-on-One · Structured Gel · Clean Prep</div>
+            </div>
+
+            <div class="post-menu-col">
+              <div class="post-menu-head">
+                <h2>Services &amp; Pricing</h2>
+                <span>Varies by Design</span>
+              </div>
+
+              <div class="ledger">
+                <div class="ledger-row">
+                  <span class="ledger-num">01</span>
+                  <div class="ledger-name">Gel Manicure<span class="ledger-sub">Natural nail prep &amp; LED gel</span></div>
+                  <span class="ledger-time">50 min</span>
+                  <span class="ledger-price"><small>Starting</small>$35</span>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-num">02</span>
+                  <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Soak, callus smooth &amp; gel</span></div>
+                  <span class="ledger-time">60 min</span>
+                  <span class="ledger-price"><small>Starting</small>$35</span>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-num">03</span>
+                  <div class="ledger-name">Gel-X Full Set<span class="ledger-sub">Full-cover soft gel extensions</span></div>
+                  <span class="ledger-time">90 min</span>
+                  <span class="ledger-price"><small>Starting</small>$40</span>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-num">04</span>
+                  <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Gentle soak-off &amp; oil finish</span></div>
+                  <span class="ledger-time">30 min</span>
+                  <span class="ledger-price"><small>Flat</small>$15</span>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-num">05</span>
+                  <div class="ledger-name">Builder Gel Overlay<span class="ledger-sub">Strength over natural nails</span></div>
+                  <span class="ledger-time">75 min</span>
+                  <span class="ledger-price"><small>Starting</small>$30</span>
+                </div>
+              </div>
+
+              <div class="design-strip">
+                <div class="design-strip-title">
+                  <strong>Design Upcharges</strong>
+                  <span>Add-Ons</span>
+                </div>
+                <div class="addon-grid-2">
+                  <div class="addon-col">
+                    <strong>Chrome</strong>
+                    <span>+$5</span>
+                    <small>Pearl glaze or metallic finish</small>
+                  </div>
+                  <div class="addon-col">
+                    <strong>Gems</strong>
+                    <span>$1–$5 each</span>
+                    <small>Priced per piece</small>
+                  </div>
+                </div>
+                <p class="design-vary-note">Price varies depending on design.</p>
+              </div>
+
+              <p class="post-note-box">
+                Please arrive with bare nails unless Gel-X Removal is booked.
+                24-hour notice required for complimentary rescheduling.
+              </p>
+            </div>
+          </div>
+
+          <footer class="flyer-footer">
+            <div class="footer-cta">
+              <strong class="js-deposit-cta">$20 Deposit · Apple Pay</strong>
+              <span>Link in bio or DM to book · Applied to your total</span>
+            </div>
+            <div class="footer-contact">
+              <div class="js-handle">@maren.nailstudio</div>
+              <div class="muted-line js-hours">Tue – Sat · 10:00 AM – 6:30 PM</div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. INSTAGRAM HIGHLIGHT COVER (1080 × 1920) -->
+    <article class="artboard board-highlight" id="board-highlight" aria-label="Instagram Highlight Cover">
+      <div class="highlight-ring">
+        <span class="highlight-brand js-wordmark">MAREN</span>
+        <h1 class="highlight-title">Price<br />List</h1>
+        <div class="highlight-rule"></div>
+        <span class="highlight-sub">Menu &amp; Info</span>
+      </div>
+    </article>
+  </main>
+
+  <script src="square-config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.STUDIO_CONFIG;
+      if (cfg) {
+        document.querySelectorAll('.js-wordmark').forEach((el) => (el.textContent = cfg.brandWordmark));
+        document.querySelectorAll('.js-descriptor').forEach((el) => (el.textContent = cfg.brandDescriptor));
+        document.querySelectorAll('.js-city-short').forEach((el) => {
+          el.textContent = cfg.cityLine.split('·')[0].trim();
+        });
+        document.querySelectorAll('.js-handle').forEach((el) => (el.textContent = cfg.instagramHandle));
+        document.querySelectorAll('.js-hours').forEach((el) => (el.textContent = cfg.hoursDetail));
+        const method = cfg.square.depositMethod || 'Apple Pay';
+        document.querySelectorAll('.js-deposit-cta').forEach((el) => {
+          el.textContent = `$${cfg.square.depositAmount} Deposit · ${method}`;
+        });
+        document.querySelectorAll('.js-banner-text').forEach((el) => {
+          el.textContent = `Now Booking · $${cfg.square.depositAmount} ${method} Deposit · By Appointment Only`;
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('export') === '1') {
+        document.body.classList.add('export-mode');
+      }
+
+      function showFormat(fmt) {
+        document.querySelectorAll('.artboard').forEach((el) => el.classList.remove('active'));
+        document.querySelectorAll('.fmt-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.format === fmt);
+        });
+        const target = document.getElementById(`board-${fmt}`) || document.getElementById('board-story');
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.fmt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showFormat(btn.dataset.format));
+      });
+
+      document.getElementById('printFlyerBtn').addEventListener('click', () => window.print());
+
+      const initialFmt = params.get('format');
+      if (initialFmt && ['story', 'post', 'highlight'].includes(initialFmt)) {
+        showFormat(initialFmt);
+      }
+    })();
+  </script>
+</body>
+</html>

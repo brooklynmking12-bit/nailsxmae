@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAREN — Private Nail Studio</title>
+  <meta
+    name="description"
+    content="Gel manicures, gel pedicures, Gel-X full sets, Gel-X removal, and builder gel overlays. Reserve with Square Appointments ($10 base deposit / $15 for Tier 3 sets)."
+  />
+  <meta property="og:title" content="MAREN — Private Nail Studio" />
+  <meta
+    property="og:description"
+    content="Structured gel work, Gel-X full sets, and clean nail care. Book online through Square Appointments."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Burgundy Announcement Banner -->
+  <div class="burgundy-banner">
+    <span id="topBannerText">Now Booking · $10 Base Deposit ($15 Tier 3) · By Appointment Only</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark-group" aria-label="MAREN Private Nail Studio home">
+        <span class="wordmark" id="brandWordmark">MAREN</span>
+        <span class="wordmark-sub" id="brandDescriptor">Private Nail Studio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#lookbook">Work</a>
+        <a href="#policies">Policies</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button type="button" class="btn btn-outline btn-sm" id="headerBookBtn">
+        Book Appointment
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Split Hero -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroCityLine">Austin, TX · By Appointment Only</p>
+          <h1>Structured gel work, shaped to last.</h1>
+          <p class="hero-body" id="heroIntro">
+            Focused exclusively on natural nail integrity, structured gel work, soft Gel-X extensions,
+            and quiet one-on-one appointments.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-solid" id="heroBookBtn">Book Appointment</button>
+            <a href="#services" class="text-link">View Service Menu</a>
+          </div>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Hours</dt>
+              <dd id="heroHours">Tue–Sat · 10 AM – 6:30 PM</dd>
+            </div>
+            <div>
+              <dt>Deposit</dt>
+              <dd id="heroDeposit">$10 Apple Pay / Card · Applied</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <div class="hero-photo-wrap">
+            <div class="media-frame ratio-4-3 photo-placeholder">
+              <div class="placeholder-inner">
+                <span class="placeholder-kicker">Photo Placeholder · 01</span>
+                <strong>Upload Your Hero Nail Photo</strong>
+                <span class="placeholder-meta">Save as <code>assets/hero-manicure.jpg</code> · 4:3 Landscape</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>01 — Hero Manicure Photo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Compact How Booking Works -->
+    <section id="how-to-book" class="section border-top">
+      <div class="container">
+        <div class="steps-head">
+          <p class="section-index">How Booking Works</p>
+          <h2>Three quick steps to lock in your set</h2>
+        </div>
+
+        <ol class="booking-steps">
+          <li class="booking-step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Estimate Your Set</h3>
+              <p>Pick your Base Set and Design Tier below to see your estimated total and deposit.</p>
+            </div>
+          </li>
+          <li class="booking-step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Lock In Your Slot on Square</h3>
+              <p>Choose your date/time and pay your non-refundable deposit (<span id="stepDepositCopy">$10 base / $15 for Tier 3 sets</span>) via Apple Pay or card.</p>
+            </div>
+          </li>
+          <li class="booking-step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>DM Your Inspo Pic</h3>
+              <p>Send your inspo pic within 24 hours of booking so I can confirm your exact quote and time. Remaining balance is due at the studio.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="steps-helper">
+          Not sure which tier your inspo falls under? DM me before booking and I'll tell you what to pick.
+        </p>
+      </div>
+    </section>
+
+    <!-- Ruled Service Menu -->
+    <section id="services" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">Menu</p>
+          <div class="section-header-main">
+            <h2>Services &amp; Pricing</h2>
+            <p class="intro-pricing-note">
+              Introductory Pricing · Non-refundable $10 deposit ($15 for Tier 3) applied toward your total.
+            </p>
+            <p class="section-note">
+              Every appointment includes detailed dry cuticle work, shaping, and a clean single-color gel finish.
+              <strong>Price varies depending on design.</strong> A <strong id="servicesDepositCopy">$10 non-refundable base deposit ($15 for Tier 3 sets)</strong> reserves your time and applies directly toward your total.
+            </p>
+          </div>
+        </div>
+
+        <div class="menu-ledger" id="serviceList" role="list">
+          <!-- Populated from app.js -->
+        </div>
+
+        <!-- Design Upcharge Subsection -->
+        <div class="design-block">
+          <div class="design-block-inner">
+          <div class="design-block-head">
+            <div>
+              <p class="micro-label">Choose One Design Level</p>
+              <h3>Design Tier</h3>
+            </div>
+            <p class="design-note">
+              Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit.
+              Tier 3 sets add +$5 to the base deposit to hold extended time.
+            </p>
+          </div>
+
+          <div class="design-tiers" id="designTierList" role="radiogroup" aria-label="Design tiers">
+            <!-- Populated from app.js -->
+          </div>
+          </div>
+        </div>
+
+        <div class="menu-cta-strip">
+          <div class="menu-cta-summary" id="inlineSummaryText">
+            Selected: Gel Manicure · ~60 min · Starting at $30.00
+          </div>
+          <button type="button" class="btn btn-solid" id="inlineBookBtn">
+            Book on Square — $10.00 Deposit
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Lookbook -->
+    <section id="lookbook" class="section section-stone border-top">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">Studio &amp; Finish</p>
+          <div class="section-header-main">
+            <h2>Selected Work</h2>
+            <p class="section-note">
+              Clean prep, thin balanced structure, and wearable neutrals alongside custom minimal nail art.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-gallery">
+          <figure class="gallery-item gallery-tall">
+            <div class="media-frame ratio-4-5 photo-placeholder">
+              <div class="placeholder-inner">
+                <span class="placeholder-kicker">Photo Placeholder · 02</span>
+                <strong>Gel-X Full Set</strong>
+                <span class="placeholder-meta"><code>assets/gelx-detail.jpg</code> · 3:4 Portrait</span>
+              </div>
+            </div>
+            <figcaption>
+              <span>Gel-X Full Set</span>
+              <span>Soft Gel Extensions</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-wide">
+            <div class="media-frame ratio-4-3 photo-placeholder">
+              <div class="placeholder-inner">
+                <span class="placeholder-kicker">Photo Placeholder · 03</span>
+                <strong>Your Studio Setup</strong>
+                <span class="placeholder-meta"><code>assets/studio-table.jpg</code> · 4:3 Landscape</span>
+              </div>
+            </div>
+            <figcaption>
+              <span>The Studio</span>
+              <span>One-on-one appointments · Hospital-grade sterilization</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-tall-secondary">
+            <div class="media-frame ratio-4-5 photo-placeholder">
+              <div class="placeholder-inner">
+                <span class="placeholder-kicker">Photo Placeholder · 04</span>
+                <strong>Gel Pedicure</strong>
+                <span class="placeholder-meta"><code>assets/gel-pedi.jpg</code> · 3:4 Portrait</span>
+              </div>
+            </div>
+            <figcaption>
+              <span>Gel Pedicure</span>
+              <span>Mineral soak · Precision finish</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies & Studio Info -->
+    <section id="policies" class="section border-top">
+      <div class="container policies-layout">
+        <div class="policies-info" id="contact">
+          <p class="section-index">Studio Information</p>
+          <h2>Before your visit</h2>
+          <p class="policies-lead">
+            Appointments are held privately with time buffered between clients so nothing feels rushed.
+          </p>
+
+          <dl class="studio-details">
+            <div>
+              <dt>Location</dt>
+              <dd id="studioLocation">South Congress · Full suite address sent upon confirmation</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd id="studioHours">Tue – Sat · 10:00 AM – 6:30 PM</dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd id="studioInstagram">@maren.nailstudio</dd>
+            </div>
+            <div>
+              <dt>Inquiries</dt>
+              <dd id="studioEmail">appointments@marenstudio.example</dd>
+            </div>
+            <div>
+              <dt>Checkout</dt>
+              <dd id="studioCheckoutNote">$10 base deposit ($15 for Tier 3 sets) via Apple Pay / Card through Square Appointments. Remaining balance is due at the studio.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="policy-list">
+          <details class="policy-row" open>
+            <summary>Deposits &amp; Rescheduling</summary>
+            <p id="policyDepositText">
+              A $10.00 non-refundable deposit ($15.00 for Tier 3 sets) secures every appointment via Square Appointments
+              (except $20.00 standalone Gel-X removals, Mon–Fri only — DM to book, paid in full) and is deducted from your service total. Rescheduling or cancelling is complimentary with at least 24 hours notice.
+            </p>
+          </details>
+          <details class="policy-row">
+            <summary>Arriving with Existing Product</summary>
+            <p>
+              Please arrive with bare nails unless you have added <em>Gel-X Removal</em> to your appointment.
+              Soak-offs from outside studios require extra time and cannot be squeezed into a standard slot.
+            </p>
+          </details>
+          <details class="policy-row">
+            <summary>Design Upcharge Pricing</summary>
+            <p>
+              Base prices are starting rates for one solid gel color. Choose a design tier in $5 increments:
+              Tier 1 Simple Art (+$5), Tier 2 Detailed Art / Chrome (+$10), or Tier 3 Intricate / 3D / Junk (+$20+).
+              DM your inspo pic within 24 hours of booking for an exact quote.
+            </p>
+          </details>
+          <details class="policy-row">
+            <summary>Late Arrivals &amp; Fixes</summary>
+            <p>
+              There is a 10-minute grace period. Arrivals past 15 minutes may need to simplify design work or
+              reschedule so subsequent clients stay on time. Complimentary repair for lifting or chips within 7 days.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <span class="wordmark" id="footerWordmark">MAREN</span>
+        <p id="footerDescriptor">Private Nail Studio · By Appointment</p>
+      </div>
+
+      <div class="footer-links-col">
+        <a href="#services">Services</a>
+        <a href="#lookbook">Work</a>
+        <a href="#policies">Policies</a>
+        <button type="button" class="footer-text-btn" id="footerBookBtn">Book Appointment</button>
+      </div>
+
+      <div class="footer-meta-col">
+        <span>© <span id="yearSpan">2026</span> <span id="footerCopyName">MAREN</span></span>
+        <span class="footer-sq-note" id="footerModeNote">Square Checkout</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quiet Sticky Bottom Bar (appears when user scrolls past hero or changes selection) -->
+  <div class="booking-bar" id="bookingBar" hidden>
+    <div class="container booking-bar-inner">
+      <div class="bar-info">
+        <strong id="barTitle">Gel Manicure</strong>
+        <span id="barMeta">~60 min · Starting at $30.00</span>
+      </div>
+      <button type="button" class="btn btn-solid btn-sm" id="barBookBtn">
+        Book &amp; Pay
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-Over Booking & Square Appointments Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside
+    class="checkout-drawer"
+    id="checkoutDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerHeading"
+    hidden
+  >
+    <div class="drawer-head">
+      <div>
+        <p class="micro-label">Square Appointments</p>
+        <h2 id="drawerHeading">Book Your Appointment</h2>
+      </div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close booking panel">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-sheet">
+        <!-- Live Estimate Recap Card -->
+        <div class="order-summary">
+          <div class="order-summary-head">
+            <span>Your Estimate (Select These in Square)</span>
+            <button type="button" class="text-link-sm" id="editSelectionBtn">Edit</button>
+          </div>
+          <div id="summaryLines"></div>
+          <div class="summary-total">
+            <span>Estimated Total</span>
+            <strong id="summaryTotal">$30.00+</strong>
+          </div>
+          <div class="summary-sub">
+            <span>Estimated Time</span>
+            <span id="summaryDuration">~60 min</span>
+          </div>
+
+          <div class="checkout-figures">
+            <div>
+              <span id="dueNowLabel">Deposit due on Square</span>
+              <strong id="dueNowAmount">$10.00</strong>
+            </div>
+            <div>
+              <span>Remaining balance at studio</span>
+              <span id="dueLaterAmount">$20.00+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Square Appointments Handoff Box -->
+        <div class="square-panel">
+          <div class="square-panel-head">
+            <span class="sq-brand">
+              <svg viewBox="0 0 24 24" class="sq-mark" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" />
+                <rect x="8.5" y="8.5" width="7" height="7" rx="0.8" fill="currentColor" />
+              </svg>
+              Square Appointments
+            </span>
+            <span class="sq-status-tag" id="sqStatusTag">Preview Mode</span>
+          </div>
+
+          <!-- Embed Mode (mode === 'appointments_embed') -->
+          <div id="sqEmbedView" hidden>
+            <div id="squareWidgetMount" class="sq-widget-mount"></div>
+            <p class="sq-copy sq-embed-fallback">
+              Having trouble viewing the calendar?
+              <a id="sqEmbedFallbackLink" href="#" target="_blank" rel="noopener noreferrer">Open Square Appointments in a new tab</a>.
+            </p>
+          </div>
+
+          <!-- Redirect & Demo Modes (mode === 'appointments_redirect' | 'demo') -->
+          <div id="sqRedirectView">
+            <p class="sq-copy" id="sqDemoNotice">
+              Preview mode — add your live <code>bookingUrl</code> or <code>embedScriptUrl</code> in
+              <code>square-config.js</code> to connect Square Appointments.
+            </p>
+            <p class="sq-copy">
+              Pick your exact date and time and pay your non-refundable deposit via Apple Pay or card directly on Square.
+            </p>
+            <a
+              id="sqRedirectLink"
+              class="btn btn-square btn-block"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Continue to Square to Pick Time &amp; Pay Deposit
+            </a>
+            <p class="sq-reminder">
+              After booking, DM your inspo pic within 24 hours so I can confirm your exact quote and time.
+            </p>
+            <p class="form-error" id="sqMissingUrlNote" hidden>
+              No Square booking URL configured yet. Paste your live link into <code>bookingUrl</code> in <code>square-config.js</code>.
+            </p>
+            <p class="sq-demo-feedback" id="sqDemoFeedback" hidden>
+              Preview only: once you add <code>bookingUrl</code> and set <code>mode: 'appointments_redirect'</code> in <code>square-config.js</code>, this button opens your live Square booking page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="square-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

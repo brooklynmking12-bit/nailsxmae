@@ -1,0 +1,30 @@
+[build]
+  # Pure static site — no build step required
+  publish = "."
+
+[[redirects]]
+  from = "/flyer"
+  to = "/flyer.html"
+  status = 200
+
+[[redirects]]
+  from = "/prices"
+  to = "/flyer.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/flyers/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
