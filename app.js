@@ -706,21 +706,47 @@
     if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepCarousel(-1); });
     if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepCarousel(1); });
 
-    // Touch swipe left/right with click-vs-swipe guard (no auto-play)
+    // Touch swipe left/right with click-vs-swipe & multi-touch pinch guards (no auto-play)
     let startX = 0;
     let startY = 0;
     let tracking = false;
+    let hadMultiTouch = false;
     let suppressClickUntil = 0;
 
     frame.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) { tracking = false; return; }
+      if (e.touches && e.touches.length > 1) {
+        tracking = false;
+        hadMultiTouch = true;
+        suppressClickUntil = Date.now() + 450;
+        return;
+      }
+      if (!e.touches || e.touches.length !== 1 || hadMultiTouch) {
+        tracking = false;
+        return;
+      }
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
       tracking = true;
     }, { passive: true });
 
+    frame.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 1) {
+        tracking = false;
+        hadMultiTouch = true;
+        suppressClickUntil = Date.now() + 450;
+      }
+    }, { passive: true });
+
     frame.addEventListener('touchend', (e) => {
-      if (!tracking || e.changedTouches.length !== 1) return;
+      if (hadMultiTouch) {
+        tracking = false;
+        suppressClickUntil = Date.now() + 450;
+        if (!e.touches || e.touches.length === 0) {
+          hadMultiTouch = false;
+        }
+        return;
+      }
+      if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
       tracking = false;
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
@@ -734,7 +760,13 @@
       }
     }, { passive: true });
 
-    frame.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+    frame.addEventListener('touchcancel', (e) => {
+      tracking = false;
+      if (!e.touches || e.touches.length === 0) {
+        hadMultiTouch = false;
+      }
+      suppressClickUntil = Date.now() + 450;
+    }, { passive: true });
 
     slideBtn.addEventListener('click', (e) => {
       if (Date.now() < suppressClickUntil) {
