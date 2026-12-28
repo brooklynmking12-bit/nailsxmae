@@ -670,6 +670,7 @@
     const dotsWrap = document.getElementById('carouselDots');
     const frame = document.getElementById('carouselFrame');
     const slideBtn = document.getElementById('carouselSlideBtn');
+    const expandBtn = document.getElementById('carouselExpandBtn');
     const prevBtn = document.getElementById('carouselPrevBtn');
     const nextBtn = document.getElementById('carouselNextBtn');
     if (!carousel || !dotsWrap || !frame || !slideBtn) return;
@@ -768,13 +769,18 @@
       suppressClickUntil = Date.now() + 450;
     }, { passive: true });
 
-    slideBtn.addEventListener('click', (e) => {
+    const openCurrentSlide = (e, triggerEl) => {
       if (Date.now() < suppressClickUntil) {
         e.preventDefault();
         return;
       }
-      openLightboxFromList(slides, state.carouselIndex, slideBtn);
-    });
+      openLightboxFromList(slides, state.carouselIndex, triggerEl);
+    };
+
+    slideBtn.addEventListener('click', (e) => openCurrentSlide(e, slideBtn));
+    if (expandBtn) {
+      expandBtn.addEventListener('click', (e) => openCurrentSlide(e, expandBtn));
+    }
 
     updateCarouselSlide();
   }
