@@ -20,7 +20,7 @@ window.STUDIO_CONFIG = {
     'Focused exclusively on natural nail integrity, structured gel work, soft Gel-X extensions, and quiet one-on-one appointments.',
   locationDetail: 'Oak Creek Apartments · New Braunfels, TX',
   locationHelper: 'Exact building & unit sent after booking',
-  hoursDetail: 'Tue–Sat · 10 AM – 6:30 PM',
+  hoursDetail: 'Daily (Mon–Sun) · 11:00 AM – 7:00 PM',
   instagramHandle: '@nailsxm4e',
   instagramUrl: 'https://instagram.com/nailsxm4e',
   acceptedPaymentsShort: 'Square · Apple Cash · Cash (No Cash App / Zelle)',

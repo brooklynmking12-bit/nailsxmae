@@ -63,7 +63,7 @@
       depositOverride: 5,
       lockDesignTier: true,
       duration: 45,
-      description: 'Damage-free acetone soak-off of my own work only (no salon acrylics). $20 flat standalone ($5 deposit via Square on standalone Gel-X removal, Mon–Fri — DM to book) or $15 add-on with a new set.'
+      description: 'Damage-free acetone soak-off of my own work only (no salon acrylics). $20 flat standalone ($5 deposit via Square, Mon–Fri — DM to book) or $15 add-on with a new set.'
     }
   ];
 
@@ -94,7 +94,7 @@
       label: 'Tier 2 · Detailed Art / Chrome',
       priceText: '+$10.00',
       durationText: '~+30 min',
-      description: 'Any full-set French tips (all 10 nails — classic white, sheer pink, colored, or glitter outlines/fades), full chrome, blooming gel, aura, ombre/sparkle fades, light charms (up to ~4 nails), or complex patterns.',
+      description: 'Any full-set French tips (all 10 nails — classic white or colored), full chrome, blooming gel, aura, ombre/sparkle fades, small/flat charms (mini bows, pearls, tiny decals — up to ~4 nails), or complex patterns.',
       fixedPrice: 10,
       duration: 30,
       extraDeposit: 0
@@ -184,9 +184,16 @@
     { src: './images/Screenshot_20261021-160002.PNG', category: 'press-on', label: 'Holiday Press-Ons', alt: 'Holiday custom press-on nail set by Nails x Mae', tier: null }
   ];
 
+  const REMOVAL_ADDON = {
+    label: 'Gel-X Removal (Add-on)',
+    price: 15,
+    duration: 45
+  };
+
   const state = {
     selectedServiceId: 'gel-manicure',
     selectedAddonId: 'solid',
+    includeRemovalAddon: false,
     portfolioFilter: 'all',
     carouselIndex: 0,
     lightboxItems: PORTFOLIO_PHOTOS,
@@ -216,9 +223,12 @@
     const service = SERVICES.find((s) => s.id === state.selectedServiceId) || SERVICES[0];
     const effectiveAddonId = service.lockDesignTier ? 'solid' : state.selectedAddonId;
     const addon = DESIGN_ADDONS.find((a) => a.id === effectiveAddonId) || DESIGN_ADDONS[0];
+    const removalAddonActive = !service.lockDesignTier && Boolean(state.includeRemovalAddon);
+    const removalAddonPrice = removalAddonActive ? REMOVAL_ADDON.price : 0;
+    const removalAddonDuration = removalAddonActive ? REMOVAL_ADDON.duration : 0;
     const hasVariable = service.priceType === 'starting' || Boolean(addon.variable);
-    const serviceTotal = service.price + addon.fixedPrice;
-    const totalDuration = service.duration + addon.duration;
+    const serviceTotal = service.price + addon.fixedPrice + removalAddonPrice;
+    const totalDuration = service.duration + addon.duration + removalAddonDuration;
     const isFlatExact = service.priceType === 'flat' && !addon.variable;
     const priceSuffix = isFlatExact ? ' flat' : '+';
     const hasDepositOverride = typeof service.depositOverride === 'number';
@@ -231,6 +241,9 @@
     return {
       service,
       addon,
+      removalAddonActive,
+      removalAddonPrice,
+      removalAddonDuration,
       hasVariable,
       isFlatExact,
       serviceTotal,
@@ -272,8 +285,27 @@
     // Update Tier 3 dynamic description so no deposit figure is hardcoded
     const tier3 = DESIGN_ADDONS.find((a) => a.id === 'tier-3');
     if (tier3) {
-      tier3.description = `Intricate 3D art, heavy layering, large charms, junk sets, heavy mixed media, or layered combos (e.g., isolated chrome + French or velvet cat-eye). +${tier3Extra} deposit (${tier3Deposit} total) to hold extended time.`;
+      tier3.description = `Intricate 3D art, heavy layering, large or chunky charms, junk sets, heavy mixed media, or layered combos (e.g., isolated chrome + French or velvet cat-eye). +${tier3Extra} deposit (${tier3Deposit} total) to hold extended time.`;
     }
+
+    const studioHoursText = CFG.hoursDetail || 'Daily (Mon–Sun) · 11:00 AM – 7:00 PM';
+    const studioHoursHelper = 'By appointment · Standalone Gel-X removals Mon–Fri via DM';
+
+    const renderHours = (id, text) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = '';
+      const sep = ' · ';
+      const idx = text.indexOf(sep);
+      if (idx === -1) {
+        el.textContent = text;
+        return;
+      }
+      const range = document.createElement('span');
+      range.className = 'hours-range';
+      range.textContent = text.slice(idx + sep.length);
+      el.append(document.createTextNode(text.slice(0, idx + sep.length)), range);
+    };
 
     renderWordmark(document.getElementById('brandWordmark'));
     renderWordmark(document.getElementById('footerWordmark'));
@@ -281,10 +313,11 @@
     setText('brandDescriptor', CFG.brandDescriptor);
     setText('heroCityLine', CFG.cityLine);
     setText('heroIntro', CFG.studioIntro);
-    setText('heroHours', CFG.hoursDetail);
+    renderHours('heroHours', studioHoursText);
     setText('studioLocation', CFG.locationDetail);
     setText('studioLocationHelper', CFG.locationHelper);
-    setText('studioHours', CFG.hoursDetail);
+    renderHours('studioHours', studioHoursText);
+    setText('studioHoursHelper', studioHoursHelper);
 
     const igLink = document.getElementById('studioInstagramLink');
     if (igLink) {
@@ -301,9 +334,9 @@
     setText('introPricingNote', `Introductory Pricing · ${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal.`);
     setText('servicesDepositCopy', `${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal`);
     setText('stepDepositCopy', `${baseDeposit} for base sets, +${tier3Extra} for Tier 3, $5 for standalone Gel-X Removal`);
-    setText('designBlockNote', `Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit. Tier 3 sets add +${tier3Extra} to the base deposit (${tier3Deposit} total) to hold extended time.`);
+    setText('designBlockNote', "Clean solid shade with no extra time or cost. Not sure which tier your inspo fits? Book your closest guess and send the pic after — I'll bump it up or down once I see it. (Tiers don't stack.)");
 
-    setText('policyDepositText', `Introductory Pricing: ${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal — paid via ${SQ.depositMethod} and applied toward your total. ${removalPrice} flat own-work removals ($5 deposit via Square on standalone Gel-X removal, Mon–Fri — DM to book).`);
+    setText('policyDepositText', `Introductory Pricing: ${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal — paid via ${SQ.depositMethod} and applied toward your total. Own-work removals are ${removalPrice} flat (Mon–Fri — DM to book).`);
 
     setText('footerModeNote', CFG.acceptedPaymentsShort);
 
@@ -374,6 +407,7 @@
         const selected = SERVICES.find((s) => s.id === state.selectedServiceId);
         if (selected && selected.lockDesignTier) {
           state.selectedAddonId = 'solid';
+          state.includeRemovalAddon = false;
         }
         renderServices();
         renderDesignAddons();
@@ -414,9 +448,15 @@
       const tier3Extra = shortMoney(getTier3Deposit() - SQ.depositAmount);
       if (isLocked) {
         const dep = typeof service.depositOverride === 'number' ? shortMoney(service.depositOverride) : '$5';
-        noteEl.textContent = `Design tier selection is locked for standalone ${service.name} (${dep} deposit via Square on standalone Gel-X removal, Mon–Fri — DM to book; remaining balance at studio). Switch to a base service to add nail art.`;
+        noteEl.textContent = `Design tier selection is locked for standalone ${service.name} (${dep} deposit via Square, Mon–Fri — DM to book; remaining balance at studio). Switch to a base service to add nail art.`;
       } else {
-        noteEl.textContent = `Tiers are mutually exclusive — assign the single highest applicable tier. Tier 1 French tips = 2 accent nails only; Tier 2 = all full-set French tips. Tier 3 adds +${tier3Extra} deposit (${tier3Deposit} total).`;
+        const tierNotes = {
+          solid: "Clean solid shade with no extra time or cost. Not sure which tier your inspo fits? Book your closest guess and send the pic after — I'll bump it up or down once I see it. (Tiers don't stack.)",
+          'tier-1': "Simple & cute — accents, light gems, or French tips on ~2 nails. Want French on all 10? That bumps to Tier 2. Unsure on your inspo? Book first, send it after, and I'll adjust it up or down.",
+          'tier-2': "Full-set French (all 10 — glitter outlines, sheer pink, and fades too), chrome, aura, blooming gel, or small/flat charms live here — no stacking. Layering chrome + French or large/chunky 3D charms bumps to Tier 3. Book your best guess first and send inspo after.",
+          'tier-3': `Statement-set territory — 3D art, heavy layering, chunky charms, junk sets, and mixed combos. Adds +${tier3Extra} to your deposit (${tier3Deposit} total) to hold extra chair time. Send inspo after booking if you're unsure. Actually reading this? Drop a 🐆 in your booking note.`
+        };
+        noteEl.textContent = tierNotes[effectiveAddonId] || tierNotes.solid;
       }
     }
 
@@ -507,12 +547,32 @@
         }
       });
     });
+
+    syncRemovalAddonUI();
+  }
+
+  function syncRemovalAddonUI() {
+    const row = document.getElementById('removalAddonRow');
+    const checkbox = document.getElementById('removalAddonCheckbox');
+    if (!row || !checkbox) return;
+    const service = SERVICES.find((s) => s.id === state.selectedServiceId) || SERVICES[0];
+    const isLocked = Boolean(service.lockDesignTier);
+    if (isLocked) {
+      state.includeRemovalAddon = false;
+    }
+    const checked = !isLocked && Boolean(state.includeRemovalAddon);
+    checkbox.checked = checked;
+    checkbox.disabled = isLocked;
+    row.classList.toggle('is-locked', isLocked);
+    row.classList.toggle('is-checked', checked);
+    row.setAttribute('aria-disabled', String(isLocked));
   }
 
   function updateSummaryUI() {
     const t = getTotals();
     const hasDesignTier = !t.addon.exclusive;
     const addonSuffix = hasDesignTier ? ` + ${t.addon.label}` : '';
+    const removalSuffix = t.removalAddonActive ? ' + Removal' : '';
     const priceLabel = t.isFlatExact
       ? `${money(t.serviceTotal)} flat`
       : `Starting at ${money(t.serviceTotal)}`;
@@ -522,10 +582,10 @@
       : `Book ${t.service.name} — ${shortMoney(t.serviceTotal)} Flat via Square`;
 
     document.getElementById('inlineSummaryText').textContent =
-      `Selected: ${t.service.name}${addonSuffix} · ~${t.totalDuration} min · ${priceLabel}`;
+      `Selected: ${t.service.name}${addonSuffix}${removalSuffix} · ~${t.totalDuration} min · ${priceLabel}`;
     document.getElementById('inlineBookBtn').textContent = ctaText;
 
-    document.getElementById('barTitle').textContent = `${t.service.name}${addonSuffix}`;
+    document.getElementById('barTitle').textContent = `${t.service.name}${addonSuffix}${removalSuffix}`;
     document.getElementById('barMeta').textContent = `~${t.totalDuration} min · ${priceLabel}`;
     document.getElementById('barBookBtn').textContent = t.canDeposit
       ? `Book & Pay ${shortMoney(t.requiredDeposit)} Deposit via Square`
@@ -540,6 +600,9 @@
       lines.push(`<div class="summary-line"><span>${t.addon.label}</span><span>${t.addon.priceText}</span></div>`);
     } else {
       lines.push(`<div class="summary-line"><span>Design: ${t.addon.label}</span><span>${t.addon.priceText}</span></div>`);
+    }
+    if (t.removalAddonActive) {
+      lines.push(`<div class="summary-line"><span>${REMOVAL_ADDON.label}</span><span>+${money(t.removalAddonPrice)}</span></div>`);
     }
     document.getElementById('summaryLines').innerHTML = lines.join('');
     document.getElementById('summaryTotal').textContent = `${money(t.serviceTotal)}${t.priceSuffix}`;
@@ -564,7 +627,7 @@
     if (filterKey === 'tier-1') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 1);
     if (filterKey === 'tier-2') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 2);
     if (filterKey === 'tier-3') return PORTFOLIO_PHOTOS.filter((p) => p.tier === 3);
-    if (filterKey === 'solid') return PORTFOLIO_PHOTOS.filter((p) => p.tier === null);
+    if (filterKey === 'solid') return PORTFOLIO_PHOTOS.filter((p) => p.tier === null && p.category !== 'press-on');
     return PORTFOLIO_PHOTOS.filter((p) => p.category === filterKey);
   }
 
@@ -1117,6 +1180,22 @@
         document.getElementById('sqMissingUrlNote').hidden = false;
       }
     });
+
+    const removalCheckbox = document.getElementById('removalAddonCheckbox');
+    if (removalCheckbox) {
+      removalCheckbox.addEventListener('change', () => {
+        const service = SERVICES.find((s) => s.id === state.selectedServiceId) || SERVICES[0];
+        if (service.lockDesignTier) {
+          state.includeRemovalAddon = false;
+          removalCheckbox.checked = false;
+          syncRemovalAddonUI();
+          return;
+        }
+        state.includeRemovalAddon = removalCheckbox.checked;
+        syncRemovalAddonUI();
+        updateSummaryUI();
+      });
+    }
 
     // Portfolio filter buttons
     document.querySelectorAll('.portfolio-filter-btn').forEach((btn) => {

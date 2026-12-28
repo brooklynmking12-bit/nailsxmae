@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228c" />
+  <link rel="stylesheet" href="styles.css?v=20261228d" />
 </head>
 <body>
   <!-- Burgundy Announcement Banner -->
@@ -71,7 +71,7 @@
           <dl class="hero-meta">
             <div>
               <dt>Hours</dt>
-              <dd id="heroHours">Tue–Sat · 10 AM – 6:30 PM</dd>
+              <dd id="heroHours">Daily (Mon–Sun) · <span class="hours-range">11:00 AM – 7:00 PM</span></dd>
             </div>
             <div>
               <dt>Deposit</dt>
@@ -179,14 +179,22 @@
                 <h3>Design Tier</h3>
               </div>
               <p class="design-note" id="designBlockNote">
-                Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit.
-                Tier 3 sets add +$5 to the base deposit to hold extended time.
+                Clean solid shade with no extra time or cost. Not sure which tier your inspo fits? Book your closest guess and send the pic after — I'll bump it up or down once I see it. (Tiers don't stack.)
               </p>
             </div>
 
             <div class="design-tiers" id="designTierList" role="radiogroup" aria-label="Design tiers">
               <!-- Populated from app.js -->
             </div>
+
+            <label class="removal-addon-row" id="removalAddonRow" for="removalAddonCheckbox">
+              <input type="checkbox" class="removal-addon-check" id="removalAddonCheckbox" />
+              <span class="removal-addon-copy">
+                <span class="removal-addon-title">Add Gel-X Removal (+$15)</span>
+                <span class="removal-addon-sub">Own work only · no salon acrylics</span>
+              </span>
+              <span class="removal-addon-time">~+45 min</span>
+            </label>
           </div>
         </div>
 
@@ -264,7 +272,10 @@
             </div>
             <div>
               <dt>Hours</dt>
-              <dd id="studioHours">Tue–Sat · 10 AM – 6:30 PM</dd>
+              <dd>
+                <span id="studioHours">Daily (Mon–Sun) · <span class="hours-range">11:00 AM – 7:00 PM</span></span>
+                <span class="studio-helper" id="studioHoursHelper">By appointment · Standalone Gel-X removals Mon–Fri via DM</span>
+              </dd>
             </div>
             <div>
               <dt>Instagram</dt>
@@ -508,7 +519,7 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next photo">›</button>
   </div>
 
-  <script src="square-config.js?v=20261226h"></script>
-  <script src="app.js?v=20261228c"></script>
+  <script src="square-config.js?v=20261228d"></script>
+  <script src="app.js?v=20261228d"></script>
 </body>
 </html>
