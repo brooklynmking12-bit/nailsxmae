@@ -63,7 +63,7 @@
       depositOverride: 5,
       lockDesignTier: true,
       duration: 45,
-      description: 'Damage-free acetone soak-off of my own work only (no salon acrylics). $20 flat standalone ($5 deposit, Mon–Fri via DM) or $15 add-on with a new set.'
+      description: 'Damage-free acetone soak-off of my own work only (no salon acrylics). $20 flat standalone ($5 deposit via Square on standalone Gel-X removal, Mon–Fri — DM to book) or $15 add-on with a new set.'
     }
   ];
 
@@ -298,12 +298,12 @@
 
     setText('topBannerText', `Now Booking · ${baseDeposit} Base Deposit (${tier3Deposit} Tier 3) · ${CFG.cityLine}`);
     setText('heroDeposit', `${baseDeposit} ${SQ.depositMethod} · Applied`);
-    setText('introPricingNote', `Introductory Pricing · Non-refundable ${baseDeposit} deposit (${tier3Deposit} for Tier 3) applied toward total.`);
-    setText('servicesDepositCopy', `${baseDeposit} non-refundable base deposit (${tier3Deposit} for Tier 3 sets)`);
-    setText('stepDepositCopy', `${baseDeposit} base / ${tier3Deposit} for Tier 3`);
+    setText('introPricingNote', `Introductory Pricing · ${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal.`);
+    setText('servicesDepositCopy', `${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal`);
+    setText('stepDepositCopy', `${baseDeposit} for base sets, +${tier3Extra} for Tier 3, $5 for standalone Gel-X Removal`);
     setText('designBlockNote', `Select the tier that best matches your inspo pic to see your estimated price, duration, and deposit. Tier 3 sets add +${tier3Extra} to the base deposit (${tier3Deposit} total) to hold extended time.`);
 
-    setText('policyDepositText', `Introductory Pricing: A ${baseDeposit} non-refundable deposit (${tier3Deposit} for Tier 3 sets) secures every appointment via ${SQ.depositMethod} and is applied toward your total. Standalone Gel-X removals (${removalPrice} flat, $5 deposit, own work only) are booked Mon–Fri via DM.`);
+    setText('policyDepositText', `Introductory Pricing: ${baseDeposit} non-refundable deposit for base sets (+${tier3Extra} for Tier 3), $5 deposit for standalone Gel-X Removal — paid via ${SQ.depositMethod} and applied toward your total. ${removalPrice} flat own-work removals ($5 deposit via Square on standalone Gel-X removal, Mon–Fri — DM to book).`);
 
     setText('footerModeNote', CFG.acceptedPaymentsShort);
 
@@ -414,7 +414,7 @@
       const tier3Extra = shortMoney(getTier3Deposit() - SQ.depositAmount);
       if (isLocked) {
         const dep = typeof service.depositOverride === 'number' ? shortMoney(service.depositOverride) : '$5';
-        noteEl.textContent = `Design tier selection is locked for standalone ${service.name} (${dep} deposit via Square, remaining balance at studio). Switch to a base service to add nail art.`;
+        noteEl.textContent = `Design tier selection is locked for standalone ${service.name} (${dep} deposit via Square on standalone Gel-X removal, Mon–Fri — DM to book; remaining balance at studio). Switch to a base service to add nail art.`;
       } else {
         noteEl.textContent = `Tiers are mutually exclusive — assign the single highest applicable tier. Tier 1 French tips = 2 accent nails only; Tier 2 = all full-set French tips. Tier 3 adds +${tier3Extra} deposit (${tier3Deposit} total).`;
       }

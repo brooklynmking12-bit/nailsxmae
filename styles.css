@@ -72,6 +72,7 @@ body::before {
     height: auto;
     transform: none;
     background-position: top center;
+    /* Once swapped to a seamless square tile, lower background-size (e.g., 380px–450px auto) */
     background-size: 1344px auto;
     background-repeat: repeat;
     background-color: #E8DEC9;
@@ -632,6 +633,7 @@ h3 {
   line-height: inherit;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: right;
   color: rgba(250, 245, 238, 0.78);
   cursor: pointer;
 }
@@ -1012,7 +1014,7 @@ h3 {
   height: 100%;
   object-fit: cover;
   image-orientation: from-image;
-  touch-action: pan-x pan-y pinch-zoom;
+  touch-action: pan-x pan-y;
   transition: transform 0.2s ease;
 }
 
@@ -1184,7 +1186,7 @@ h3 {
   height: 100%;
   object-fit: cover;
   image-orientation: from-image;
-  touch-action: pan-x pan-y pinch-zoom;
+  touch-action: pan-x pan-y;
   transition: transform 0.28s ease;
 }
 
@@ -1943,13 +1945,21 @@ h3 {
   }
 
   .container {
-    width: calc(100% - 1.5rem);
+    width: calc(100% - 2.75rem);
+  }
+
+  .hero {
+    padding: 2.75rem 0 2.25rem;
+  }
+
+  .section {
+    padding: 2.5rem 0;
   }
 
   .section > .container,
   .section > .portfolio-container {
-    width: calc(100% - 1.5rem);
-    padding: 1.4rem 1.1rem;
+    width: calc(100% - 2.75rem);
+    padding: 1.4rem 1.05rem;
   }
 
   .portfolio-toolbar {
