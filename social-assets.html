@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nails x Mae — Social Profile &amp; Cover Assets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #F9F6F1;
+      --stone: #EFECE6;
+      --ink: #14110E;
+      --muted: #4A423B;
+      --faint: #6D635A;
+      --burgundy: #6E1423;
+      --rule: rgba(20, 17, 14, 0.25);
+      --rule-strong: rgba(20, 17, 14, 0.52);
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #DFDAD2;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Viewer Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .toolbar-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .toolbar-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(249, 246, 241, 0.7);
+    }
+
+    .wordmark-x {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.76em;
+      opacity: 0.72;
+      vertical-align: 0.05em;
+      margin-inline: 0.06em;
+    }
+
+    .format-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fmt-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem;
+      background: transparent;
+      color: rgba(249, 246, 241, 0.85);
+      border: 1px solid rgba(249, 246, 241, 0.35);
+      cursor: pointer;
+    }
+
+    .fmt-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .stage {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1rem 3rem;
+      gap: 1rem;
+    }
+
+    .stage-note {
+      font-size: 0.8rem;
+      color: #4A443D;
+      text-align: center;
+      max-width: 72ch;
+    }
+
+    /* Full-bleed leopard-rosette linen artboards matching flyer.html */
+    .artboard {
+      position: relative;
+      overflow: hidden;
+      background-color: #E8DEC9;
+      background-image: url('assets/cheetah-print.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 24px 60px rgba(20, 17, 14, 0.25);
+      display: none;
+    }
+
+    .artboard.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 1. PROFILE PICTURE (1080 × 1080) */
+    .board-profile {
+      width: 1080px;
+      height: 1080px;
+    }
+
+    /* 2. FACEBOOK COVER (1640 × 624) */
+    .board-fb-cover {
+      width: 1640px;
+      height: 624px;
+      padding: 92px 290px 128px;
+      justify-content: flex-start;
+    }
+
+    body:not(.export-mode) .board-profile {
+      transform: scale(0.56);
+      transform-origin: top center;
+      margin-bottom: -475px;
+    }
+
+    body:not(.export-mode) .board-fb-cover {
+      transform: scale(0.62);
+      transform-origin: top center;
+      margin-bottom: -237px;
+    }
+
+    body.export-mode {
+      overflow: hidden;
+      background: #E8DEC9;
+    }
+
+    body.export-mode .toolbar,
+    body.export-mode .stage-note {
+      display: none !important;
+    }
+
+    body.export-mode .stage {
+      padding: 0;
+      min-height: 0;
+      display: block;
+    }
+
+    body.export-mode .artboard {
+      box-shadow: none;
+      transform: none !important;
+      margin: 0 !important;
+    }
+
+    /* Profile badge — 856px diameter leaves a 112px leopard-print ring inside the 1080px circle crop */
+    .profile-badge {
+      width: 856px;
+      height: 856px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 5px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 78px;
+    }
+
+    .profile-wordmark {
+      font-family: var(--font-serif);
+      font-size: 88px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .profile-wordmark .wordmark-x {
+      opacity: 0.85;
+    }
+
+    .profile-rule {
+      width: 152px;
+      height: 5px;
+      background: var(--burgundy);
+      margin: 36px 0 32px;
+      flex-shrink: 0;
+    }
+
+    .profile-location {
+      font-family: var(--font-sans);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #3B332D;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    /* Facebook cover card — 1060 × 404 strictly inside centered 1080×440, extra bottom clearance for avatar */
+    .fb-card {
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .fb-burgundy-bar {
+      height: 22px;
+      background: var(--burgundy);
+      border-bottom: 2.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .fb-card-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 56px 28px;
+      min-height: 0;
+    }
+
+    .fb-wordmark {
+      font-family: var(--font-serif);
+      font-size: 82px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .fb-studio-line {
+      margin: 16px 0 0;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .fb-rule {
+      width: 120px;
+      height: 4px;
+      background: var(--burgundy);
+      margin: 24px 0 22px;
+      flex-shrink: 0;
+    }
+
+    .fb-services {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 23.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .fb-meta {
+      margin: 15px 0 0;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .fb-meta-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .fb-domain {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .fb-handle {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-title">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</span>
+      <span class="toolbar-sub">Social Profile Assets</span>
+    </div>
+
+    <div class="format-tabs" role="tablist" aria-label="Asset format">
+      <button type="button" class="fmt-btn active" data-format="profile">Profile Pic (1080×1080)</button>
+      <button type="button" class="fmt-btn" data-format="fb-cover">Facebook Cover (1640×624)</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <p class="stage-note">
+      Export views: <code>?format=profile&amp;export=1</code> (1080×1080) ·
+      <code>?format=fb-cover&amp;export=1</code> (1640×624). PNGs saved in <code>flyers/</code>.
+    </p>
+
+    <!-- 1. PROFILE PICTURE (1080 × 1080) -->
+    <article class="artboard board-profile active" id="board-profile" aria-label="Profile Picture 1080x1080">
+      <div class="profile-badge">
+        <h1 class="profile-wordmark">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</h1>
+        <div class="profile-rule" aria-hidden="true"></div>
+        <p class="profile-location">NEW BRAUNFELS, TX</p>
+      </div>
+    </article>
+
+    <!-- 2. FACEBOOK COVER (1640 × 624) -->
+    <article class="artboard board-fb-cover" id="board-fb-cover" aria-label="Facebook Cover 1640x624">
+      <div class="fb-card">
+        <div class="fb-burgundy-bar" aria-hidden="true"></div>
+        <div class="fb-card-inner">
+          <h1 class="fb-wordmark">NAILS <span class="wordmark-x" aria-hidden="true">×</span> MAE</h1>
+          <p class="fb-studio-line">PRIVATE NAIL STUDIO · NEW BRAUNFELS, TX</p>
+          <div class="fb-rule" aria-hidden="true"></div>
+          <p class="fb-services">GEL-X · BUILDER GEL · GEL MANI &amp; PEDI</p>
+          <p class="fb-meta">
+            <span class="fb-meta-caps">BY APPOINTMENT ONLY</span> ·
+            <span class="fb-domain">nailsxmae.com</span> ·
+            <span class="fb-handle">@nailsxm4e</span>
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('export') === '1') {
+        document.body.classList.add('export-mode');
+      }
+
+      function showFormat(fmt) {
+        document.querySelectorAll('.artboard').forEach((el) => el.classList.remove('active'));
+        document.querySelectorAll('.fmt-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.format === fmt);
+        });
+        const target = document.getElementById(`board-${fmt}`) || document.getElementById('board-profile');
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.fmt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showFormat(btn.dataset.format));
+      });
+
+      const initialFmt = params.get('format');
+      if (initialFmt && ['profile', 'fb-cover'].includes(initialFmt)) {
+        showFormat(initialFmt);
+      }
+    })();
+  </script>
+</body>
+</html>
