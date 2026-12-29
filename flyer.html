@@ -509,6 +509,97 @@
       letter-spacing: 0.06em;
     }
 
+    .removal-addon-bar {
+      margin-top: 10px;
+      background: #FCF7F5;
+      border: 1.5px dashed var(--burgundy);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .addon-checkbox {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--burgundy);
+      background: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    .addon-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .addon-head-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.15;
+    }
+
+    .addon-pill {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #FAF5EE;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .addon-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .addon-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .addon-meta {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .addon-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .addon-time {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+      line-height: 1;
+    }
+
     .deposit-note-box {
       margin-top: 12px;
       background: #FFFFFF;
@@ -518,6 +609,39 @@
       font-size: 12.2px;
       line-height: 1.38;
       color: var(--ink);
+    }
+
+    /* Slight story-only vertical compaction to fit add-on bar cleanly inside IG safe zones */
+    .board-story .story-photo-pair .photo-tile {
+      height: 268px;
+    }
+
+    .board-story .story-heading {
+      margin: 14px 0 6px;
+    }
+
+    .board-story .ledger-row {
+      padding: 7.5px 0;
+    }
+
+    .board-story .design-strip {
+      margin-top: 11px;
+      padding: 11px 15px 12px;
+    }
+
+    .board-story .removal-addon-bar {
+      margin-top: 9px;
+      padding: 8px 14px;
+    }
+
+    .board-story .deposit-note-box {
+      margin-top: 9px;
+      padding: 9px 13px;
+    }
+
+    .board-story .flyer-footer {
+      margin-top: 11px;
+      padding-top: 11px;
     }
 
     /* Footer with scannable QR code */
@@ -719,10 +843,32 @@
       font-size: 9.5px;
     }
 
+    .board-post .removal-addon-bar {
+      margin-top: 11px;
+      padding: 9px 12px;
+      gap: 9px;
+    }
+
+    .board-post .addon-title {
+      font-size: 12px;
+    }
+
+    .board-post .addon-sub {
+      font-size: 10.5px;
+    }
+
+    .board-post .addon-price {
+      font-size: 16.5px;
+    }
+
+    .board-post .addon-time {
+      font-size: 9.5px;
+    }
+
     .board-post .deposit-note-box {
-      margin-top: 14px;
-      font-size: 11.8px;
-      padding: 11px 13px;
+      margin-top: 11px;
+      font-size: 11.6px;
+      padding: 10px 13px;
     }
 
     .board-post .qr-block img {
@@ -847,7 +993,7 @@
               </div>
               <div class="flyer-tag">
                 <div class="js-domain">nailsxmae.com</div>
-                <div class="js-handle">@nailsxm4e</div>
+                <div>By Appointment Only</div>
               </div>
             </header>
 
@@ -871,7 +1017,7 @@
             <div class="ledger">
               <div class="ledger-row">
                 <span class="ledger-num">01</span>
-                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Dry cuticle work, shaping &amp; LED gel</span></div>
+                <div class="ledger-name">Gel Manicure<span class="ledger-sub">Cuticle work, shaping &amp; LED gel</span></div>
                 <span class="ledger-time">~60 min</span>
                 <span class="ledger-price"><small>Starting</small>$30+</span>
               </div>
@@ -883,7 +1029,7 @@
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">03</span>
-                <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured builder gel for strength</span></div>
+                <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured gel for strength</span></div>
                 <span class="ledger-time">~75 min</span>
                 <span class="ledger-price"><small>Starting</small>$40+</span>
               </div>
@@ -901,7 +1047,7 @@
               </div>
               <div class="ledger-row">
                 <span class="ledger-num">06</span>
-                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Own work only · $5 deposit Mon–Fri (DM) · $15 add-on w/ new set</span></div>
+                <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Standalone · own work · $5 dep · Mon–Fri DM</span></div>
                 <span class="ledger-time">~45 min</span>
                 <span class="ledger-price"><small>Flat</small>$20</span>
               </div>
@@ -940,8 +1086,23 @@
               </div>
             </div>
 
+            <div class="removal-addon-bar" aria-label="Optional add-on: Add Gel-X Removal">
+              <span class="addon-checkbox" aria-hidden="true"></span>
+              <div class="addon-copy">
+                <div class="addon-head-line">
+                  <span class="addon-pill">Optional Add-On</span>
+                  <span class="addon-title">Add Gel-X Removal</span>
+                </div>
+                <span class="addon-sub">Own work only · w/ any set · no salon acrylics · $0 extra deposit</span>
+              </div>
+              <div class="addon-meta">
+                <span class="addon-price">+$15</span>
+                <span class="addon-time">+45 min</span>
+              </div>
+            </div>
+
             <div class="deposit-note-box">
-              <strong>Deposit:</strong> $15 non-refundable deposit for base sets (+$5 for Tier 3), $5 deposit for standalone Gel-X Removal (via Square, Mon–Fri — DM to book). DM inspo pic within 24 hrs. Remaining balance due at studio: <strong>Apple Cash, Square (card / Tap to Pay), or Cash</strong>. No Cash App or Zelle.
+              <strong>Deposits</strong> (non-refundable, via Square, applied to total): $15 base · $20 Tier 3 · $5 standalone Gel-X removal (Mon–Fri, DM to book). DM inspo pic within 24 hrs. Remaining balance due at studio: <strong>Apple Cash, Square (card / Tap to Pay), or Cash</strong>. No Cash App or Zelle.
             </div>
           </div>
 
@@ -985,11 +1146,11 @@
             <div class="post-photo-stack">
               <div class="photo-tile">
                 <img src="./images/IMG_0883.jpeg" alt="Red &amp; Green Holiday Chrome &amp; Gems nail set by Nails x Mae" style="object-position: center 50%;" />
-                <span class="tier-badge-pill">Tier 3</span>
+                <span class="tier-badge-pill">Tier 3 · +$20</span>
               </div>
               <div class="photo-tile">
                 <img src="./images/IMG_0964.jpeg" alt="Classic White French nail set by Nails x Mae" style="object-position: center 58%;" />
-                <span class="tier-badge-pill is-t2">Tier 2</span>
+                <span class="tier-badge-pill is-t2">Tier 2 · +$10</span>
               </div>
               <div class="post-photo-cap">One-on-One · Structured Gel · Clean Prep</div>
             </div>
@@ -997,7 +1158,7 @@
             <div class="post-menu-col">
               <div class="post-menu-head">
                 <h2>Services &amp; Pricing</h2>
-                <span>Varies by Design</span>
+                <span>Introductory Pricing</span>
               </div>
 
               <div class="ledger">
@@ -1009,13 +1170,13 @@
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">02</span>
-                  <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Soak, callus smooth &amp; gel</span></div>
+                  <div class="ledger-name">Gel Pedicure<span class="ledger-sub">Warm soak, smoothing, cuticle care &amp; gel</span></div>
                   <span class="ledger-time">~60 min</span>
                   <span class="ledger-price"><small>Starting</small>$35+</span>
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">03</span>
-                  <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured natural nail strength</span></div>
+                  <div class="ledger-name">Builder Gel Manicure<span class="ledger-sub">Structured gel for strength</span></div>
                   <span class="ledger-time">~75 min</span>
                   <span class="ledger-price"><small>Starting</small>$40+</span>
                 </div>
@@ -1033,7 +1194,7 @@
                 </div>
                 <div class="ledger-row">
                   <span class="ledger-num">06</span>
-                  <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Own work only · $5 dep Mon–Fri · $15 w/ set</span></div>
+                  <div class="ledger-name">Gel-X Removal<span class="ledger-sub">Standalone · own work · $5 dep · Mon–Fri DM</span></div>
                   <span class="ledger-time">~45 min</span>
                   <span class="ledger-price"><small>Flat</small>$20</span>
                 </div>
@@ -1066,14 +1227,29 @@
                   <div class="tier-col">
                     <strong>Tier 3</strong>
                     <span class="tier-amt">+$20</span>
-                    <small>3D / junk</small>
+                    <small>Intricate / 3D / junk</small>
                     <span class="tier-dur">+45 min</span>
                   </div>
                 </div>
               </div>
 
+              <div class="removal-addon-bar" aria-label="Optional add-on: Add Gel-X Removal">
+                <span class="addon-checkbox" aria-hidden="true"></span>
+                <div class="addon-copy">
+                  <div class="addon-head-line">
+                    <span class="addon-pill">Optional Add-On</span>
+                    <span class="addon-title">Add Gel-X Removal</span>
+                  </div>
+                  <span class="addon-sub">Own work only · w/ any set · no salon acrylics · $0 extra deposit</span>
+                </div>
+                <div class="addon-meta">
+                  <span class="addon-price">+$15</span>
+                  <span class="addon-time">+45 min</span>
+                </div>
+              </div>
+
               <div class="deposit-note-box">
-                <strong>Deposit:</strong> $15 non-refundable deposit for base sets (+$5 for Tier 3), $5 deposit for standalone Gel-X Removal (via Square, Mon–Fri — DM to book). DM inspo pic within 24 hrs. Remaining balance due at studio: <strong>Apple Cash, Square (card / Tap to Pay), or Cash</strong>. No Cash App or Zelle.
+                <strong>Deposits</strong> (non-refundable, via Square, applied to total): $15 base · $20 Tier 3 · $5 standalone Gel-X removal (Mon–Fri, DM to book). DM inspo pic within 24 hrs. Remaining balance due at studio: <strong>Apple Cash, Square (card / Tap to Pay), or Cash</strong>. No Cash App or Zelle.
               </div>
             </div>
           </div>
@@ -1082,7 +1258,7 @@
             <div class="footer-left-group">
               <div class="footer-cta">
                 <strong class="js-deposit-cta">$15 Deposit via Square ($20 Tier 3)</strong>
-                <span>Book: <a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
+                <span>Book online: <a class="footer-link js-booking-url" href="https://squareup.com/appointments/book/LAMQZGQZ7EHS3">squareup.com/appointments/book/LAMQZGQZ7EHS3</a></span>
               </div>
               <div class="footer-handles">
                 <span class="js-handle">@nailsxm4e</span> · <span class="js-domain">nailsxmae.com</span>
