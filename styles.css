@@ -1355,7 +1355,7 @@ h3 {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #14110E;
+  background: transparent;
   touch-action: none;
   cursor: zoom-in;
 }
@@ -1376,7 +1376,7 @@ h3 {
   height: auto;
   object-fit: contain;
   image-orientation: from-image;
-  background: #14110E;
+  background: transparent;
   transform: translate3d(0, 0, 0) scale(1);
   transform-origin: center center;
   will-change: transform;
@@ -1395,6 +1395,8 @@ h3 {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
+  width: 0;
+  min-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2103,7 +2105,7 @@ h3 {
   }
 
   .lightbox-stage img {
-    max-height: calc(100dvh - 13rem);
+    max-height: calc(100dvh - 10.5rem);
   }
 
   .lightbox-nav {
